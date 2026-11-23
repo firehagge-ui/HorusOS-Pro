@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A casa com alma brasileira · Débora Reis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600&family=La+Belle+Aurore&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,401,500&display=swap">
+<style>
+  :root { --cal:#F3F0E8; --cal-2:#E8E3D8; --tinta:#1E1A17; --tinta-2:#5E554D; --madeira:#7A5233; --azul:#3F6489; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ccc; font-family:"Archivo",Arial,sans-serif; color:var(--tinta); }
+  .slide { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--cal); margin:0 0 40px; }
+  .slide img.foto { position:absolute; display:block; object-fit:cover; }
+  .cheia { inset:0; width:100%; height:100%; }
+  .alto { top:0; left:0; width:1080px; height:960px; }
+  .pe { position:absolute; left:72px; right:72px; bottom:44px; display:flex; justify-content:space-between;
+        font-size:24px; letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-2); font-stretch:80%; }
+  .pe.claro { color:var(--cal); }
+  .faixa { position:absolute; left:0; right:0; top:960px; bottom:0; padding:58px 72px 0; }
+  .faixa p { font-size:38px; line-height:1.38; font-weight:400; }
+  .rot { font-size:24px; letter-spacing:.16em; text-transform:uppercase; color:var(--madeira); margin-bottom:22px; font-weight:500; }
+  .cartao { position:absolute; left:56px; right:56px; bottom:56px; background:var(--cal); padding:44px 52px 40px; }
+  .cartao p { font-size:38px; line-height:1.36; }
+  .cartao .assina { margin-top:22px; font-size:24px; letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-2); font-stretch:80%; }
+  .mao { font-family:"La Belle Aurore",cursive; }
+  .boska { font-family:"Boska",Georgia,serif; }
+  /* capa C: frase em letra de mão na faixa de cal, foto embaixo */
+  .capa-c .topo { position:absolute; top:0; left:0; right:0; height:400px; padding:92px 72px 0; }
+  .capa-c .topo .mao { font-size:104px; line-height:1.02; color:var(--tinta); }
+  .capa-c img.foto { top:400px; left:0; width:1080px; height:950px; object-position:50% 30%; }
+  .capa-c .etq { position:absolute; left:72px; bottom:44px; background:var(--cal); padding:14px 22px; font-size:24px;
+                 letter-spacing:.08em; text-transform:uppercase; font-stretch:80%; }
+  .frase { position:absolute; inset:0; padding:0 96px; display:flex; flex-direction:column; justify-content:center; }
+  .frase blockquote { font-family:"Boska",Georgia,serif; font-size:86px; line-height:1.08; font-weight:400; }
+  .frase blockquote em { font-style:italic; color:var(--madeira); }
+  .frase .mao { font-size:64px; color:var(--madeira); margin-top:48px; }
+  .cta { background:var(--madeira); color:var(--cal); }
+  .cta .miolo { position:absolute; inset:0; padding:0 96px; display:flex; flex-direction:column; justify-content:center; }
+  .cta h2 { font-family:"Boska",Georgia,serif; font-weight:400; font-size:78px; line-height:1.08; }
+  .cta p { font-size:40px; line-height:1.36; margin-top:48px; max-width:820px; }
+  .cta .nome { position:absolute; left:96px; right:96px; bottom:96px; border-top:1.5px solid rgba(243,240,232,.5); padding-top:30px; }
+  .cta .nome b { display:block; font-family:"Boska",Georgia,serif; font-weight:400; font-size:52px; }
+  .cta .nome span { display:block; margin-top:10px; font-size:24px; letter-spacing:.08em; text-transform:uppercase; font-stretch:80%; }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa C (recomendada) -->
+<section class="slide capa-c">
+  <div class="topo"><p class="mao">Uma casa com livros tem alma.</p></div>
+  <img class="foto" src="../img/livros.jpg" alt="">
+  <span class="etq">Apartamento Graça · Salvador</span>
+</section>
+
+<!-- 2 · cenário -->
+<section class="slide">
+  <img class="foto alto" src="../img/alma-brasileira.jpg" alt="" style="object-position:50% 40%">
+  <div class="faixa">
+    <p class="rot">Apartamento Graça</p>
+    <p>Há quem goste de vinil, de CDs, de livros. As moradoras deste apartamento guardam tudo isso. Uma estante bem planejada não organiza apenas objetos. Ela valoriza histórias.</p>
+  </div>
+</section>
+
+<!-- 3 · o que a casa carrega -->
+<section class="slide">
+  <img class="foto alto" src="../img/artesanato.jpg" alt="" style="object-position:50% 30%">
+  <div class="faixa">
+    <p>A riqueza desse apartamento está no que ele carrega: o artesanato brasileiro, as peças feitas à mão, as formas imperfeitas, a madeira, a cerâmica.</p>
+  </div>
+</section>
+
+<!-- 4 · detalhe -->
+<section class="slide">
+  <img class="foto cheia" src="../img/azul-madeira.jpg" alt="" style="object-position:50% 50%">
+  <div class="cartao">
+    <p>Azul e madeira. Frio e quente. Uma combinação que poderia ser previsível, mas aqui ganhou outra conversa.</p>
+  </div>
+</section>
+
+<!-- 5 · a frase forte -->
+<section class="slide">
+  <div class="frase">
+    <blockquote>O luxo de um interior está nisso: <em>não parecer que foi comprado inteiro de uma vez.</em></blockquote>
+  </div>
+  <div class="pe"><span>Débora Reis Arquitetura</span><span>Graça · Salvador</span></div>
+</section>
+
+<!-- 6 · CTA -->
+<section class="slide cta">
+  <div class="miolo">
+    <h2>Cada casa tem a sua própria história.</h2>
+    <p>Manda este post pra alguém que guarda livro, CD e vinil.</p>
+  </div>
+  <div class="nome">
+    <b>Débora Reis</b>
+    <span>Arquiteta de interiores · CAU [FALTA: número do CAU] · Salvador</span>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,5 +1,37 @@
 # Testes de prospecção: as abordagens e o placar (aberto em 08/10/2026)
 
+## ⏳ Proposta esperando o Marcelo (15/11/2026): comparar a abertura do Wagner com a da casa
+
+Tarefa no Hounder: "Decidir se comparamos as duas primeiras mensagens (Wagner × casa)", prazo 17/11. Quem pegar a
+resposta dele em qualquer conversa: leia esta seção e grave a escolha em "Decisão".
+
+- **Origem:** em 14/11 ele pediu o lado a lado das mensagens no estilo do Wagner Mazzeo (skill `prospecta-maps`,
+  textos em `.claude/skills/prospecta-maps/monta-rodada.js`) e no estilo da pesquisa; em 15/11 perguntou "vamos testar as
+  duas aberturas?" e, sobre a Dra. Mônica, preferiu a do Wagner ("começa uma conversa em vez de tentar vender"). É a
+  segunda vez que ele puxa a pergunta sobre o negócio (06/11 foi a primeira, barrada pela pesquisa, em `aprendizados.md`).
+- **As duas aberturas:**
+  - Wagner: "Oi, aqui é o Marcelo. Vi a [empresa] no Google com nota [X] em [Y] avaliações, mas sem site. Como chega
+    cliente novo pra vocês hoje: mais por indicação ou pelo Google também?" (uma mensagem só).
+  - Casa: "Bom dia, [nome do dono]! Tudo bem? Aqui é o Marcelo, da Horus." e, depois da resposta, o corpo com o fato
+    daquele lead terminando em "Posso te mostrar como ficaria?".
+  - Depois da resposta, as duas seguem iguais (corpo com licença, prévia só depois do sim).
+- **O problema que trava:** em 30 dias até 15/11 saiu 1 mensagem e havia 17 rascunhos parados. Com 12 leads de cada lado
+  a diferença é sorte. Precisa de uns 40 por lado, o que só o "Montar lote" dá.
+- **A proposta (5 decisões):** (1) só leads novos do "Montar lote"; os 6 Qualificados de 14/11 ficam com a da casa;
+  (2) muda só a primeira mensagem, por sorteio em pares do mesmo nicho; (3) mede resposta em 48h e reunião marcada,
+  etiquetas `abordagem:pergunta-wagner` e `abordagem:previa-com-licenca`; (4) para em 40 leads por lado ou 30 dias;
+  (5) o "Montar lote" do Farejador passa a sortear e escrever as duas (código em `farejador/lote.mjs` e
+  `promptLote` em `prompts.mjs`), e o Farejador reinicia.
+
+| Ele responde | O que fazer |
+|---|---|
+| "Tudo como recomendado" | Implementar as 5 decisões, reiniciar o Farejador, registrar aqui e no Hounder. |
+| Um número que muda (ex.: "3: mede só resposta") | Ajustar só aquele ponto e implementar o resto. |
+| "Usa a do Wagner em todos" | Avisar uma vez que contraria a pesquisa (pergunta de pescaria, regra 5) e, se ele confirmar, trocar a abertura padrão no `promptLote` e anotar a data. |
+| "Não" | Tarefa cancelada; o método de 03/11 continua. |
+
+**Decisão:** [FALTA: resposta do Marcelo]
+
 ## 🔴 O método desde 03/11/2026 (decisão do Marcelo, "tudo como recomendado")
 
 Tarefa do Hounder "Decidir o método de prospecção depois da avaliação de 15/10". Base: a pesquisa de 09/10, que vem

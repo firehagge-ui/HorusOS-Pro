@@ -24,6 +24,24 @@ Resultado: `[FALTA: quantos responderam da lista de 28/09 — o envio foi manual
 **Aceitar a saída (Casa Verona, 24/09, depois da recusa).** O modelo de resposta a "não tenho interesse".
 > Entendi, faz todo sentido. O atendimento de vocês é o que faz a casa. De qualquer forma, obrigado pelo retorno
 
+## O formato de 17/11: abertura "quem é e o que faz" e corpo curto (aprovado, "Amei")
+
+**Aberturas aprovadas.** Nome conferido + "Aqui é o Marcelo." + o que ele faz, com site e Google Ads, pro nicho, aqui em
+Salvador. Com dentista entra a formação dele, que é verdadeira e é a identidade mais forte.
+> Bom dia, Dra. Mônica! Aqui é o Marcelo. Me formei em odontologia esse ano e hoje faço site e Google Ads pra consultório aqui em Salvador.
+
+> Bom dia, Valma! Aqui é o Marcelo. Faço site e Google Ads pra clínica de estética aqui em Salvador.
+
+> Boa tarde, Marcelle! Aqui é o Marcelo. Faço site e Google Ads pra marcenaria aqui em Salvador.
+
+**Corpo escrito por ele (Vida e Beleza).** Abre no fato e não repete o que a abertura já disse. 35 palavras.
+> Percebi que vocês não têm site. Quem pesquisa criolipólise no Google não encontra uma página de vocês. Eu monto o site mostrando os 12 anos de clínica e a criolipólise. Posso te mostrar como ficaria?
+
+**Corpo no mesmo molde, aprovado (Prático Marcenaria).**
+> Percebi que vocês não têm site. Quem tá decidindo o orçamento de uma cozinha planejada só acha o Instagram de vocês. Eu monto o site com obras como a do Imbassaí Privilege na frente. Posso te mostrar como ficaria?
+
+Resultado: `[FALTA: envio e resposta; nenhuma saiu até 17/11]`.
+
 ## Pedido a cliente (Débora Reis, 09/11, escrito por ele)
 
 Sem explicar o motivo, com folga de tempo e em frases curtas.

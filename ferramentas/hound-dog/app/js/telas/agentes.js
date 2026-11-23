@@ -1040,11 +1040,12 @@ export default async function agentes(v, { params = {} } = {}) {
     if (!v.isConnected) return;
     const nov = $('[data-novidade]', v); if (nov) nov.innerHTML = '';
     avisoFarejador();
-    if (!ags.length) { $('[data-corpo]', v).innerHTML = `<div class="card">${vazio('robo', 'Nenhum lead acompanhado ainda', 'Clique em "Acompanhar lead" e escolha um. O agente dele lê a ficha, a investigação e a conversa e prepara a próxima mensagem.')}</div>`; return; }
+    if (!ags.length) { window.dispatchEvent(new CustomEvent('hounder:contador', { detail: { rota: 'agentes', n: 0, ids: [] } })); $('[data-corpo]', v).innerHTML = `<div class="card">${vazio('robo', 'Nenhum lead acompanhado ainda', 'Clique em "Acompanhar lead" e escolha um. O agente dele lê a ficha, a investigação e a conversa e prepara a próxima mensagem.')}</div>`; return; }
     const grupoDeLead = new Map(ags.map((a) => [a.empresa_id, grupoDe(a)]));
     if (filtroEsp && !esps.some((e) => e.id === filtroEsp)) filtroEsp = null;
     const estacoes = desenharEscritorio(grupoDeLead);
-    window.dispatchEvent(new CustomEvent('hounder:contador', { detail: { rota: 'agentes', n: [...grupoDeLead.values()].filter((g) => g === 'pronto' || g === 'voce').length } }));
+    const chamam = [...grupoDeLead].filter(([, g]) => g === 'pronto' || g === 'voce').map(([id]) => id);
+    window.dispatchEvent(new CustomEvent('hounder:contador', { detail: { rota: 'agentes', n: chamam.length, ids: chamam } }));
 
     const ordem = ordenar(ags, grupoDeLead);
     $('[data-suavez]', v).innerHTML = faixaSuaVez(grupoDeLead);

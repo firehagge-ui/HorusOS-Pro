@@ -42,6 +42,13 @@
 - **"Sem compromisso" e frases de liberdade de recusa:** a evidência é fraca. O efeito some nos estudos mais rigorosos. A casa corta porque é frase de vendedor.
 - **Perguntar ou dizer:** a abertura pergunta pouco e o corpo diz a oferta. Os dois lados ficam atendidos.
 
+## Complemento de 17/11/2026 (Reddit, 167 discussões)
+
+`fontes/pesquisa-reddit-whatsapp-2026-11-17.md`. O que mais fechou foi reativar quem já comprou (7% a 9% de venda), depois a
+apresentação por alguém de dentro, depois o frio que pede quase nada e fecha na voz ou na demo. Volume frio com oferta
+na primeira mensagem fechou 0 a 0,35%. As mudanças propostas (Parte 5) esperam a decisão do Marcelo na tarefa do
+Hounder; até lá, as regras acima continuam valendo.
+
 ## Junto com a pesquisa, sempre
 
 - Fala humana: `90-cara-de-ia.md`, `voz-marcelo.md` e o "Como escrever" de `_memoria/preferencias.md` (imperativo, frase reta, cena no presente, fechar com o que o dono ganha ou perde).

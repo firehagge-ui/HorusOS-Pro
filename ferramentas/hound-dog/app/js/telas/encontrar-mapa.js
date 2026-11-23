@@ -90,7 +90,7 @@ export function palco(v, { listaId = null, params = {} } = {}) {
       <div class="mz-mapa" data-mapa></div>
       <aside class="mz-panel">
         <header class="mz-panel-head">
-          <div class="mz-brand"><div class="mz-brand-ic">${icone('radar')}</div><div><div class="mz-brand-name">Encontrar clientes</div><div class="mz-brand-sub">Busca e leva pro funil</div></div></div>
+          <div class="mz-brand"><div class="mz-brand-ic">${icone('radar')}</div><div><div class="mz-brand-name">Buscar negócios</div><div class="mz-brand-sub">Busca e leva pro funil</div></div></div>
           <div class="mz-seg"><button type="button" class="mz-on" data-vista="mapa">Mapa</button><button type="button" data-vista="board">Painel</button></div>
         </header>
         <div class="mz-panel-body">

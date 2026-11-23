@@ -2,8 +2,9 @@
    HOUNDER — casca do app: login, barra lateral, rotas, paleta (Ctrl+K),
    notificações e status do Farejador
    ============================================================================= */
-import { sb, estado, carregarBase, ligarTempoReal, desligarTempoReal, ouvir, farejadorOnline } from './sb.js';
+import { sb, estado, carregarBase, ligarTempoReal, desligarTempoReal, ouvir, farejadorOnline, esperaAprovacao, agenteChama } from './sb.js';
 import { $, $$, el, esc, toast, menu, debounce, iniciais, relativo, erroAmigavel, botaoCarregando, fecharSobreposicoes } from './ui.js';
+import { pareceAutoResposta } from './revisor.js';
 import { icone, sparkClaude, logoHound } from './icones.js';
 
 const ROTAS = {
@@ -11,21 +12,62 @@ const ROTAS = {
   tarefas: { titulo: 'Tarefas', icone: 'checkc', mod: () => import('./telas/tarefas.js') },
   encontrar: { titulo: 'Encontrar clientes', icone: 'radar', mod: () => import('./telas/encontrar.js') },
   mercado: { titulo: 'Mercado', icone: 'mercado', mod: () => import('./telas/mercado.js') },
-  esteira: { titulo: 'Esteira', icone: 'esteira', mod: () => import('./telas/esteira.js') },
+  esteira: { titulo: 'Leads', icone: 'esteira', mod: () => import('./telas/esteira.js') },
   agentes: { titulo: 'Mesa de agentes', icone: 'robo', mod: () => import('./telas/agentes.js') },
+  caixa: { titulo: 'WhatsApp', icone: 'whatsapp', mod: () => import('./telas/caixa.js') },
   conversas: { titulo: 'Conversas', icone: 'whatsapp', mod: () => import('./telas/conversas.js') },
   disparos: { titulo: 'Disparos', icone: 'enviar', mod: () => import('./telas/disparos.js') },
   agenda: { titulo: 'Agenda', icone: 'agenda', mod: () => import('./telas/agenda.js') },
   clientes: { titulo: 'Clientes', icone: 'clientes', mod: () => import('./telas/clientes.js') },
   instagram: { titulo: 'Instagram', icone: 'instagram', mod: () => import('./telas/instagram.js') },
   relatorios: { titulo: 'Relatórios', icone: 'relatorio', mod: () => import('./telas/relatorios.js') },
+  funis: { titulo: 'Funis', icone: 'quadros', mod: () => import('./telas/funis.js') },
+  automacoes: { titulo: 'Automações', icone: 'raio', mod: () => import('./telas/automacoes.js') },
+  painel: { titulo: 'Painel do cliente', icone: 'tendencia', mod: () => import('./telas/painel.js') },
   claude: { titulo: 'Claude', icone: 'comentario', mod: () => import('./telas/claude.js') },
   ajustes: { titulo: 'Ajustes', icone: 'ajustes', mod: () => import('./telas/ajustes.js') },
   empresa: { titulo: 'Empresa', icone: 'predio', mod: () => import('./telas/esteira.js') },
 };
-const MENU = ['inicio', 'tarefas', 'agentes', 'encontrar', 'mercado', 'esteira', 'conversas', 'disparos', 'agenda', 'clientes', 'instagram', 'relatorios'];
+/* Menu em três grupos, na ordem do dia (13/11/2026, pedido do Marcelo: "a gente tá cheio de aba, cheio de coisa").
+   Telas que fazem o mesmo trabalho dividem um lugar do menu e viram abas no alto (LUGARES[].abas). As rotas antigas
+   continuam valendo (#/mercado, #/agentes?lead=, #/tarefas): notificação, tarefa e link antigo não quebram. */
+const LUGARES = {
+  inicio: { rotulo: 'Início', icone: 'inicio', href: 'inicio', conta: [] },
+  agenda: { rotulo: 'Agenda', icone: 'agenda', href: 'agenda', conta: ['agenda'] },
+  // Tarefas de volta ao menu, com item próprio (15/11/2026, Marcelo: "Retome a aba de tarefas"); desde 13/11 era só uma aba dentro da Agenda
+  tarefas: { rotulo: 'Tarefas', icone: 'checkc', href: 'tarefas', conta: ['tarefas'] },
+  buscar: { rotulo: 'Buscar', icone: 'radar', href: 'encontrar', conta: [], abas: [['encontrar', 'Negócios', 'radar'], ['mercado', 'Pesquisa de mercado', 'mercado']] },
+  esteira: { rotulo: 'Leads', icone: 'esteira', href: 'esteira', conta: ['esteira'], rotas: ['esteira', 'empresa'] },
+  /* WhatsApp (15/11/2026, "juntar os disparos com aba whatsapp e mesa de agentes, num lugar só"): a Caixa decide tudo,
+     lead por lead; a Fila (antigo Disparos) e a Mesa ficam como abas pra lote, histórico, diário e escritório.
+     #/conversas virou #/caixa (o navegar redireciona, então notificação e link antigo não quebram). */
+  /* Aba única desde 16/11/2026 (Marcelo: "Quero que disparos e as mensagens fiquem em uma aba só"): a Caixa mostra quem
+     vai receber mensagem em destaque e o material do lead do lado. A Fila (lote e histórico) e a Mesa continuam nas rotas
+     #/disparos e #/agentes, com botão no topo da Caixa. */
+  whatsapp: { rotulo: 'WhatsApp', icone: 'whatsapp', href: 'caixa', conta: ['caixa'], rotas: ['caixa', 'disparos', 'agentes', 'conversas'] },
+  /* Painel do cliente (16/11/2026, Marcelo: "Eu gostaria que a gente fizesse para a Débora"): os números do negócio de
+     cada cliente (o contador do site, o Google, o Instagram e o que ele conta), separados do Mapa. */
+  clientes: { rotulo: 'Clientes', icone: 'clientes', href: 'clientes', conta: [], abas: [['clientes', 'Clientes', 'clientes'], ['painel', 'Painel', 'tendencia']] },
+  /* Funis (16/11/2026, decisão 1 do PLANO-FUNIS.md: um lugar com duas abas, no grupo Clientes): os mapas de cartões de
+     cada cliente e da Horus, e a lista do que roda sozinho com o estado ao vivo. */
+  funis: { rotulo: 'Funis', icone: 'quadros', href: 'funis', conta: [], abas: [['funis', 'Mapas', 'quadros'], ['automacoes', 'Automações', 'raio']] },
+  instagram: { rotulo: 'Instagram', icone: 'instagram', href: 'instagram', conta: [] },
+  relatorios: { rotulo: 'Relatórios', icone: 'relatorio', href: 'relatorios', conta: [] },
+};
+const GRUPOS = [
+  { titulo: 'Meu dia', itens: ['inicio', 'whatsapp', 'tarefas', 'agenda'] },
+  { titulo: 'Prospectar', itens: ['buscar', 'esteira'] },
+  { titulo: 'Clientes', itens: ['clientes', 'funis', 'instagram', 'relatorios'] },
+];
+/** Em que lugar do menu cada rota mora (Claude e Ajustes ficam fora dos grupos). */
+const LUGAR_DA_ROTA = Object.fromEntries(Object.entries(LUGARES)
+  .flatMap(([id, l]) => (l.rotas || (l.abas || []).map((a) => a[0]).concat(l.href)).map((r) => [r, id])));
 
-const contadores = { conversas: 0, agenda: 0, esteira: 0, tarefas: 0, agentes: 0 };
+const contadores = { conversas: 0, agenda: 0, esteira: 0, tarefas: 0, agentes: 0, disparos: 0, caixa: 0 };
+/* WhatsApp conta LEADS na sua vez, cada um uma vez: mensagem pra aprovar (Fila), agente chamando (Mesa) e lead que
+   falou por último. Com a Caixa aberta, vale o número exato dela (ids no evento hounder:contador). */
+let idsAprovar = new Set(), idsMesa = new Set(), idsConversa = new Set(), idsCaixa = null;
+function somarEnvios() { contadores.caixa = rotaAtual === 'caixa' && idsCaixa ? idsCaixa.size : new Set([...idsAprovar, ...idsMesa, ...idsConversa]).size; }
 let limparTela = null;
 let rotaAtual = null;
 let fecharPaleta = null;
@@ -131,6 +173,7 @@ function montarCasca() {
           <button class="btn prim" data-novo>${icone('mais')}<span class="rotulo-novo">Novo</span></button>
         </div>
       </header>
+      <nav class="abas sub-telas hide" id="sub-telas" aria-label="Telas desta parte"></nav>
       <main class="vista" id="vista" tabindex="-1"></main>
     </div>
     <nav class="barra-mob" id="barra-mob" aria-label="Atalhos"></nav>
@@ -149,7 +192,7 @@ function montarCasca() {
     { icone: 'checkc', rotulo: 'Nova tarefa', fn: async () => (await import('./telas/tarefas.js')).editarTarefa() },
     { icone: 'agenda', rotulo: 'Agendar compromisso', fn: async () => (await import('./acoes.js')).agendar() },
     { icone: 'planilha', rotulo: 'Enviar planilha', fn: () => { location.hash = '#/encontrar?planilha=1'; } },
-    { icone: 'radar', rotulo: 'Farejar clientes com o Claude', fn: () => { location.hash = '#/encontrar'; } },
+    { icone: 'radar', rotulo: 'Buscar negócios', fn: () => { location.hash = '#/encontrar'; } },
     { icone: 'mercado', rotulo: 'Nova pesquisa de mercado', fn: () => { location.hash = '#/mercado?nova=1'; } },
     '-',
     { icone: 'comentario', rotulo: 'Perguntar ao Claude', fn: () => { location.hash = '#/claude'; } },
@@ -172,21 +215,23 @@ function alternarMenu(abrir) {
   document.body.classList.toggle('menu-aberto', novo);
 }
 
+function contaDe(id) { return LUGARES[id].conta.reduce((a, c) => a + (contadores[c] || 0), 0); }
+
 function desenharNav() {
   const nav = $('#nav'); if (!nav) return;
-  nav.innerHTML = MENU.map((id) => {
-    const r = ROTAS[id];
-    const n = contadores[id];
-    const badge = n ? `<span class="badge ${id === 'conversas' ? 'verde' : id === 'esteira' || id === 'tarefas' ? '' : 'acc'}">${n > 99 ? '99+' : n}</span>` : '';
-    return `<a href="#/${id}" data-rota="${id}">${icone(r.icone)}<span>${r.titulo}</span>${badge}</a>`;
-  }).join('');
-  // Barra de baixo do celular (11/11/2026, pedido do Marcelo: usar o Hounder pelo telefone): as telas do dia a um toque
+  // Sem os títulos dos grupos (15/11/2026, Marcelo: "Tire esses títulos da aba lateral"): uma linha fina separa os grupos
+  nav.innerHTML = GRUPOS.map((g, i) => `${i ? '<div class="nav-sep" aria-hidden="true"></div>' : ''}${g.itens.map((id) => {
+    const l = LUGARES[id];
+    const n = contaDe(id);
+    const badge = n ? `<span class="badge ${id === 'whatsapp' ? 'verde' : id === 'esteira' || id === 'agenda' ? '' : 'acc'}">${n > 99 ? '99+' : n}</span>` : '';
+    return `<a href="#/${l.href}" data-lugar="${id}">${icone(l.icone)}<span>${l.rotulo}</span>${badge}</a>`;
+  }).join('')}`).join('');
+  // Barra de baixo do celular (11/11/2026; reorganizada em 13/11): o que se usa no dia, a um toque
   const barra = $('#barra-mob');
   if (barra) {
-    const curto = { inicio: 'Início', tarefas: 'Tarefas', conversas: 'Conversas', agentes: 'Mesa' };
-    barra.innerHTML = Object.keys(curto).map((id) => {
-      const n = contadores[id];
-      return `<a href="#/${id}" data-rota="${id}"><span class="bm-ic">${icone(ROTAS[id].icone)}${n ? `<i class="bm-n${id === 'conversas' ? ' verde' : ''}">${n > 99 ? '99+' : n}</i>` : ''}</span><span>${curto[id]}</span></a>`;
+    barra.innerHTML = ['inicio', 'whatsapp', 'agenda', 'esteira'].map((id) => {
+      const l = LUGARES[id], n = contaDe(id);
+      return `<a href="#/${l.href}" data-lugar="${id}"><span class="bm-ic">${icone(l.icone)}${n ? `<i class="bm-n${id === 'whatsapp' ? ' verde' : ''}">${n > 99 ? '99+' : n}</i>` : ''}</span><span>${l.rotulo}</span></a>`;
     }).join('') + `<button type="button" data-menu aria-label="Abrir menu"><span class="bm-ic">${icone('menu')}</span><span>Menu</span></button>`;
     $('[data-menu]', barra).onclick = () => alternarMenu();
   }
@@ -194,8 +239,18 @@ function desenharNav() {
 }
 
 function marcarAtivo() {
-  const base = rotaAtual === 'empresa' ? 'esteira' : rotaAtual;
-  $$('[data-rota]').forEach((a) => a.classList.toggle('ativo', a.dataset.rota === base));
+  const lugar = LUGAR_DA_ROTA[rotaAtual];
+  $$('[data-lugar]').forEach((a) => a.classList.toggle('ativo', a.dataset.lugar === lugar));
+  $$('.nav-claude[data-rota]').forEach((a) => a.classList.toggle('ativo', a.dataset.rota === rotaAtual));
+  // Abas no alto quando o lugar junta mais de uma tela
+  const sub = $('#sub-telas'); if (!sub) return;
+  const abas = LUGARES[lugar]?.abas;
+  sub.classList.toggle('hide', !abas);
+  sub.innerHTML = abas ? abas.map(([r, rot, ic]) => {
+    const n = contadores[r] || 0;
+    const on = r === rotaAtual;
+    return `<a href="#/${r}" class="${on ? 'on' : ''}"${on ? ' aria-current="page"' : ''}>${icone(ic)}${rot}${n ? `<span class="badge ${r === 'agentes' ? 'acc' : ''}">${n > 99 ? '99+' : n}</span>` : ''}</a>`;
+  }).join('') : '';
 }
 
 function desenharFarejador() {
@@ -216,21 +271,26 @@ async function atualizarContadores() {
     const hojeBahia = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bahia' });
     const [conv, ag, at, tf, ags, rasc] = await Promise.all([
       // Só conversa ligada a uma ficha do CRM conta (pedido do Marcelo, 29/09/2026): número solto não é da operação
-      sb.from('whatsapp_conversas').select('nao_lidas').gt('nao_lidas', 0).eq('arquivada', false).eq('silenciada', false).not('empresa_id', 'is', null),
+      sb.from('whatsapp_conversas').select('empresa_id,nao_lidas,ultima_direcao,ultima_em,ultima_mensagem').eq('arquivada', false).eq('silenciada', false).not('empresa_id', 'is', null).or(`nao_lidas.gt.0,ultima_direcao.eq.in`).limit(400),
       sb.from('agenda').select('id', { count: 'exact', head: true }).gte('inicio', hoje.toISOString()).lt('inicio', amanha.toISOString()).eq('status', 'agendado'),
       sb.from('vw_atencao').select('id', { count: 'exact', head: true }),
       // Tarefas atrasadas ou para hoje
       sb.from('tarefas').select('id', { count: 'exact', head: true }).in('status', ['a_fazer', 'fazendo', 'travada']).lte('prazo', hojeBahia),
       // Mesa de agentes (30/09): leads com mensagem pra aprovar ou pedido do agente pra você
       sb.from('agentes').select('empresa_id,fase,precisa_de_voce').eq('status', 'ativo'),
-      sb.from('disparos').select('empresa_id').eq('status', 'rascunho'),
+      sb.from('disparos').select('empresa_id,passo,tipo,status,sugerido_para').eq('status', 'rascunho'),
     ]);
     contadores.conversas = (conv.data || []).reduce((a, c) => a + (c.nao_lidas || 0), 0);
+    // Lead que falou por último (não a saudação automática) nos últimos 7 dias, ou com mensagem não lida: a vez é sua
+    idsConversa = new Set((conv.data || []).filter((c) => c.nao_lidas > 0 || (c.ultima_direcao === 'in' && !pareceAutoResposta(c.ultima_mensagem || '') && Date.now() - new Date(c.ultima_em) < 7 * 864e5)).map((c) => c.empresa_id));
     contadores.agenda = ag.count || 0;
     contadores.esteira = at.count || 0;
     contadores.tarefas = tf.count || 0;
     const comRascunho = new Set((rasc.data || []).map((d) => d.empresa_id));
-    if (rotaAtual !== 'agentes') contadores.agentes = (ags.data || []).filter((a) => comRascunho.has(a.empresa_id) || (a.fase === 'precisa_voce' && a.precisa_de_voce)).length;
+    // A tela aberta manda o número exato dela (evento hounder:contador); aqui só se conta o que não está aberto
+    if (rotaAtual !== 'agentes') { idsMesa = new Set((ags.data || []).filter((a) => agenteChama(a, comRascunho)).map((a) => a.empresa_id)); contadores.agentes = idsMesa.size; }
+    if (rotaAtual !== 'disparos') { idsAprovar = new Set((rasc.data || []).filter(esperaAprovacao).map((d) => d.empresa_id)); contadores.disparos = idsAprovar.size; }
+    somarEnvios();
     desenharNav();
   } catch (e) { console.warn('[contadores]', e); }
 }
@@ -248,6 +308,8 @@ export function parseHash() {
 async function navegar() {
   if (!estado.carregado) return;
   const { rota, args, params } = parseHash();
+  // A antiga tela Conversas virou a Caixa do WhatsApp (15/11/2026): o link antigo abre a mesma conversa lá
+  if (rota === 'conversas') { location.replace(args[0] ? `#/caixa?conv=${args[0]}` : '#/caixa'); return; }
   const def = ROTAS[rota];
   if (!def) { location.hash = '#/inicio'; return; }
   fecharSobreposicoes();
@@ -297,10 +359,10 @@ function abrirPaleta() {
     { g: 'Ações', icone: 'usuariomais', rotulo: 'Novo lead', fn: async () => (await import('./acoes.js')).novoLead() },
     { g: 'Ações', icone: 'agenda', rotulo: 'Agendar compromisso', fn: async () => (await import('./acoes.js')).agendar() },
     { g: 'Ações', icone: 'planilha', rotulo: 'Enviar planilha', fn: () => { location.hash = '#/encontrar?planilha=1'; } },
-    { g: 'Ações', icone: 'radar', rotulo: 'Farejar clientes com o Claude', fn: () => { location.hash = '#/encontrar'; } },
+    { g: 'Ações', icone: 'radar', rotulo: 'Buscar negócios', fn: () => { location.hash = '#/encontrar'; } },
     { g: 'Ações', icone: 'mercado', rotulo: 'Nova pesquisa de mercado', fn: () => { location.hash = '#/mercado?nova=1'; } },
     { g: 'Ações', icone: 'comentario', rotulo: 'Perguntar ao Claude', fn: () => { location.hash = '#/claude'; } },
-    ...[...MENU, 'claude', 'ajustes'].map((id) => ({ g: 'Telas', icone: ROTAS[id].icone, rotulo: `Ir para ${ROTAS[id].titulo}`, fn: () => { location.hash = `#/${id}`; } })),
+    ...['inicio', 'caixa', 'agenda', 'tarefas', 'encontrar', 'mercado', 'esteira', 'disparos', 'agentes', 'clientes', 'painel', 'instagram', 'relatorios', 'claude', 'ajustes'].map((id) => ({ g: 'Telas', icone: ROTAS[id].icone, rotulo: `Ir para ${ROTAS[id].titulo}`, fn: () => { location.hash = `#/${id}`; } })),
   ];
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   function desenhar() {
@@ -403,7 +465,7 @@ function ligarNotificacoes() {
     // Mensagem pronta: o aviso já mostra o começo do texto proposto, pra saber o que vai aprovar antes de abrir
     const { data: rd } = e.decisao === 'mensagem' ? await sb.from('disparos').select('texto').eq('empresa_id', e.empresa_id).eq('status', 'rascunho').order('criado_em', { ascending: false }).limit(1) : { data: null };
     notificar({ chave: `ev:${e.id}`, tipo: e.decisao === 'mensagem' ? 'aprovacao' : 'agente', icone: e.decisao === 'mensagem' ? 'check' : 'robo', titulo,
-      texto: (rd?.[0]?.texto ? `«${rd[0].texto}»` : ag?.precisa_de_voce || e.leitura || e.porque || '').slice(0, 90), link: `#/agentes?lead=${e.empresa_id}&revisar=1` });
+      texto: (rd?.[0]?.texto ? `«${rd[0].texto}»` : ag?.precisa_de_voce || e.leitura || e.porque || '').slice(0, 90), link: `#/caixa?lead=${e.empresa_id}` });
   });
   ouvir('whatsapp_mensagens', async (p) => {
     if (p.eventType !== 'INSERT' || p.new?.direcao !== 'in') return;
@@ -412,14 +474,23 @@ function ligarNotificacoes() {
     const { data: c } = await sb.from('whatsapp_conversas').select('silenciada, empresa_id').eq('id', p.new.conversa_id).maybeSingle();
     if (c?.silenciada || !c?.empresa_id) return;
     const emp = estado.empresas.find((x) => x.id === c.empresa_id)?.nome;
-    notificar({ chave: `msg:${p.new.id}`, tipo: 'conversa', icone: 'whatsapp', titulo: emp ? `${emp} respondeu` : 'Nova mensagem no WhatsApp', texto: (p.new.texto || '[mídia]').slice(0, 70), link: `#/conversas/${p.new.conversa_id}` });
+    notificar({ chave: `msg:${p.new.id}`, tipo: 'conversa', icone: 'whatsapp', titulo: emp ? `${emp} respondeu` : 'Nova mensagem no WhatsApp', texto: (p.new.texto || '[mídia]').slice(0, 70), link: `#/caixa?conv=${p.new.conversa_id}` });
   });
   ouvir('whatsapp_conversas', () => contadoresDepois());
   ouvir('agenda', () => contadoresDepois());
   ouvir('tarefas', () => contadoresDepois());
   ouvir('agentes', () => contadoresDepois());
   // A Mesa conhece a trava do passo 2 (mensagem que espera o lead não conta); com ela aberta, o número dela vale
-  window.addEventListener('hounder:contador', (ev) => { const { rota, n } = ev.detail || {}; if (rota in contadores && contadores[rota] !== n) { contadores[rota] = n; desenharNav(); } });
+  window.addEventListener('hounder:contador', (ev) => {
+    const { rota, n, ids } = ev.detail || {};
+    if (!(rota in contadores)) return;
+    if (ids && rota === 'agentes') idsMesa = new Set(ids);
+    if (ids && rota === 'disparos') idsAprovar = new Set(ids);
+    if (ids && rota === 'caixa') idsCaixa = new Set(ids);
+    const antes = [contadores[rota], contadores.caixa];
+    contadores[rota] = n; somarEnvios();
+    if (antes[0] !== n || antes[1] !== contadores.caixa) desenharNav();
+  });
   ouvir('disparos', () => contadoresDepois());
   ouvir('empresas', () => contadoresDepois());
   ouvir('farejador_status', () => desenharFarejador());

@@ -5,6 +5,34 @@
 > Fonte de dados: `node ferramentas/hound-dog/scripts/aprender.mjs` (edições do Marcelo no Disparos,
 > variante escolhida, quem respondeu). Padrão que aparece duas vezes vira regra na doutrina.
 
+## 17/11 · Dra. Mônica, Vida e Beleza e Prático · o formato que ele aprovou
+
+- **"Amei" na abertura que diz quem é e o que faz, e o corpo reescrito por ele, mais curto.** Abertura: "Bom dia, [nome]!
+  Aqui é o Marcelo. [Me formei em odontologia esse ano e hoje] faço site e Google Ads pra [nicho] aqui em Salvador." Ele
+  perguntou se o "da Horus" atrapalhava. A pesquisa diz que se identificar ajuda (descobertas 5 e 10), mas "Horus" é um
+  nome que o lead não conhece. O que ele faz diz mais, e com dentista a formação dele é a identidade mais forte.
+  Corpo dele, 35 palavras: "Percebi que vocês não têm site. Quem pesquisa [serviço] no Google não encontra uma página
+  de vocês. Eu monto o site mostrando [o que eles têm de melhor]. Posso te mostrar como ficaria?" Muda: **a abertura
+  diz quem é e o que faz, com site e Google Ads. O corpo abre no fato e não repete o que a abertura já disse.** É a
+  terceira vez que o corpo dele, mais curto, ganha do meu (Michele 03/11, Débora 09/11).
+
+## Limpeza de 15/11 (22 leads apagados do Hounder; backup e resumo em `_gestao/hounder-apagados-2026-11-15/`)
+
+- **15/11 · Danyfisio, Cardamomo, Jeanne, Cavalcante, Revita · "já tem site, e R$ 1.200 pra corrigir não muda nada
+  pra ela".** Cinco leads gastaram triagem ou investigação e caíram pelo mesmo motivo: o negócio já tinha
+  funcionando o que a gente venderia (site, cardápio por link, agenda Clinicorp com página própria, agência com
+  anúncio). O defeito que achamos era real, mas consertá-lo não mudava o resultado do dono. Muda: **na triagem,
+  pergunte "se eu consertar isso, o dono ganha um cliente a mais?"; se o que ele tem já funciona, descarte antes de
+  investigar.** Mesma família de "fato que ele arruma em 1 minuto" (regra 4 da pesquisa) e de "achar agência muda a
+  tese" (Revita, 25/09).
+- **15/11 · Harmony e Spaço Saúde · lead em Perdido ainda tinha mensagem pronta e agente ligado.** Seis agentes
+  seguiam ativos e dois rascunhos esperavam aprovação em leads perdidos, e o follow-up da Harmony apareceu como "sua
+  vez" na Caixa nova. Muda: **mover pra Perdido fecha tudo na hora: cancela os rascunhos e encerra o agente.** A
+  Caixa já esconde lead perdido sem mensagem nova (15/11).
+- O placar dos 22: nenhum virou cliente; 9 tiveram abordagem por WhatsApp (dois passos antigo), 8 responderam como
+  gente e nenhum chegou a reunião; o resto caiu na triagem, em proposta sem fechamento (Washington, Amparo, Leal,
+  Sates) ou no gatekeeper (Mullsanni). As lições de cada um já estavam aqui e nos cadernos de nicho.
+
 ## Ritual da sexta de 05/11 (placar + aprender 7)
 
 - **Lead qualificado parado não vira dado.** Na semana saiu 1 envio (Michele, 04/11, sem resposta). New Place e
@@ -128,6 +156,39 @@ Bioclin ficou com a nova, sem o pedido de horário. O que isso ensina:
   15/10). A pesquisa chama isso de "a estratégia com mais relatos de fracasso em 2026" (Parte 1, item 6; T1 e T2).
 
 ## Correções do Marcelo
+
+- **14/11 · Clínica Michele Oliveira · a Michele nunca recebeu mensagem nenhuma.** Na ficha ela aparece como
+  "Abordado" desde 04/11, mas nada chegou até ela:
+  - A abertura de 04/11 foi pro número da bio, o (75) 98326-0939, que eu recomendei em 03/11. Ficou em um tique. Quem
+    percebeu foi o Marcelo ("acho que não é esse o número"), não o Hounder.
+  - A abertura nova pro (71) da ficha do Google, marcada pra 06/11 às 9h30, não saiu. O PC ficou desligado das 22h33 de
+    05/11 às 11h50 de 06/11. Às 18h42 de 06/11 alguém tirou a mensagem da agenda pelo painel. Ela voltou a "Para
+    aprovar", com a data sugerida de 09/11, e está lá até hoje.
+  - Em 04/11 a abertura já tinha saído às 12h58 em vez de 9h30, porque o Farejador estava fora do ar.
+
+  Muda: **toda abertura tem de ser conferida no dia seguinte.** Se ficou em um tique depois de 24 horas, o número não
+  serve. Use o da ficha do Google, que é onde o paciente liga. Antes de deixar mensagem marcada pra manhã, confirme que o
+  PC passa a noite ligado. "Abordado" só conta quando a mensagem foi entregue. Mesma família de "lead qualificado parado
+  não vira dado" (05/11).
+- **06/11 · Dra. Mônica Pita · "E se eu fosse mandar para a Monica, passaria?"** Ele propôs pra uma dentista com
+  recepção o mesmo modelo que funcionou com a Débora: "Encontrei seu trabalho procurando X... Você já tem um site próprio
+  ou concentra no Instagram?". O revisor deixou passar (0 vetos), mas a pesquisa barrou o texto por cinco motivos:
+  - abertura e corpo vão juntos (regra 2);
+  - "portfólio" de dentista é antes e depois, que o CFO veta;
+  - o fato só fala do que falta, como no caso Bioclin (regra 4);
+  - a pergunta é de pescaria (regras 5 e 6);
+  - "procurando X" é uma busca que ninguém fez.
+
+  O que ficou do modelo dele foi a cena de quem procura por ela ("Quem pesquisa seu nome no Google encontra sua
+  ficha..."). Na Débora, quem fez a diferença foi o contexto e não o texto. Ela trabalha sozinha, lê o próprio WhatsApp,
+  não é regulada e estava num momento ruim. Muda: **a mensagem que funcionou num lead não se copia pra outro.** Leve
+  dela o movimento (o olhar de quem procura, as palavras do próprio lead) e passe o resto pela pesquisa. Prefira quem lê
+  o próprio WhatsApp.
+- **05/11 · Clínica Michele Oliveira · "colocasse que em algumas horas ou no outro dia eu poderia já mostrar".** Eu tinha
+  tirado o "amanhã" do corpo, e ele quis de volta a promessa de rapidez. Voltou: "Posso te mostrar amanhã como ficaria?".
+  Ele também queria "de graça" no corpo. Recomendei deixar o grátis só na resposta ao sim, junto com o preço, porque
+  "de graça" no começo e preço no fim viram armadilha (regra 8, T1). **Isso continua decisão dele.** Muda: **prazo
+  curto e concreto fica no corpo. O "não paga nada" vai junto com a faixa de preço, na resposta ao sim.**
 
 - **10/11 · Débora Reis · escolha silenciosa no pedido dos projetos.** O rascunho v4 começava direto no pedido. Ele
   mandou em três balões: "Queria te pedir uma coisinha. Pode responder quando tiver um tempo, tá?", depois "Me diga se já

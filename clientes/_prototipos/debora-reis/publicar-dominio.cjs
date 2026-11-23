@@ -79,6 +79,12 @@ for (const pg of PAGINAS) {
     h = h.replace(/<dl><\/dl>/g, '');
   }
 
+  // 16/11 (Marcelo, painel da Débora no Hounder): o contador de visitas só no domínio. assets/medida.js grava cada página
+  // aberta e cada clique de contato, sem cookie e sem dado pessoal (tabela site_eventos, migração 024 do Hounder).
+  // Ele mesmo ignora o esboço, o navegador automático e quem abriu o site pelo botão "Abrir o site sem contar" do
+  // Painel do Hounder (o endereço leva #n, que o script grava no navegador e apaga da barra na hora).
+  h = trocar(h, /<\/body>/, '<script src="assets/medida.js" defer></script>\n</body>', pg);
+
   // nada de peça de venda pode sobrar numa página pública
   for (const proibido of [/href="(ideias|guia)\.html/, /noindex/, /Demonstração/, /Simulação/, /class="demo"/]) {
     if (proibido.test(h)) throw new Error(`${pg}: sobrou ${proibido}`);

@@ -22,6 +22,7 @@ import { rotinaFollowup, claudeAutomatico } from './followup.mjs';
 import { talvezResponder } from './resposta-auto.mjs';
 import { agenteDa, pedirCiclo } from '../lib/agentes.mjs';
 import { pareceAutoResposta } from '../app/js/revisor.js';
+import { sincronizarMensagensRepo } from '../lib/mensagens-repo.mjs';
 
 carregarEnv();
 const VERSAO = '1.0.0';
@@ -389,6 +390,13 @@ async function inicio() {
   setTimeout(rotinaFollowup, 45000);
   setInterval(rotinaMidia, 60000);   // 📣 Mídia: agenda própria em social_rotinas (ferramentas/social/ARQUITETURA.md §7)
   setTimeout(rotinaMidia, 20000);
+  // Mensagens combinadas → MENSAGENS.md da pasta do cliente (16/11/2026, "Funil, ficha do Hounder e repositório sempre
+  // sincronizados"): mudou no Funil ou na ficha, o arquivo do repositório acompanha em até um minuto
+  const rotinaMensagensRepo = () => sincronizarMensagensRepo()
+    .then((m) => { if (m.length) log('mensagens', `atualizado: ${m.join(', ')}`); })
+    .catch((e) => logErro('mensagens', e));
+  setInterval(rotinaMensagensRepo, 60000);
+  setTimeout(rotinaMensagensRepo, 25000);
   log('farejador', 'no ar. O painel já pode mandar trabalho.');
 }
 

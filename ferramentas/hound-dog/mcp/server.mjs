@@ -317,4 +317,138 @@ servidor.registerTool('hd_conversas', {
   return convs;
 }));
 
+/* ------------------------------ Funis (16/11/2026): os mapas de cartões da tela Funis ------------------------------
+   O Marcelo conversa no chat e o mapa muda no Hounder (tempo real). Desenho e regras em PLANO-FUNIS.md. */
+const CARTAO_FUNIL = z.object({
+  id: z.string().describe('Único no mapa, curto: "site", "m_form", "o_upsell"'),
+  tipo: z.enum(['etapa', 'origem', 'pagina', 'msg', 'conteudo', 'oferta', 'auto', 'decisao', 'fase']).optional(),
+  estado: z.string().optional().describe('feito, andando, voce (sua vez), espera, agendado, futuro, fechado (de boca), hipotese, falta (não existe), desligada, botao, sozinho'),
+  titulo: z.string().optional(), linha: z.string().optional(), detalhe: z.string().optional(), x: z.number().optional(), y: z.number().optional(),
+  canal: z.string().optional().describe('Ícone: googlemaps, google, googleads, instagram, whatsapp, meta, facebook, tiktok, youtube, gmail, googleanalytics, googlesearchconsole, googledrive, googlecalendar, claude, site, pagina, formulario, dinheiro, contrato, documento, agenda, pessoa, fotos, video, estrela, telefone, anuncio, hounder'),
+  oferta: z.enum(['principal', 'upsell', 'downsell', 'cross', 'recorrencia', 'outro']).optional().describe('Só em oferta. Venda tem duas saídas (comprou / não comprou); "outro" tem uma'),
+  quando: z.string().optional(), entao: z.string().optional(),
+  auto: z.string().optional().describe('Só quando a automação existe de verdade: chave de app/js/automacoes.js (envio, aviso, followup, leitura, resposta_auto, perdido, resumo, lembretes, repetir, job:buscar, job:montar_lote, job:investigar, job:proposta, rotina:publicar...)'),
+  num: z.string().optional(), data: z.string().optional(), quem: z.string().optional(), ativo: z.string().optional().describe('Entrega no ar: "No ar"'),
+  tarefas_ids: z.array(z.string()).optional().describe('Tarefas do Hounder que o cartão lê ao vivo'),
+  medida: z.object({ rot: z.string(), val: z.string().nullable(), de: z.string().optional() }).optional().describe('val null = não medido (nada estimado)'),
+  links: z.array(z.object({ rot: z.string(), url: z.string() })).optional(),
+  posts: z.array(z.object({ t: z.string(), e: z.enum(['falta', 'esboco', 'aprovado', 'agendado', 'publicado']) })).optional(),
+  fonte: z.string().optional(), estagio: z.string().optional().describe('Estágio da esteira contado ao vivo (cartão tipo fase)'),
+}).passthrough();
+const LIGACAO = z.array(z.union([z.string(), z.number()])).describe('[de, para] ou [de, para, 2] (saída "não comprou" da oferta)');
+
+servidor.registerTool('hd_funis', {
+  title: 'Ver os mapas (Funis)',
+  description: 'Sem id: lista os mapas da tela Funis (id, nome, cliente, modelo, quantos cartões e quantos na vez do Marcelo). Com id: o mapa inteiro, com cartões, ligações e faixas. Os números do negócio do cliente (site, tráfego) não moram aqui.',
+  inputSchema: { id: z.string().optional(), empresa_id: z.string().optional() },
+}, envolver(async ({ id, empresa_id }) => {
+  if (id) {
+    const f = await q1('select f.*, e.nome empresa from funis f left join empresas e on e.id = f.empresa_id where f.id = $1', [id]);
+    if (!f) throw new Error('Mapa não encontrado');
+    // As mensagens moram em mensagens_combinadas (migração 025): vão junto, por cartão
+    f.mensagens = await q('select id, cartao, rotulo, status, versao, nota, texto, enviada_em from mensagens_combinadas where funil_id = $1 and status <> $2 order by cartao, ordem', [id, 'descartada']);
+    return f;
+  }
+  const p = []; const cond = ['not f.arquivado'];
+  if (empresa_id) { p.push(empresa_id); cond.push(`f.empresa_id = $${p.length}`); }
+  return q(`select f.id, f.nome, f.modelo, f.empresa_id, e.nome empresa, jsonb_array_length(f.cartoes) cartoes, jsonb_array_length(f.ligacoes) ligacoes,
+      (select count(*) from jsonb_array_elements(f.cartoes) c where c->>'estado' = 'voce')::int na_sua_vez, f.atualizado_em, f.atualizado_por
+    from funis f left join empresas e on e.id = f.empresa_id where ${cond.join(' and ')} order by f.ordem, f.criado_em`, p);
+}));
+
+servidor.registerTool('hd_salvar_funil', {
+  title: 'Criar ou mudar um mapa (Funis)',
+  description: 'Cria um mapa (sem id; nome obrigatório; empresa_id vazio = mapa da Horus) ou muda um existente. '
+    + 'Pra mexer sem reescrever: cartoes_mudar (junta pelo id: o cartão que existe recebe só os campos mandados; id novo entra), cartoes_tirar (ids; leva as ligações junto), '
+    + 'ligar e desligar. cartoes, ligacoes e faixas inteiros substituem tudo. '
+    + 'Automação nova entra como cartão tipo "auto", estado "falta", com quando/entao; só ganha "auto" (a chave) quando existir no Farejador. '
+    + 'Nada inventado: número que não se mede vai com medida.val null ("não medido").',
+  inputSchema: {
+    id: z.string().optional(), nome: z.string().optional(), empresa_id: z.string().nullable().optional(),
+    modelo: z.enum(['cliente', 'aquisicao', 'vendas', 'recuperacao', 'campanha', 'livre']).optional(), descricao: z.string().optional(), arquivado: z.boolean().optional(),
+    cartoes: z.array(CARTAO_FUNIL).optional(), ligacoes: z.array(LIGACAO).optional(), faixas: z.array(z.object({ nome: z.string(), x: z.number(), y: z.number() })).optional(),
+    cartoes_mudar: z.array(CARTAO_FUNIL).optional(), cartoes_tirar: z.array(z.string()).optional(), ligar: z.array(LIGACAO).optional(), desligar: z.array(LIGACAO).optional(),
+  },
+}, envolver(async ({ id, cartoes_mudar, cartoes_tirar, ligar, desligar, ...f }) => {
+  const atual = id ? await q1('select * from funis where id = $1', [id]) : null;
+  if (id && !atual) throw new Error('Mapa não encontrado');
+  if (!id && !f.nome) throw new Error('Para criar, mande o nome');
+  if ([...(f.cartoes || []), ...(cartoes_mudar || [])].some((c) => c.mensagens)) {
+    throw new Error('Mensagem não mora mais dentro do cartão (16/11/2026). Use hd_salvar_mensagem com funil_id e cartao: o texto fica um só no Funil, na ficha e no MENSAGENS.md da pasta do cliente.');
+  }
+  let cartoes = structuredClone(f.cartoes ?? atual?.cartoes ?? []);
+  let ligacoes = structuredClone(f.ligacoes ?? atual?.ligacoes ?? []);
+  for (const c of cartoes_mudar || []) {
+    const i = cartoes.findIndex((x) => x.id === c.id);
+    if (i >= 0) cartoes[i] = { ...cartoes[i], ...c };
+    else cartoes.push({ tipo: 'etapa', estado: 'futuro', x: 40, y: 40, titulo: 'Cartão novo', ...c });
+  }
+  if (cartoes_tirar?.length) {
+    const fora = new Set(cartoes_tirar);
+    cartoes = cartoes.filter((c) => !fora.has(c.id));
+    ligacoes = ligacoes.filter(([a, b]) => !fora.has(a) && !fora.has(b));
+  }
+  const mesma = (l, m) => l[0] === m[0] && l[1] === m[1] && (Number(l[2]) || 1) === (Number(m[2]) || 1);
+  for (const l of desligar || []) ligacoes = ligacoes.filter((x) => !mesma(x, l));
+  for (const l of ligar || []) if (!ligacoes.some((x) => mesma(x, l))) ligacoes.push(Number(l[2]) === 2 ? [l[0], l[1], 2] : [l[0], l[1]]);
+  const ids = new Set(cartoes.map((c) => c.id));
+  if (ids.size !== cartoes.length) throw new Error('Há cartões com o mesmo id');
+  const soltas = ligacoes.filter(([a, b]) => !ids.has(a) || !ids.has(b));
+  if (soltas.length) throw new Error(`Ligação com cartão que não existe: ${JSON.stringify(soltas.slice(0, 3))}`);
+  const campos = { ...f, cartoes: JSON.stringify(cartoes), ligacoes: JSON.stringify(ligacoes), faixas: f.faixas ? JSON.stringify(f.faixas) : undefined, atualizado_por: AUTOR };
+  const chaves = Object.keys(campos).filter((k) => campos[k] !== undefined);
+  if (id) {
+    const r = await q1(`update funis set ${chaves.map((k, i) => `${k} = $${i + 2}`).join(', ')} where id = $1
+      returning id, nome, jsonb_array_length(cartoes) cartoes, jsonb_array_length(ligacoes) ligacoes`, [id, ...chaves.map((k) => campos[k])]);
+    return { ...r, aviso: 'Quem estiver com o mapa aberto vê a mudança sozinho (tempo real).' };
+  }
+  const r = await q1(`insert into funis (${chaves.join(', ')}) values (${chaves.map((_, i) => `$${i + 1}`).join(', ')}) returning id, nome`, chaves.map((k) => campos[k]));
+  return { ...r, abrir: `https://hound-dog-omega.vercel.app/#/funis?mapa=${r.id}` };
+}));
+
+/* ------------------------------ Mensagens combinadas (16/11/2026, migração 025) ------------------------------
+   Um texto só por mensagem a cliente: o cartão do Funil, a aba Mensagens da ficha e o MENSAGENS.md da pasta do cliente
+   leem a tabela mensagens_combinadas. Substitui a nota "Rascunho: ..." na linha do tempo como lugar do texto. */
+servidor.registerTool('hd_mensagens', {
+  title: 'Mensagens combinadas de um cliente',
+  description: 'As mensagens combinadas de uma empresa (para mandar, enviadas, versões antigas), com o cartão do mapa onde cada uma mora. É o mesmo texto do Funil, da ficha e do MENSAGENS.md da pasta do cliente.',
+  inputSchema: { empresa_id: z.string(), todas: z.boolean().optional().describe('true inclui substituídas e descartadas') },
+}, envolver(async ({ empresa_id, todas }) => q(`select m.id, m.rotulo, m.status, m.versao, m.nota, m.texto, m.enviada_em, m.funil_id, m.cartao,
+    (select c->>'titulo' from funis f, jsonb_array_elements(f.cartoes) c where f.id = m.funil_id and c->>'id' = m.cartao) cartao_titulo, m.atualizado_em
+  from mensagens_combinadas m where m.empresa_id = $1 ${todas ? '' : "and m.status in ('rascunho', 'enviada')"} order by m.ordem, m.criado_em`, [empresa_id])));
+
+servidor.registerTool('hd_salvar_mensagem', {
+  title: 'Gravar uma mensagem combinada',
+  description: 'Toda mensagem que o Claude escreve pra cliente (depois da /prospeccao) entra aqui, não em nota. Sem id: cria (empresa_id e texto; funil_id + cartao põem a mensagem no cartão do mapa, com o botão verde). '
+    + 'Com id: muda texto, rótulo, nota ou status. Versão nova de uma mensagem: mande substitui (o id da antiga) sem id; a antiga vira "substituida" e a nova herda o cartão com versao + 1. '
+    + 'Nunca marque "enviada" sem o envio ter acontecido (o botão verde marca sozinho; envio pelo celular, só quando o Marcelo contar). O MENSAGENS.md da pasta do cliente se regrava sozinho.',
+  inputSchema: {
+    id: z.string().optional(), substitui: z.string().optional().describe('id da versão anterior, que vira "substituida"'),
+    empresa_id: z.string().optional(), funil_id: z.string().nullable().optional(), cartao: z.string().nullable().optional(),
+    rotulo: z.string().optional(), texto: z.string().optional(), nota: z.string().nullable().optional(), ordem: z.number().int().optional(),
+    status: z.enum(['rascunho', 'enviada', 'substituida', 'descartada']).optional(),
+  },
+}, envolver(async ({ id, substitui, ...m }) => {
+  if (id) {
+    const campos = Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined));
+    if (campos.status === 'enviada') campos.enviada_em = new Date().toISOString();
+    const ks = Object.keys(campos);
+    if (!ks.length) throw new Error('Nada pra mudar');
+    return q1(`update mensagens_combinadas set ${ks.map((k, i) => `${k} = $${i + 2}`).join(', ')}, atualizado_por = '${AUTOR}' where id = $1 returning id, rotulo, status, versao`, [id, ...ks.map((k) => campos[k])]);
+  }
+  let base = {};
+  if (substitui) {
+    const velha = await q1('select * from mensagens_combinadas where id = $1', [substitui]);
+    if (!velha) throw new Error('A mensagem a substituir não existe');
+    if (velha.status === 'enviada') throw new Error('Essa versão já foi enviada: crie uma mensagem nova em vez de substituir');
+    base = { empresa_id: velha.empresa_id, funil_id: velha.funil_id, cartao: velha.cartao, rotulo: velha.rotulo, ordem: velha.ordem, versao: velha.versao + 1 };
+    await q(`update mensagens_combinadas set status = 'substituida', atualizado_por = '${AUTOR}' where id = $1`, [substitui]);
+  }
+  const nova = { ...base, ...Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined)), criado_por: AUTOR };
+  if (!nova.empresa_id || !nova.texto) throw new Error('Para criar, mande empresa_id e texto');
+  const ks = Object.keys(nova);
+  const r = await q1(`insert into mensagens_combinadas (${ks.join(', ')}) values (${ks.map((_, i) => `$${i + 1}`).join(', ')}) returning id, rotulo, status, versao`, ks.map((k) => nova[k]));
+  return { ...r, aviso: 'Aparece no cartão do mapa e na ficha na hora; o MENSAGENS.md da pasta do cliente se regrava em até um minuto (Farejador) ou com npm run mensagens.' };
+}));
+
 await servidor.connect(new StdioServerTransport());

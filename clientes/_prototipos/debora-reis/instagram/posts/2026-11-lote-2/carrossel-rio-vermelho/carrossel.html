@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Piso, cor, marcenaria e luz · Débora Reis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600&family=La+Belle+Aurore&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,401,500&display=swap">
+<style>
+  :root { --cal:#F3F0E8; --tinta:#1E1A17; --tinta-2:#5E554D; --madeira:#7A5233; --vermelho:#9E3326; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ccc; font-family:"Archivo",Arial,sans-serif; color:var(--tinta); }
+  .slide { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--cal); margin:0 0 40px; }
+  img.foto { position:absolute; display:block; object-fit:cover; }
+  .cheia { inset:0; width:100%; height:100%; }
+  .alto { top:0; left:0; width:1080px; height:960px; }
+  .faixa { position:absolute; left:0; right:0; top:960px; bottom:0; padding:58px 72px 0; }
+  .faixa p { font-size:38px; line-height:1.38; }
+  .rot { font-size:24px; letter-spacing:.16em; text-transform:uppercase; color:var(--madeira); margin-bottom:22px; font-weight:500; }
+  .cartao { position:absolute; left:56px; right:56px; bottom:56px; background:var(--cal); padding:44px 52px 40px; }
+  .cartao p { font-size:38px; line-height:1.36; }
+  .pe { position:absolute; left:72px; right:72px; bottom:44px; display:flex; justify-content:space-between;
+        font-size:24px; letter-spacing:.06em; text-transform:uppercase; color:var(--tinta-2); font-stretch:80%; }
+  /* capa: frase em letra de mão na faixa de cal, foto embaixo */
+  .capa .topo { position:absolute; top:0; left:0; right:0; height:400px; padding:78px 72px 0; }
+  .capa .mao { font-family:"La Belle Aurore",cursive; font-size:96px; line-height:1.04; }
+  .capa .sub { margin-top:22px; font-size:28px; letter-spacing:.1em; text-transform:uppercase; font-stretch:80%; color:var(--tinta-2); }
+  .capa img.foto { top:400px; left:0; width:1080px; height:950px; }
+  .frase { position:absolute; inset:0; padding:0 96px; display:flex; flex-direction:column; justify-content:center; }
+  .frase blockquote { font-family:"Boska",Georgia,serif; font-size:92px; line-height:1.06; }
+  .frase p { font-size:40px; line-height:1.36; margin-top:48px; max-width:820px; }
+  .frase p em { font-style:normal; color:var(--vermelho); }
+  .cta { background:var(--madeira); color:var(--cal); }
+  .cta .miolo { position:absolute; inset:0; padding:0 96px; display:flex; flex-direction:column; justify-content:center; }
+  .cta h2 { font-family:"Boska",Georgia,serif; font-weight:400; font-size:78px; line-height:1.08; }
+  .cta .nome { position:absolute; left:96px; right:96px; bottom:96px; border-top:1.5px solid rgba(243,240,232,.5); padding-top:30px; }
+  .cta .nome b { display:block; font-family:"Boska",Georgia,serif; font-weight:400; font-size:52px; }
+  .cta .nome span { display:block; margin-top:10px; font-size:24px; letter-spacing:.08em; text-transform:uppercase; font-stretch:80%; }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa -->
+<section class="slide capa">
+  <div class="topo">
+    <p class="mao">Piso, cor, marcenaria e luz.</p>
+    <p class="sub">O que mudou neste apartamento no Rio Vermelho</p>
+  </div>
+  <img class="foto" src="img/capa.jpg" alt="">
+</section>
+
+<!-- 2 · piso e cor -->
+<section class="slide">
+  <img class="foto alto" src="img/piso-cor.jpg" alt="">
+  <div class="faixa">
+    <p class="rot">Piso e cor</p>
+    <p>Trocamos o piso existente e as cores do apartamento.</p>
+  </div>
+</section>
+
+<!-- 3 · marcenaria -->
+<section class="slide">
+  <img class="foto cheia" src="img/marcenaria.jpg" alt="">
+  <div class="cartao">
+    <p class="rot">Marcenaria</p>
+    <p>Fizemos uma marcenaria personalizada para atender às necessidades das moradoras.</p>
+  </div>
+</section>
+
+<!-- 4 · luz -->
+<section class="slide">
+  <img class="foto alto" src="img/luz.jpg" alt="">
+  <div class="faixa">
+    <p class="rot">Luz</p>
+    <p>A iluminação também foi toda nova. Lâmpadas com temperatura de cor mais baixa criam uma atmosfera mais intimista e valorizam os itens de decoração.</p>
+  </div>
+</section>
+
+<!-- 5 · a frase forte -->
+<section class="slide">
+  <div class="frase">
+    <blockquote>Personalidade não precisa pedir licença.</blockquote>
+    <p>O <em>vermelho</em> aparece, mas o conjunto continua elegante.</p>
+  </div>
+  <div class="pe"><span>Débora Reis Arquitetura</span><span>Rio Vermelho · Salvador</span></div>
+</section>
+
+<!-- 6 · CTA -->
+<section class="slide cta">
+  <div class="miolo">
+    <h2>Salva este post pra quando for reformar a sua casa.</h2>
+  </div>
+  <div class="nome">
+    <b>Débora Reis</b>
+    <span>Arquiteta de interiores · CAU [FALTA: número do CAU] · Salvador</span>
+  </div>
+</section>
+
+</body>
+</html>

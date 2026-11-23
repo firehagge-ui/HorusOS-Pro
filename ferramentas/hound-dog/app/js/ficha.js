@@ -3,10 +3,11 @@
    do tempo, negócios e dinheiro, agenda, dossiê do Claude e WhatsApp
    ============================================================================= */
 import { sb, estado, ouvir, salvarEmpresa, registrarAtividade, criarJob, acompanharJob, farejadorOnline, estagio as achaEstagio, quem } from './sb.js';
-import { $, $$, el, esc, gaveta, toast, confirmar, perguntar, erroAmigavel, botaoCarregando, copiar, brl, relativo, dataHora, dataLonga, telefoneBonito, linkWhats, vazio, esqueleto, preencherMarkdown, menu, iniciais, num, diasDesde } from './ui.js';
+import { $, $$, el, esc, gaveta, toast, confirmar, perguntar, erroAmigavel, botaoCarregando, copiar, brl, relativo, dataHora, dataLonga, telefoneBonito, linkWhats, vazio, esqueleto, preencherMarkdown, menu, iniciais, num, diasDesde, debounce } from './ui.js';
 import { icone, sparkClaude } from './icones.js';
 import { proximaMensagem, detectarObjecoes } from './copiloto.js';
 import { editarEmpresa, agendar, moverEstagio, pedirMensagemClaude, TIPOS_AGENDA, linkGoogleAgenda, ORIGENS } from './acoes.js';
+import { carregarMensagens, htmlMensagemEditavel, ligarEdicao, novaMensagem } from './mensagens.js';
 
 const ICONE_TIPO = { nota: 'editar', estagio: 'esteira', ligacao: 'telefone', mensagem: 'enviar', whatsapp: 'whatsapp', reuniao: 'clientes', proposta: 'arquivo', pagamento: 'dinheiro', pesquisa: 'radar', claude: 'comentario', sistema: 'info', visita: 'mapa' };
 const NOMES_TIPO = { nota: 'Nota', ligacao: 'Ligação', mensagem: 'Mensagem enviada', whatsapp: 'WhatsApp', reuniao: 'Reunião', proposta: 'Proposta', pagamento: 'Pagamento', visita: 'Visita' };
@@ -24,7 +25,8 @@ export function seloTemp(t) { if (!TEMP[t]) return ''; const [c, i, r] = TEMP[t]
 export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
   const emp = estado.empresas.find((e) => e.id === id);
   if (!emp) { toast('Empresa não encontrada (pode ter sido excluída)', 'erro'); return; }
-  let abaAtual = aba;
+  // O Briefing virou parte da Geral (15/11/2026): quem pedir a aba antiga cai na Geral
+  let abaAtual = aba === 'dossie' ? 'geral' : aba;
   const limpezas = [];
   const g = gaveta({ aoFechar: () => { limpezas.forEach((f) => f()); if (aoFechar) aoFechar(); } });
   g.el.classList.add('ficha');
@@ -75,7 +77,7 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
         </div>
       </div>
       <nav class="abas ficha-abas">
-        ${[['geral', 'Geral', 'alvo'], ['tempo', 'Histórico', 'relogio'], ['negocios', 'R$', 'dinheiro'], ['agenda', 'Agenda', 'agenda'], ['dossie', 'Briefing', 'radar'], ['whats', 'WhatsApp', 'whatsapp']]
+        ${[['geral', 'Geral', 'alvo'], ['msgs', 'Mensagens', 'comentario'], ['tempo', 'Histórico', 'relogio'], ['negocios', 'R$', 'dinheiro'], ['agenda', 'Agenda', 'agenda'], ['whats', 'WhatsApp', 'whatsapp']]
           .map(([idA, r, ic]) => `<button class="${abaAtual === idA ? 'on' : ''}" data-aba="${idA}">${icone(ic)}${r}</button>`).join('')}
       </nav>`;
   }
@@ -89,8 +91,8 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
       if (abaAtual === 'tempo') return await abaTempo(c, e);
       if (abaAtual === 'negocios') return await abaNegocios(c, e);
       if (abaAtual === 'agenda') return await abaAgenda(c, e);
-      if (abaAtual === 'dossie') return await abaDossie(c, e);
       if (abaAtual === 'whats') return await abaWhats(c, e);
+      if (abaAtual === 'msgs') return await abaMsgs(c, e);
     } catch (err) {
       c.innerHTML = `<div class="vazio">${icone('alerta')}<b>Não carregou</b><span>${esc(erroAmigavel(err))}</span></div>`;
     }
@@ -105,7 +107,7 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
     const acao = b.dataset.acao;
     if (acao === 'fechar') g.fechar();
     if (acao === 'editar') editarEmpresa(e);
-    if (acao === 'investigar') { abaAtual = 'dossie'; desenharCab(); desenharCorpo().then(() => $('[data-investigar]', g.corpo)?.click()); }
+    if (acao === 'investigar') { abaAtual = 'geral'; desenharCab(); desenharCorpo().then(() => $('[data-investigar]', g.corpo)?.click()); }
     if (acao === 'agendar') agendar({ empresa_id: e.id, tipo: ['novo', 'qualificado', 'abordado', 'conversando'].includes(e.estagio) ? 'r1' : 'followup' });
     if (acao === 'claude') { g.fechar(); location.hash = `#/claude?empresa=${e.id}`; }
     if (acao === 'agente') (await import('./telas/agentes.js')).abrirAgente(e.id);
@@ -113,7 +115,7 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
     if (acao === 'proposta') (await import('./documentos.js')).abrirProposta(e).catch((err) => toast(erroAmigavel(err), 'erro'));
     if (acao === 'mais') {
       menu(b, [
-        { icone: 'radar', rotulo: 'Investigar (investigação profunda)', fn: () => { abaAtual = 'dossie'; desenharCab(); desenharCorpo().then(() => $('[data-investigar]', g.corpo)?.click()); } },
+        { icone: 'radar', rotulo: 'Investigar (investigação profunda)', fn: () => { abaAtual = 'geral'; desenharCab(); desenharCorpo().then(() => $('[data-investigar]', g.corpo)?.click()); } },
         { icone: 'comentario', rotulo: 'Mensagem personalizada (Claude)', fn: () => pedirMensagemClaude(e) },
         { icone: 'copiar', rotulo: 'Copiar dados da ficha', fn: () => copiar(textoFicha(e), 'Ficha copiada') },
         { icone: 'pasta', rotulo: e.pasta_repo ? `Copiar pasta: ${e.pasta_repo}` : 'Sem pasta no repositório', fn: () => e.pasta_repo && copiar(e.pasta_repo, 'Caminho copiado') },
@@ -132,6 +134,16 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
     try { await moverEstagio(atual(), ev.target.value); desenharCab(); if (abaAtual === 'geral' || abaAtual === 'tempo') desenharCorpo(); } catch { desenharCab(); }
   });
 
+  // A investigação mora na Geral: pesquisa nova ou mudança na fila deste lead redesenha (um ouvinte só por ficha)
+  const redesenharGeral = debounce(() => { if (abaAtual === 'geral') desenharCorpo(); }, 600);
+  limpezas.push(ouvir('pesquisas', (p) => { if (p.new?.empresa_id === id) redesenharGeral(); }));
+  // Mensagem mudou no Funil (ou em outra aba): a aba Mensagens acompanha, menos quando você está digitando nela
+  const redesenharMsgs = debounce(() => {
+    const digitando = document.activeElement?.matches?.('[data-msg-texto]') && g.corpo.contains(document.activeElement);
+    if (abaAtual === 'msgs' && !digitando) desenharCorpo();
+  }, 700);
+  limpezas.push(ouvir('mensagens_combinadas', (p) => { if ((p.new || p.old)?.empresa_id === id) redesenharMsgs(); }));
+  limpezas.push(ouvir('jobs', (p) => { if (p.new?.tipo === 'investigar_empresa' && p.new?.empresa_id === id) redesenharGeral(); }));
   limpezas.push(ouvir('empresas', (p) => { if (p.new?.id === id) { desenharCab(); } else if (p.eventType === 'DELETE' && p.old?.id === id) g.fechar(); }));
 
   desenharCab();
@@ -140,12 +152,15 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
   /* ------------------------------ Aba: visão geral ------------------------------ */
   async function abaGeral(c, e) {
     // A ordem aqui tem que ser a mesma das consultas abaixo (estava trocada e o cartão de mensagens nunca aparecia)
-    const [{ data: conv }, { data: ultPesq }, { data: ultDisp }, { data: prox }] = await Promise.all([
+    const [{ data: conv }, { data: pesqs }, { data: ultDisp }, { data: prox }, fila] = await Promise.all([
       sb.from('whatsapp_conversas').select('id').eq('empresa_id', e.id).limit(1).maybeSingle(),
-      sb.from('pesquisas').select('dados,criado_em').eq('empresa_id', e.id).eq('status', 'pronta').order('criado_em', { ascending: false }).limit(1),
+      sb.from('pesquisas').select('*').eq('empresa_id', e.id).order('criado_em', { ascending: false }),
       sb.from('disparos').select('id,texto,status,formato,passo,variante,angulo,criado_em').eq('empresa_id', e.id).neq('status', 'cancelado').order('criado_em', { ascending: false }).limit(10),
       sb.from('agenda').select('*').eq('empresa_id', e.id).gte('inicio', new Date().toISOString()).eq('status', 'agendado').order('inicio').limit(1),
+      estadoInvestigacao(e.id),
     ]);
+    const pesqAtual = (pesqs || []).find((p) => p.status === 'pronta') || null;
+    const ultPesq = pesqAtual ? [pesqAtual] : [];
     let ultimaFala = '';
     if (conv) {
       const { data: ult } = await sb.from('whatsapp_mensagens').select('texto,direcao').eq('conversa_id', conv.id).order('momento', { ascending: false }).limit(1);
@@ -159,9 +174,11 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
     const disp = disparosAtuais(ultDisp);
     const dias = diasDesde(e.estagio_desde);
     const vencida = e.proxima_acao_em && new Date(e.proxima_acao_em) < new Date();
+    // Uma página só (15/11/2026, Marcelo: "na aba Geral e briefing se repete mensagens... Quero que se concentrem em uma
+    // página só"). Ordem: o que fazer agora (próxima ação, mensagens), quem é o lead, a investigação, os dados.
+    const temMsgs = cartaoPronto(briefing, disp, e);
     c.innerHTML = `
       ${raioX(e)}
-      ${cartaoPronto(briefing, disp, e)}
 
       <div class="card mt-16 ${vencida ? 'destaque' : ''}">
         <div class="card-cab"><div class="icone-caixa sm">${icone('alvo')}</div><h3>Próxima ação</h3>
@@ -174,6 +191,8 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
         </div>
       </div>
 
+      ${temMsgs}
+
       <div class="card mt-16">
         <div class="card-cab"><div class="icone-caixa sm">${icone('clientes')}</div><h3>Para abordar</h3><div class="right"><button class="btn xs fantasma" data-g="editar">${icone('editar')}Editar</button></div></div>
         <dl class="ficha-dl">
@@ -185,7 +204,7 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
 
       ${e.resumo ? blocoResumo(e.resumo) : ''}
 
-      <div class="card mt-16 copiloto">
+      ${temMsgs ? '' : `<div class="card mt-16 copiloto">
         <div class="card-cab"><div class="icone-caixa sm claude">${sparkClaude(18)}</div><div class="grow"><h3>Copiloto</h3><div class="dim" style="font-size:12.5px">${esc(cop.modelo)}</div></div>
           <button class="btn sm claude" data-g="claude-msg">${sparkClaude(14)}Pedir ao Claude</button></div>
         <div class="aviso ${cop.liberado ? '' : 'laranja'}" style="margin-bottom:12px">${icone(cop.liberado ? 'info' : 'relogio')}<div>${esc(cop.status)}</div></div>
@@ -194,7 +213,10 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
         <div class="row wrap mt-12"><button class="btn sm" data-g="copiar">${icone('copiar')}Copiar</button>
           ${e.whatsapp ? `<a class="btn sm verde" href="${linkWhats(e.whatsapp, cop.texto)}" target="_blank" rel="noopener">${icone('whatsapp')}Abrir no WhatsApp</a>` : ''}
           <button class="btn sm fantasma" data-g="registrar-envio">${icone('check')}Registrar que enviei</button></div>` : ''}
-      </div>
+      </div>`}
+
+      <div class="rotulo mt-24 mb-8">Investigação</div>
+      <div data-investigacao></div>
 
 
       <div class="card mt-16">
@@ -210,6 +232,7 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
 
       ${e.lista_item_id ? `<details class="card mt-16 dobra" data-linha-orig><summary><span class="icone-caixa sm neutro">${icone('planilha')}</span><div class="grow"><h3>Linha original da planilha</h3><div class="dim" style="font-size:12.5px">Exatamente o que ${esc(NOMES_ORIGEM[e.origem] || 'a lista')} mandou, coluna por coluna</div></div>${icone('chevb', 'seta')}</summary><div data-linha class="mt-12"></div></details>` : ''}`;
 
+    secaoInvestigacao($('[data-investigacao]', c), e, pesqs || [], fila);
     const dobraOrig = $('[data-linha-orig]', c);
     if (dobraOrig) dobraOrig.addEventListener('toggle', async () => {
       const alvo = $('[data-linha]', dobraOrig);
@@ -231,7 +254,7 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
       if (a === 'copiar') copiar(cop.texto, 'Mensagem copiada');
       if (a === 'remetente') { try { localStorage.setItem('hd.remetente', b.dataset.nome); } catch { /* sem armazenamento */ } desenharCorpo(); }
       if (a === 'copiar-pronta') copiar(b.dataset.texto, 'Mensagem copiada');
-      if (a === 'ir-briefing') { abaAtual = 'dossie'; desenharCab(); desenharCorpo(); }
+      if (a === 'ir-briefing') $('[data-investigacao]', c)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (a === 'claude-msg') pedirMensagemClaude(atual(), ultimaFala ? `Última fala do lead: "${ultimaFala}"` : '');
       if (a === 'acao') {
         const txt = await perguntar('Próxima ação', { valor: atual().proxima_acao || '', multilinha: true, placeholder: 'O que precisa acontecer, e quando', rotulo: 'Salvar' });
@@ -420,20 +443,15 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
     $$('[data-ag]', c).forEach((it) => (it.onclick = () => agendar({}, data.find((x) => x.id === it.dataset.ag))));
   }
 
-  /* ------------------------------ Aba: briefing (investigação profunda) ------------------------------ */
-  async function abaDossie(c, e) {
-    const [{ data, error }, fila, { data: disps }] = await Promise.all([
-      sb.from('pesquisas').select('*').eq('empresa_id', e.id).order('criado_em', { ascending: false }),
-      estadoInvestigacao(e.id),
-      sb.from('disparos').select('id,texto,status,formato,passo,variante,angulo,criado_em').eq('empresa_id', e.id).neq('status', 'cancelado').order('criado_em', { ascending: false }).limit(10),
-    ]);
-    if (error) throw error;
+  /* ------------------------------ Investigação (o antigo Briefing, dentro da Geral desde 15/11/2026) ------------------------------ */
+  function secaoInvestigacao(c, e, data, fila) {
+    if (!c) return;
     const atual = (data || []).find((p) => p.status === 'pronta') || null;
     const b = atual?.dados?.briefing;
     const anteriores = (data || []).filter((p) => p !== atual && p.status === 'pronta');
     c.innerHTML = `
       ${cartaoInvestigar(fila, atual)}
-      ${b ? blocoBriefing(atual, e, disparosAtuais(disps)) + (b.antigo && atual.conteudo_md ? `<div class="card mt-16 dossie-card"><h3>Investigação completa (formato antigo)</h3><div class="md mt-12" data-md="${atual.id}"></div></div>` : '') : atual ? `<div class="card mt-16 dossie-card"><div class="card-cab"><div class="grow"><h3>${esc(atual.titulo)}</h3><div class="dim" style="font-size:12.5px">${dataHora(atual.criado_em)} · formato antigo, sem cartões</div></div></div>${atual.resumo ? `<p>${esc(atual.resumo)}</p>` : ''}<div class="md mt-12" data-md="${atual.id}"></div></div>`
+      ${b ? blocoBriefing(atual, e) + (b.antigo && atual.conteudo_md ? `<div class="card mt-16 dossie-card"><h3>Investigação completa (formato antigo)</h3><div class="md mt-12" data-md="${atual.id}"></div></div>` : '') : atual ? `<div class="card mt-16 dossie-card"><div class="card-cab"><div class="grow"><h3>${esc(atual.titulo)}</h3><div class="dim" style="font-size:12.5px">${dataHora(atual.criado_em)} · formato antigo, sem cartões</div></div></div>${atual.resumo ? `<p>${esc(atual.resumo)}</p>` : ''}<div class="md mt-12" data-md="${atual.id}"></div></div>`
         : `<div class="card mt-16">${vazio('radar', 'Ainda não investigado', 'A investigação profunda decide se o lead é Qualificado ou Perdido e monta o briefing completo, com as mensagens.')}</div>`}
       ${anteriores.length ? `<details class="card mt-16 dobra"><summary><span class="icone-caixa sm neutro">${icone('relogio')}</span><h3 class="grow">Pesquisas anteriores (${anteriores.length})</h3>${icone('chevb', 'seta')}</summary>
         ${anteriores.map((p) => `<div class="mt-16 dossie-card"><b>${esc(p.titulo)}</b><div class="dim" style="font-size:12.5px">${dataHora(p.criado_em)}</div><div class="md mt-8" data-md="${p.id}"></div></div>`).join('')}</details>` : ''}
@@ -471,8 +489,6 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
       } catch (err) { rap.innerHTML = `<div class="aviso vermelho">${icone('alerta')}<div>${esc(erroAmigavel(err))}</div></div>`; }
       botaoCarregando(btn, false);
     };
-    limpezas.push(ouvir('pesquisas', (p) => { if (p.new?.empresa_id === e.id && abaAtual === 'dossie') desenharCorpo(); }));
-    limpezas.push(ouvir('jobs', (p) => { if (p.new?.tipo === 'investigar_empresa' && abaAtual === 'dossie') desenharCorpo(); }));
   }
 
   /* Botão Investigar (cartão no topo do Briefing e atalho no cabeçalho) */
@@ -499,13 +515,43 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
   }
 
   /* ------------------------------ Aba: WhatsApp ------------------------------ */
+  /* Mensagens combinadas (16/11/2026, migração 025): o mesmo texto que aparece no cartão do Funil e no MENSAGENS.md da
+     pasta do cliente. Editar aqui muda lá; mandar daqui marca enviada lá. */
+  let msgsFicha = [];
+  let msgsLigado = false;
+  async function abaMsgs(c, e) {
+    const [ms, fs] = await Promise.all([carregarMensagens(e.id), sb.from('funis').select('id,nome,cartoes').eq('empresa_id', e.id)]);
+    msgsFicha = ms;
+    const onde = (m) => {
+      const f = (fs.data || []).find((x) => x.id === m.funil_id);
+      const card = f?.cartoes?.find((x) => x.id === m.cartao);
+      return card ? `No mapa "${f.nome}": ${card.titulo}` : 'Fora do mapa';
+    };
+    const grupo = (titulo, lst, aberto = true) => (lst.length ? `<details class="msgs-grupo" ${aberto ? 'open' : ''}><summary class="rotulo">${titulo} · ${lst.length}</summary>${lst.map((m) => htmlMensagemEditavel(m, { ondeMora: onde(m) })).join('')}</details>` : '');
+    const pend = ms.filter((m) => m.status === 'rascunho'), env = ms.filter((m) => m.status === 'enviada').reverse(), velhas = ms.filter((m) => ['substituida', 'descartada'].includes(m.status));
+    c.innerHTML = `<div class="card">
+      <div class="card-cab"><div class="grow"><h3>Mensagens combinadas</h3><div class="dim" style="font-size:12.5px">O mesmo texto do cartão no Funil e do MENSAGENS.md da pasta do cliente. Mudou aqui, muda lá.</div></div>
+        <button class="btn sm" data-msg-nova>${icone('mais')}Nova mensagem</button></div>
+      ${ms.length ? grupo('Para mandar', pend) + grupo('Enviadas', env, !pend.length) + grupo('Versões antigas e descartadas', velhas, false)
+        : vazio('comentario', 'Nenhuma mensagem combinada', 'Quando o Claude ou você escrever uma mensagem pra este cliente, ela aparece aqui, no cartão do mapa e na pasta do cliente.')}
+    </div>`;
+    if (!msgsLigado) {
+      msgsLigado = true;
+      ligarEdicao(g.corpo, () => (abaAtual === 'msgs' ? msgsFicha : []), (m, oQue) => { if (oQue !== 'texto' && abaAtual === 'msgs') desenharCorpo(); });
+      g.corpo.addEventListener('click', async (ev) => {
+        if (abaAtual !== 'msgs' || !ev.target.closest('[data-msg-nova]')) return;
+        try { await novaMensagem({ empresa_id: atual().id, ordem: msgsFicha.length + 1, rotulo: `Mensagem ${msgsFicha.length + 1}` }); await desenharCorpo(); $$('[data-msg-texto]', g.corpo).pop()?.focus(); } catch (err) { toast(erroAmigavel(err), 'erro'); }
+      });
+    }
+  }
+
   async function abaWhats(c, e) {
     const { data: conv } = await sb.from('whatsapp_conversas').select('*').eq('empresa_id', e.id).order('ultima_em', { ascending: false }).limit(1).maybeSingle();
     if (!conv) {
       c.innerHTML = vazio('whatsapp', 'Nenhuma conversa vinculada', e.whatsapp
         ? 'Quando esse número falar com o WhatsApp conectado ao Farejador, a conversa aparece aqui com a leitura do Claude.'
         : 'Cadastre o WhatsApp da empresa para ligar as conversas a esta ficha.',
-      `<div class="row wrap" style="justify-content:center">${e.whatsapp ? `<a class="btn sm verde" href="${linkWhats(e.whatsapp)}" target="_blank" rel="noopener">${icone('whatsapp')}Abrir no WhatsApp</a>` : `<button class="btn sm" data-edit>${icone('editar')}Cadastrar WhatsApp</button>`}<a class="btn sm" href="#/conversas">${icone('conversa')}Ir para Conversas</a></div>`);
+      `<div class="row wrap" style="justify-content:center">${e.whatsapp ? `<a class="btn sm verde" href="${linkWhats(e.whatsapp)}" target="_blank" rel="noopener">${icone('whatsapp')}Abrir no WhatsApp</a>` : `<button class="btn sm" data-edit>${icone('editar')}Cadastrar WhatsApp</button>`}<a class="btn sm" href="#/caixa?lead=${e.id}">${icone('conversa')}Ir para o WhatsApp</a></div>`);
       $('[data-edit]', c)?.addEventListener('click', () => editarEmpresa(e));
       return;
     }
@@ -514,7 +560,7 @@ export function abrirFicha(id, { aba = 'geral', aoFechar } = {}) {
     const ultimaIn = [...lista].reverse().find((m) => m.direcao === 'in');
     const objs = ultimaIn ? detectarObjecoes(ultimaIn.texto) : [];
     c.innerHTML = `
-      <div class="row mb-12"><div class="grow"><b>${esc(conv.nome || telefoneBonito(conv.telefone))}</b><div class="dim" style="font-size:12.5px">${esc(telefoneBonito(conv.telefone))} · última ${relativo(conv.ultima_em)}</div></div><a class="btn sm" href="#/conversas/${conv.id}">${icone('conversa')}Abrir conversa completa</a></div>
+      <div class="row mb-12"><div class="grow"><b>${esc(conv.nome || telefoneBonito(conv.telefone))}</b><div class="dim" style="font-size:12.5px">${esc(telefoneBonito(conv.telefone))} · última ${relativo(conv.ultima_em)}</div></div><a class="btn sm" href="#/caixa?lead=${e.id}">${icone('conversa')}Abrir no WhatsApp</a></div>
       ${objs.length ? `<div class="aviso laranja mb-12">${icone('alerta')}<div><b>Objeção detectada: ${esc(objs[0].rotulo)}</b><br>${esc(objs[0].resposta)}</div></div>` : ''}
       ${conv.analise?.resumo ? `<div class="aviso claude mb-12">${sparkClaude(16)}<div><b>Leitura do Claude</b><br>${esc(conv.analise.resumo)}</div></div>` : ''}
       <div class="bolhas card">${lista.map((m) => `<div class="bolha ${m.direcao}"><span>${esc(m.texto || `[${m.tipo}]`)}</span><small>${dataHora(m.momento)}</small></div>`).join('') || '<p class="dim">Sem mensagens sincronizadas.</p>'}</div>`;
@@ -561,14 +607,12 @@ function disparosAtuais(lista) {
 const ST_DISPARO = { rascunho: 'esperando sua aprovação', aprovado: 'aprovada, na fila de envio', agendado: 'agendada', enviando: 'enviando', enviado: 'enviada', erro: 'com erro' };
 const ROTULO_PASSO = { 1: 'Passo 1 · abertura, manda e espera', 2: 'Passo 2 · o corpo, só depois da resposta', 3: 'Passo 3' };
 
-function blocoBriefing(p, e, disps = []) {
+function blocoBriefing(p, e) {
   const d = p.dados || {}; const b = d.briefing || {};
   const perdido = d.decisao === 'perdido';
   const dobra = (ic, tit, corpo, aberto = false) => corpo ? `<details class="card mt-16 dobra"${aberto ? ' open' : ''}><summary><span class="icone-caixa sm neutro">${icone(ic)}</span><h3 class="grow">${tit}</h3>${icone('chevb', 'seta')}</summary><div class="mt-12">${corpo}</div></details>` : '';
   const lista = (arr) => (arr || []).length ? `<ul class="achados">${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const leitura = (b.leitura || []).length ? `<ul class="achados">${b.leitura.map((x) => `<li class="${x.classe === 'fato' ? 'verde' : 'amarelo'}">${esc(x.texto)} <span class="selo ${x.classe === 'fato' ? 'verde' : 'amarelo'}" style="margin-left:4px">${x.classe === 'fato' ? 'fato' : 'hipótese'}</span></li>`).join('')}</ul>` : '';
-  // As mensagens moram só na aba Geral (Marcelo, 28/09: duas abas com duas mensagens confundiam)
-  const nMsgs = disps.length || (b.mensagens || []).length;
   const pessoas = [(b.pessoas || []).map((x) => `<dt>${esc(x.nome)}</dt><dd>${esc(x.papel || '')}${x.fonte ? `<small>${esc(x.fonte)}</small>` : ''}</dd>`).join(''),
     b.empresa ? `<dt>Empresa</dt><dd>${esc([b.empresa.cnpj && `CNPJ ${b.empresa.cnpj}`, b.empresa.razao_social, b.empresa.abertura && `aberta em ${b.empresa.abertura}`].filter(Boolean).join(' · '))}${b.empresa.cnaes?.length ? `<small>${esc(b.empresa.cnaes.join(' · '))}</small>` : ''}${b.empresa.obs ? `<small>${esc(b.empresa.obs)}</small>` : ''}</dd>` : ''].join('');
   return `
@@ -577,12 +621,10 @@ function blocoBriefing(p, e, disps = []) {
       ${b.veredito ? `<p>${esc(b.veredito)}</p>` : ''}${d.motivo_decisao ? `<p class="dim mt-8" style="font-size:13.5px">${esc(d.motivo_decisao)}</p>` : ''}
     </div>
     ${b.tese ? `<div class="card mt-16"><div class="card-cab"><div class="icone-caixa sm">${icone('alvo')}</div><h3>Tese recomendada</h3></div><p>${esc(b.tese)}</p>${(b.tese_alternativas || []).length ? `<div class="rotulo mt-12 mb-8">Alternativas</div>${lista(b.tese_alternativas)}` : ''}</div>` : ''}
-    ${nMsgs && !perdido ? `<div class="card mt-16"><div class="row wrap"><div class="icone-caixa sm claude">${sparkClaude(16)}</div><p class="grow" style="font-size:13.5px">As mensagens deste lead ficam na aba <b>Geral</b>, num lugar só.</p><button class="btn xs" data-aba="geral">${icone('alvo')}Ver mensagens</button></div></div>` : ''}
     ${b.mapa ? dobra('alvo', 'Caminho até o fechamento', `<dl class="ficha-dl">${[['Por que esta abertura', b.mapa.objetivo_abertura], ['A ligação (R1)', b.mapa.r1], ['Proposta', b.mapa.proposta]].filter(([, t]) => t).map(([k, t]) => `<dt>${k}</dt><dd>${esc(t)}</dd>`).join('')}</dl>${(b.mapa.descobrir || []).length ? `<div class="rotulo mt-12 mb-8">Descobrir antes da proposta</div>${lista(b.mapa.descobrir)}` : ''}${(b.mapa.oportunidades || []).length ? `<div class="rotulo mt-12 mb-8">Oportunidades além da primeira venda</div>${lista(b.mapa.oportunidades)}` : ''}`, true) : ''}
     ${dobra('lampada', 'Leitura cruzada', leitura, true)}
     ${dobra('alerta', 'O que custa não resolver', b.custo ? `<p>${esc(b.custo)}</p>` : '')}
     ${dobra('maleta', 'O que vender', b.vender ? `<dl class="ficha-dl"><dt>Fase 1</dt><dd>${esc(b.vender.fase1 || '—')}</dd><dt>Fase 2</dt><dd>${esc(b.vender.fase2 || '—')}</dd><dt>Não oferecer</dt><dd>${esc(b.vender.nao_oferecer || '—')}</dd></dl>` : '')}
-    ${dobra('comentario', 'Se responder assim', (b.respostas || []).length ? `<dl class="ficha-dl">${b.respostas.map((x) => `<dt>"${esc(x.se)}"</dt><dd>${esc(x.entao)}</dd>`).join('')}</dl>` : '')}
     ${dobra('x', 'Não usar na mensagem', lista(b.nao_usar))}
     ${dobra('clientes', 'Pessoas e empresa', pessoas ? `<dl class="ficha-dl">${pessoas}</dl>` : '')}
     ${dobra('mercado', 'Concorrência', (b.concorrencia || []).length ? `<dl class="ficha-dl">${b.concorrencia.map((x) => `<dt>${esc(x.nome)}</dt><dd>${esc(x.obs || '')}${x.fonte ? `<small>${esc(x.fonte)}</small>` : ''}</dd>`).join('')}</dl>` : '')}
@@ -603,11 +645,13 @@ function cartaoPronto(d, disps, e) {
   // Com mais de uma abordagem no mesmo passo, cada uma leva a letra e o ângulo
   const variasNoPasso = (p) => msgs.filter((m) => m.passo === p).length > 1;
   const rotulo = (m) => variasNoPasso(m.passo) || m.angulo ? `Passo ${m.passo} · abordagem ${m.variante || 'A'}${m.angulo ? `: ${m.angulo}` : ''}` : (ROTULO_PASSO[m.passo] || `Passo ${m.passo}`);
-  return `<div class="card mt-16 ${perdido ? '' : 'destaque'}">
-    ${d ? `<div class="row wrap"><span class="selo ${perdido ? 'vermelho' : 'verde'}">${icone(perdido ? 'x' : 'checkc')}${perdido ? 'Perdido' : 'Qualificado'}${d.nota != null ? ` · ${d.nota}` : ''}</span><b class="grow" style="font-size:14px;flex:1 1 220px">${esc(b.tese || d.motivo_decisao || '')}</b><button class="btn xs fantasma" data-g="ir-briefing">${icone('radar')}Briefing</button></div>` : ''}
-    ${msgs.length && !perdido ? `<h3 class="mt-16">Mensagens</h3>` + msgs.map((m) => `<div class="rotulo mt-16 mb-8">${esc(rotulo(m))} · ${esc(m.st)}</div><div class="msg-sugerida">${esc(m.texto)}</div>
-      <div class="row wrap mt-12"><button class="btn sm" data-g="copiar-pronta" data-texto="${esc(m.texto)}">${icone('copiar')}Copiar</button>${e.whatsapp ? `<a class="btn sm verde" href="${linkWhats(e.whatsapp, m.texto)}" target="_blank" rel="noopener">${icone('whatsapp')}Abrir no WhatsApp</a>` : ''}</div>`).join('') + `<div class="row wrap mt-12"><a class="btn sm fantasma" href="#/disparos">${icone('enviar')}Disparos</a></div>` : ''}
-    ${(b.respostas || []).length && !perdido ? `<details class="mt-16 dobra" open><summary><h3 class="grow">Se responder assim (${b.respostas.length})</h3>${icone('chevb', 'seta')}</summary>
+  if (!msgs.length && !(b.respostas || []).length) return '';
+  return `<div class="card mt-16 ${perdido || !msgs.length ? '' : 'destaque'}">
+    <div class="card-cab" style="flex-wrap:wrap;row-gap:8px"><div class="icone-caixa sm">${icone('enviar')}</div><h3 class="grow">Mensagens</h3>
+      <a class="btn xs" href="#/caixa?lead=${e.id}">${icone('whatsapp')}Abrir no WhatsApp</a><button class="btn xs claude" data-g="claude-msg">${sparkClaude(13)}Pedir ao Claude</button></div>
+    ${msgs.length && !perdido ? msgs.map((m) => `<div class="rotulo mt-16 mb-8">${esc(rotulo(m))} · ${esc(m.st)}</div><div class="msg-sugerida">${esc(m.texto)}</div>
+      <div class="row wrap mt-8"><button class="btn xs" data-g="copiar-pronta" data-texto="${esc(m.texto)}">${icone('copiar')}Copiar</button></div>`).join('') : `<p class="dim mt-8">${perdido ? 'Lead perdido: nenhuma mensagem pra mandar.' : 'Nenhuma mensagem pronta.'}</p>`}
+    ${(b.respostas || []).length && !perdido ? `<details class="mt-16 dobra"><summary><h3 class="grow">Se responder assim (${b.respostas.length})</h3>${icone('chevb', 'seta')}</summary>
       <dl class="ficha-dl mt-8">${b.respostas.map((x) => `<dt>"${esc(x.se)}"</dt><dd>${esc(x.entao)}</dd>`).join('')}</dl></details>` : ''}
   </div>`;
 }

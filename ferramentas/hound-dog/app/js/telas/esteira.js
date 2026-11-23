@@ -21,6 +21,10 @@ export default async function esteira(v) {
   let filtro = pref.filtro || 'todos';
   let mostrarFechados = pref.fechados ?? true;
   let avancado = { ...VAZIO, ...(pref.avancado || {}) };
+  // 14/11/2026: "Alta prioridade", "Regulados" e "Sem site" saíram da linha de atalhos e vivem no painel Filtros.
+  // Quem tinha um deles escolhido continua com o mesmo recorte, agora no painel.
+  const VIROU_PAINEL = { alta: ['prioridade', 'alta'], regulados: ['contato', 'regulado'], sem_site: ['site', 'sem'] };
+  if (VIROU_PAINEL[filtro]) { const [c, val] = VIROU_PAINEL[filtro]; avancado = { ...avancado, [c]: val }; filtro = 'todos'; pref.painel = true; gravarPref({ ...pref, filtro, avancado }); }
   let painelAberto = pref.painel ?? false;
   let busca = '';
   let ordenar = { campo: 'score', dir: -1 };
@@ -28,12 +32,12 @@ export default async function esteira(v) {
 
   v.className = 'vista cheia';
   v.innerHTML = `
-    <div class="cab"><div class="tt"><h1>Esteira</h1><p>Onde cada negócio está, do primeiro contato ao fechamento.</p></div>
-      <div class="acoes"><a class="btn" href="#/encontrar?planilha=1">${icone('upload')}Importar da lista</a><button class="btn" data-investigar-lote title="Escolha os leads que mostraram interesse e investigue todos de uma vez, um depois do outro">${icone('radar')}Investigar</button><button class="btn prim" data-novo>${icone('mais')}Novo lead</button></div></div>
+    <div class="cab"><div class="tt"><h1>Leads</h1><p>Onde cada negócio está, do primeiro contato ao fechamento.</p></div>
+      <div class="acoes"><button class="btn" data-investigar-lote title="Escolha os leads que mostraram interesse e investigue todos de uma vez, um depois do outro">${icone('radar')}Investigar</button><button class="btn prim" data-novo>${icone('mais')}Novo lead</button></div></div>
     <div class="kpis" data-kpis></div>
     <div class="barra-ferramentas">
       <div class="busca" style="flex:1;max-width:380px">${icone('busca')}<input class="inp" data-busca placeholder="Buscar por nome, nicho, cidade, @…"></div>
-      <div class="chips" data-filtros>${[['todos', 'Todos'], ['alta', 'Alta prioridade'], ['atencao', 'Precisa de atenção'], ['quentes', 'Quentes'], ['regulados', 'Regulados'], ['sem_site', 'Sem site']].map(([k, r]) => `<button class="chip ${filtro === k ? 'on' : ''}" data-f="${k}">${r}</button>`).join('')}</div>
+      <div class="chips" data-filtros>${[['todos', 'Todos'], ['atencao', 'Precisa de atenção'], ['quentes', 'Quentes']].map(([k, r]) => `<button class="chip ${filtro === k ? 'on' : ''}" data-f="${k}">${r}</button>`).join('')}</div>
       <span class="grow"></span>
       <button class="btn sm ${painelAberto ? 'on' : ''}" data-abrir-filtros aria-expanded="${painelAberto}">${icone('filtro')}Filtros<span class="badge acc" data-n-filtros hidden></span></button>
       <label class="check"><input type="checkbox" data-fechados ${mostrarFechados ? 'checked' : ''}> Ganhos e perdidos</label>
@@ -113,11 +117,8 @@ export default async function esteira(v) {
     return estado.empresas.filter((e) => {
       if (e.arquivado || !['lead', 'cliente'].includes(e.relacao)) return false;
       if (!mostrarFechados && ['ganho', 'perdido'].includes(e.estagio)) return false;
-      if (filtro === 'alta' && e.prioridade !== 'alta') return false;
       if (filtro === 'atencao' && !atencaoIds.has(e.id)) return false;
       if (filtro === 'quentes' && e.temperatura !== 'quente') return false;
-      if (filtro === 'regulados' && !e.regulado) return false;
-      if (filtro === 'sem_site' && !['sem', 'fora_do_ar'].includes(e.site_status)) return false;
       if (!passaAvancado(e)) return false;
       if (q && !`${e.nome} ${e.categoria} ${e.cidade} ${e.bairro} ${e.instagram} ${e.decisor} ${(e.tags || []).join(' ')}`.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(q)) return false;
       return true;

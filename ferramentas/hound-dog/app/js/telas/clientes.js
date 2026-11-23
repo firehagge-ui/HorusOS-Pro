@@ -72,6 +72,8 @@ export default async function clientes(v) {
         ${prox ? `<div class="dim mt-8" style="font-size:12.5px">${icone('agenda')} ${esc(prox.titulo)} · ${relativo(prox.inicio)}</div>` : ''}
         <div class="row gap-6 mt-12">
           <button class="btn sm" data-abrir="${e.id}">${icone('predio')}Ficha</button>
+          <a class="btn sm" href="#/funis?empresa=${e.id}" data-parar title="O mapa deste cliente: onde estamos e pra onde vamos">${icone('quadros')}Mapa</a>
+          <a class="btn sm" href="#/painel?empresa=${e.id}" data-parar title="Os números deste cliente: site, Google, Instagram">${icone('tendencia')}Painel</a>
           <a class="btn sm claude" href="#/claude?empresa=${e.id}" data-parar>${sparkClaude(13)}Claude</a>
           ${e.pasta_repo ? `<button class="btn icone sm fantasma" data-pasta="${esc(e.pasta_repo)}" title="Copiar pasta ${esc(e.pasta_repo)}" aria-label="Copiar caminho da pasta">${icone('pasta')}</button>` : ''}
         </div>

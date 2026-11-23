@@ -49,6 +49,6 @@ agente (Mídia, Claude, Agy, Codex): `_memoria/conteudo/30-quem-faz-o-que.md`. O
 (`npm run farejador` na pasta `ferramentas/hound-dog`) para qualquer coisa rodar, e mudança no código dele só vale
 depois de reiniciar.
 
-**O que o Mídia faz sozinho hoje (29/10/2026):** `pauta` (quinta 8h, pesquisa e pauta da semana seguinte, Claude),
-`publicar` (a cada 5 min, posta o que o Marcelo aprovou), `token` (todo dia 6h), `caixa` (a cada 30 min, sem Claude).
-Desligadas: `semana`, `triagem`, `metricas`.
+**O que o Mídia faz sozinho hoje (conferido em 17/11/2026):** `publicar` (a cada 5 min, posta o que o Marcelo aprovou),
+`token` (todo dia 6h), `caixa` (a cada 30 min, sem Claude). Desligadas: `pauta` (13/11, a pesquisa virou a `/pauta` no
+chat), `semana`, `triagem`, `metricas`.

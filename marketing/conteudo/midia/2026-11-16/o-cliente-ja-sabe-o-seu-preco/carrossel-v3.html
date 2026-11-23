@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desconto não é o que vai vender na sua Black Friday</title>
+<!--
+  Versão 2 (17/11/2026): cópia slide a slide da @v4company, só com a cor trocada (vermelho → azul da Horus).
+  Cada slide diz de qual post da V4 ele copia o layout. Medidas tiradas dos slides originais (1080 × 1440).
+  Fonte: IBM Plex Sans (texto) + League Gothic (palavra condensada), as duas da V4.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=League+Gothic&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root { --azul:#0077ff; --azul-esc:#0047b8; --tinta:#1c1c1c; --corpo:#262626; --amarelo:#ffd60a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#777; font-family:'IBM Plex Sans','Noto Color Emoji',sans-serif; }
+.slide { width:1080px; height:1440px; position:relative; overflow:hidden; margin-bottom:40px; color:var(--tinta); }
+.claro { background:linear-gradient(180deg,#ffffff 0%,#f4f4f4 100%); }
+.escuro { background:#0b0b0d; color:#fff; }
+.gradiente { background:linear-gradient(140deg,#0077ff 0%,#0a4fd6 40%,#1b2a9e 75%,#24135e 100%); color:#fff; }
+
+/* logo: quadrado arredondado de 80px, como o da V4 */
+.logo { position:absolute; top:62px; width:80px; height:80px; border-radius:14px; z-index:8; display:grid; place-items:center; }
+.logo i { width:62px; height:52px; -webkit-mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; }
+.logo.az { background:var(--azul); } .logo.az i { background:#fff; }
+.logo.br { background:#fff; } .logo.br i { background:var(--azul); }
+
+/* texto (medidas da V4: título 60px/80, corpo 36px/47) */
+.txt { position:absolute; z-index:5; }
+h2 { font-size:60px; font-weight:600; line-height:1.32; letter-spacing:-.01em; }
+.txt p { font-size:36px; font-weight:400; line-height:1.31; margin-top:44px; color:var(--corpo); }
+.escuro .txt p, .gradiente .txt p, .foto-escura .txt p { color:#fff; }
+.txt p b { font-weight:700; }
+.lead { font-size:46px; font-weight:600; line-height:1.2; }
+.cond { font-family:'League Gothic',sans-serif; text-transform:uppercase; line-height:.9; font-weight:400; }
+.amarelo { color:var(--amarelo); }
+.tarja { display:inline-block; background:var(--azul); color:#fff; font-weight:700; font-size:34px; line-height:1.3; padding:10px 16px 12px; border-radius:12px; }
+
+/* foto */
+.img { position:absolute; background:center / cover no-repeat; }
+.contain { background-size:contain; }
+
+/* recorte de manchete (V4: cartão branco girado, nome do veículo no alto, título em Plex) */
+.recorte { position:absolute; z-index:7; background:#fff; color:#222; border-radius:18px; padding:26px 30px 30px; box-shadow:0 14px 36px rgba(0,0,0,.28); text-align:center; }
+.recorte .veic { font-weight:700; font-size:30px; color:#0b2e6b; letter-spacing:-.01em; }
+.recorte .veic span { display:inline-block; width:22px; height:22px; border-radius:50%; background:#f5a400; margin-right:10px; vertical-align:-2px; }
+.recorte .tit { font-weight:600; font-size:31px; line-height:1.25; margin-top:10px; }
+
+/* botão-ponte (V4: 67px das bordas, 109px de altura, canto de 44px em cima) */
+.ponte { position:absolute; left:67px; right:67px; bottom:0; height:109px; border-radius:44px 44px 0 0; background:var(--azul); color:#fff;
+  display:flex; align-items:center; justify-content:center; gap:18px; font-size:36px; font-weight:700; letter-spacing:-.01em; z-index:9; }
+.ponte.br { background:#fff; color:var(--azul); }
+.ponte svg { width:52px; height:52px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* capa C4 */
+.c4 .bloco { position:absolute; left:0; right:0; top:205px; text-align:center; z-index:5; }
+.c4 .peq { font-size:96px; font-weight:400; letter-spacing:-.02em; line-height:1.1; }
+.c4 .gig { font-size:350px; color:var(--azul); margin-top:22px; }
+.c4 .fim { font-size:82px; font-weight:700; letter-spacing:-.02em; line-height:1.08; margin-top:6px; }
+
+/* lista em cartões (V4 "BRANDING inclui:") */
+.cartoes { position:absolute; left:78px; width:786px; z-index:5; display:grid; gap:22px; }
+.cartoes div { background:#fff; border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,.12); padding:26px 250px 26px 96px; font-size:34px; line-height:1.24; position:relative; color:var(--corpo); }
+.cartoes div::before { content:''; position:absolute; left:28px; top:50%; width:42px; height:42px; margin-top:-21px; border-radius:50%; background:var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat; }
+.etiq { display:inline-block; background:var(--amarelo); color:var(--tinta); font-weight:700; font-size:44px; padding:2px 12px 6px; border-radius:8px; }
+.fonte { position:absolute; left:55px; right:55px; bottom:48px; font-size:24px; color:rgba(255,255,255,.72); z-index:6; }
+.claro .fonte { color:#6b6b6b; }
+/* tela do sistema (slide 7) */
+.chat { position:absolute; left:150px; right:150px; top:70px; background:#efe7de; border-radius:30px; overflow:hidden; box-shadow:0 26px 60px rgba(0,0,0,.35); z-index:5; }
+.chat .topo { background:#fff; display:flex; align-items:center; gap:18px; padding:20px 26px; }
+.chat .av { width:62px; height:62px; border-radius:50%; background:#1c1c1c; color:#fff; display:grid; place-items:center; font-weight:700; font-size:30px; }
+.chat .nome { font-weight:700; font-size:30px; } .chat .sub { font-size:22px; color:#5b5b5b; }
+.chat .corpo { padding:22px 26px 28px; }
+.chat .sis { display:flex; align-items:center; gap:12px; width:max-content; margin:0 auto 18px; background:#fff; border-radius:999px; padding:8px 18px 8px 8px; font-size:22px; font-weight:600; color:#333; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+.chat .sis .lg { width:38px; height:38px; border-radius:9px; background:var(--azul); display:grid; place-items:center; }
+.chat .sis .lg i { width:28px; height:24px; background:#fff; -webkit-mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; }
+.chat .b { max-width:82%; font-size:26px; line-height:1.32; padding:14px 18px 10px; border-radius:16px; margin-top:12px; color:#111; }
+.chat .b small { display:block; text-align:right; font-size:18px; color:#667; margin-top:4px; }
+.chat .out { background:#d9fdd3; margin-left:auto; border-top-right-radius:4px; }
+.chat .in { background:#fff; border-top-left-radius:4px; }
+.chat .out small { color:#3a8fd8; }
+.ex { position:absolute; right:22px; top:22px; background:#1c1c1c; color:#fff; font-size:20px; font-weight:700; letter-spacing:.08em; padding:4px 12px; border-radius:6px; z-index:7; }
+</style>
+</head>
+<body>
+
+<!-- 1. CAPA C4. Copia: "Branding NÃO É identidade visual" (DfS1yC9lGYQ 1) e "Marketing NÃO SALVA" (DeP7Ly6kShJ 2) -->
+<section class="slide claro c4" style="background:#fff">
+  <div class="logo az" style="left:500px"><i></i></div>
+  <div class="bloco">
+    <div class="peq">Desconto</div>
+    <div class="cond gig">Não é</div>
+    <div class="fim">o que vai vender na<br>sua Black Friday</div>
+  </div>
+  <div class="img" style="left:0; right:0; top:850px; bottom:0; z-index:1; background-image:url(img/01-famosos.png); background-position:center 12%"></div>
+</section>
+
+<!-- 2. ESCURO, PESSOA À DIREITA, FRASE CONDENSADA AMARELA. Copia: "A disputa passa a ser ENTRAR NA LISTA DA IA!" (DfDdLHukVEQ 8) -->
+<section class="slide escuro">
+  <div class="img" style="inset:0; background-image:url(img/02-anitta.png); background-position:70% center"></div>
+  <div class="img" style="inset:0; background:linear-gradient(90deg, rgba(5,5,8,.95) 0%, rgba(5,5,8,.8) 40%, rgba(5,5,8,.1) 72%, rgba(5,5,8,0) 100%)"></div>
+  <div class="logo br" style="left:55px"><i></i></div>
+  <div class="txt" style="left:55px; top:205px; width:560px">
+    <div class="lead" style="color:#fff">O Mercado Livre escalou a Anitta e</div>
+    <div class="cond amarelo" style="font-size:168px; margin-top:16px">R$ 100 milhões<br>em cupons</div>
+    <p>Com até <b>70% de desconto.</b> No preço, você não ganha dos gigantes.</p>
+    <p style="margin-top:36px">E o seu cliente chega preparado: <b>56%</b> começam a pesquisar mais de um mês antes.</p>
+    <div style="margin-top:22px"><span class="tarja">Em 2021, eram só 21%.</span></div>
+  </div>
+  <div class="fonte">Fontes: Propmark (nov/2026) e Stefanini Marketing, via E-Commerce Brasil (16/11/2026)</div>
+</section>
+
+<!-- 3. GRADIENTE NA COR + PERSONAGEM 3D. Copia: "Os bancos brasileiros também apostam na IA própria" (DfDdLHukVEQ 6) -->
+<section class="slide gradiente">
+  <div class="logo br" style="left:108px"><i></i></div>
+  <div class="txt" style="left:108px; top:190px; width:860px">
+    <h2 style="color:#fff">O 11.11 virou a régua do desconto</h2>
+    <p style="margin-top:36px; width:560px"><b>45,6%</b> comparam o desconto da Black Friday com o preço que viram no <b>9.9, no 10.10 e no 11.11.</b></p>
+    <p style="margin-top:36px; width:520px">E <b>94%</b> conhecem essas datas. O preço do dia 11 virou o <b>ponto de partida.</b></p>
+  </div>
+  <div class="img contain" style="left:420px; right:-70px; top:620px; bottom:0; background-image:url(img/03-regua-3d.png); background-position:right bottom"></div>
+</section>
+
+<!-- 4. CLARO, FOTO ARREDONDADA + RECORTE. Copia: "Os bancos americanos começaram a barrar a IA" (DfDdLHukVEQ 3) -->
+<section class="slide claro">
+  <div class="logo az" style="left:133px"><i></i></div>
+  <div class="txt" style="left:133px; top:190px; width:800px">
+    <h2>62% dizem que separam fácil a promoção boa da ruim</h2>
+    <p>E <b>47%</b> vão pedir pra IA conferir se o desconto é real.</p>
+    <p>Subiu o preço em novembro pra fingir desconto no dia 27? <b>Ele vai perceber.</b></p>
+  </div>
+  <div class="img" style="left:137px; right:137px; top:790px; height:512px; border-radius:36px; background-image:url(img/04-robos.png); background-position:center 40%"></div>
+  <div class="recorte" style="left:540px; top:700px; width:480px; transform:rotate(5deg)">
+    <div class="veic"><span></span>E-Commerce Brasil</div>
+    <div class="tit">Black Friday 2026: consumidor chega mais preparado e usa IA para checar ofertas</div>
+  </div>
+</section>
+
+<!-- 5. FOTO NO TOPO + BLOCO NA COR. Copia: "O que se sabe e o que falta provar" (DfDdLHukVEQ 4) -->
+<section class="slide gradiente" style="background:linear-gradient(180deg,#0a7cff 0%,#0058d6 100%)">
+  <div class="img" style="left:0; right:0; top:0; height:620px; background-image:url(img/05-balcao.png)"></div>
+  <div class="logo br" style="left:108px"><i></i></div>
+  <div class="txt" style="left:108px; top:700px; width:800px">
+    <h2 style="color:#fff">Pela primeira vez, o gasto médio caiu</h2>
+    <p>O gasto médio por compra deve cair de <b>R$ 808 para R$ 790,71.</b> É a primeira queda da série.</p>
+    <p>Roupa lidera a lista com <b>55%</b>, e o mercado já aparece com <b>26%</b>. A Black Friday entrou na compra do dia a dia.</p>
+  </div>
+</section>
+
+<!-- 6. ESCURO, PESSOA À DIREITA, LEAD + CONDENSADA + TARJA. Copia: "A disputa passa a ser ENTRAR NA LISTA DA IA!" (DfDdLHukVEQ 8) -->
+<section class="slide escuro">
+  <div class="img" style="inset:0; background-image:url(img/06-terry.png); background-position:85% center"></div>
+  <div class="img" style="inset:0; background:linear-gradient(90deg, rgba(8,8,14,.93) 0%, rgba(8,8,14,.72) 40%, rgba(8,8,14,.05) 72%, rgba(8,8,14,0) 100%)"></div>
+  <div class="logo br" style="left:55px"><i></i></div>
+  <div class="txt" style="left:55px; top:205px; width:500px">
+    <div class="lead" style="color:#fff">Na Black Friday, ele volta pra</div>
+    <div class="cond amarelo" style="font-size:180px; margin-top:16px">quem já<br>conhece!</div>
+    <p>A vontade de voltar a comprar de uma empresa que ele tinha largado subiu <b>13 pontos.</b> A curiosidade por marca desconhecida <span class="tarja" style="font-size:32px; padding:4px 12px 6px">caiu 8.</span></p>
+    <p style="margin-top:36px">Não é à toa que a Shopee renovou com o <b>Terry Crews.</b> Rosto conhecido vende.</p>
+  </div>
+  <div class="fonte">Fontes: Stefanini Marketing, via E-Commerce Brasil (16/11/2026) e O Globo (05/08/2026)</div>
+</section>
+
+<!-- 7. FAIXA NO TOPO + CLARO. Copia: "Seu cliente pode mandar uma IA te comparar" (DfDdLHukVEQ 9); no lugar da foto, a tela do follow-up automático -->
+<section class="slide claro">
+  <div class="img" style="left:0; right:0; top:0; height:640px; background:linear-gradient(140deg,#0077ff 0%,#0a4fd6 45%,#1b2a9e 100%)"></div>
+  <div class="chat">
+    <div class="ex">EXEMPLO</div>
+    <div class="topo"><div class="av">M</div><div><div class="nome">Moda do Bairro</div><div class="sub">conta comercial</div></div></div>
+    <div class="corpo">
+      <div class="sis"><span class="lg"><i></i></span>Follow-up automático da Horus</div>
+      <div class="b out">Oi, Juliana! Você levou a calça jeans aqui em outubro. Separei um combo da Black Friday pra você: calça e camisa por R$ 189. Quer que eu reserve?<small>09:00 ✓✓</small></div>
+      <div class="b in">Quero sim! Separa pra mim 🙏<small>09:04</small></div>
+    </div>
+  </div>
+  <div class="logo az" style="left:108px; top:690px"><i></i></div>
+  <div class="txt" style="left:108px; top:810px; width:860px">
+    <h2>O que isso muda no seu negócio</h2>
+    <p style="margin-top:34px">Desconto grande não ganha de relacionamento. Antes do dia 27, <b>mande a oferta no WhatsApp de quem já comprou de você.</b></p>
+    <p style="margin-top:34px">Coloque o preço de outubro ao lado do de agora. Troque o desconto solto por um combo.</p>
+  </div>
+</section>
+
+<!-- 8. PALAVRA CONDENSADA + ETIQUETA AMARELA + LISTA COM CHECK + PERSONAGEM. Copia: "BRANDING inclui:" (DfS1yC9lGYQ 6) -->
+<section class="slide claro">
+  <div class="logo az" style="left:103px"><i></i></div>
+  <div class="txt" style="left:100px; top:200px">
+    <div class="cond" style="font-size:250px; color:var(--azul)">Pergunte</div>
+    <div style="margin:-14px 0 0 330px"><span class="etiq">antes de baixar o preço:</span></div>
+  </div>
+  <div class="img contain" style="right:-40px; top:560px; width:500px; height:800px; background-image:url(img/07-dono.png); background-position:right bottom; z-index:6"></div>
+  <div class="cartoes" style="top:520px">
+    <div>Quem já comprou de mim e ainda não sabe da oferta?</div>
+    <div>Qual era o meu preço em outubro, e ele está à vista?</div>
+    <div>Tenho um combo que vale mais que o desconto sozinho?</div>
+    <div>Já mandei a oferta pros meus clientes antigos?</div>
+  </div>
+</section>
+
+<!-- 9. CTA. Copia: "30 dias para BLINDAR SUAS VENDAS" (DfDdLHukVEQ 10) -->
+<section class="slide escuro" style="text-align:center">
+  <div class="img" style="inset:0; background-image:url(img/07-dono-balcao.png); background-position:center 30%"></div>
+  <div class="img" style="inset:0; background:radial-gradient(ellipse at 50% 30%, rgba(0,119,255,.28) 0%, rgba(0,0,0,0) 55%), linear-gradient(180deg, rgba(5,6,12,.15) 0%, rgba(5,6,12,.55) 42%, rgba(5,6,12,.96) 66%, #05060c 100%)"></div>
+  <div class="txt" style="left:60px; right:60px; top:735px">
+    <div style="font-size:78px; font-weight:600; color:#fff; letter-spacing:-.02em">Ainda dá tempo de</div>
+    <div style="display:inline-block; background:var(--azul); border-radius:22px; padding:18px 34px 10px; margin-top:12px"><div class="cond" style="font-size:170px; color:#fff">Vender mais</div></div>
+    <p style="font-size:34px; margin-top:28px">O cliente que já te conhece <b>compra de novo,</b><br>se você chamar antes do dia 27.</p>
+    <div style="margin-top:28px"><span class="tarja" style="background:#fff; color:var(--azul)">A Horus monta essa Black Friday com você.</span></div>
+    <div style="font-size:54px; font-weight:700; color:#fff; line-height:1.18; margin-top:40px">Clique no link da bio e<br>fale com a gente agora</div>
+  </div>
+</section>
+
+</body>
+</html>

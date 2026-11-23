@@ -29,8 +29,8 @@ const STATUS = { rascunho: ['cinza', 'Para aprovar'], aprovado: ['azul', 'Aprova
 
 export default async function disparos(v) {
   v.innerHTML = `
-    <div class="cab"><div class="tt"><h1>Disparos de prospecção</h1><p>Tudo o que sai pelo seu WhatsApp, por dia. O Farejador envia no máximo ${LIMITE_DIA} por dia, com 4 a 7 minutos entre uma e outra. Dá pra aprovar daqui qualquer mensagem, inclusive de lead com agente; a Mesa continua sendo o lugar da conversa e do raciocínio dele.</p></div>
-      <div class="acoes"><a class="btn" href="#/agentes">${icone('robo')}Mesa de agentes</a></div></div>
+    <div class="cab"><div class="tt"><h1>Mensagens para aprovar</h1><p>Nada sai sem o seu ok. O Farejador manda no máximo ${LIMITE_DIA} por dia, de 4 a 7 minutos entre uma e outra.</p></div>
+</div>
     <div data-aviso></div>
     <div data-corpo>${esqueleto(8, 26)}</div>`;
 
@@ -427,7 +427,10 @@ export default async function disparos(v) {
     const enviados = lista.filter((d) => d.status === 'enviado' && d.enviado_em).sort((a, b) => new Date(b.enviado_em) - new Date(a.enviado_em));
     const enviadosHoje = enviados.filter((d) => diaBahia(d.enviado_em) === hoje).length;
     const restam = Math.max(0, LIMITE_DIA - ocupadosNoDia(hoje));
-    const paraAprovar = [...g.followups, ...g.aberturas].filter((d) => d.status === 'rascunho').length;
+    // Conta leads, não opções: a A e a B do mesmo lead são uma decisão só (14/11/2026, a aba dizia 3 e aqui 4)
+    const idsAprovar = [...new Set([...g.followups, ...g.aberturas].filter((d) => d.status === 'rascunho').map((d) => d.empresa_id))];
+    const paraAprovar = idsAprovar.length;
+    window.dispatchEvent(new CustomEvent('hounder:contador', { detail: { rota: 'disparos', n: paraAprovar, ids: idsAprovar } }));
 
     avisoWhats();
 

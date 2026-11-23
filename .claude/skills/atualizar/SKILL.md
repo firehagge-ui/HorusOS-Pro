@@ -171,6 +171,12 @@ retrospectiva tocou.
   resultado que mudou entre duas rodadas, ver se outra sessão mexeu no arquivo no meio (16/10: a lição do "vendedor nervoso"
   já estava gravada, e o "PDF quebrado" era trabalho dela em andamento).
 
+- **Reescrever o topo e deixar o corpo.** Quando um fluxo muda, procurar os termos do fluxo antigo em todo lugar que fala
+  dele (skill inteira, `references/`, docs da ferramenta, memória), não só no cabeçalho. Em 13/11 o topo da `/carrossel`
+  virou "manual, pela `/pauta`", e o corpo dela e mais 12 arquivos seguiram mandando ler a pauta de quinta e aprovar na
+  tela Semana (achado em 17/11, quando ele perguntou "já está tudo atualizado?"). Muda: **ao mudar um fluxo, `grep` pelas
+  palavras dele (rotina, tela, status, arquivo) e corrigir cada achado ou marcar como histórico.**
+
 ## Exemplo real: Débora Reis (09 a 15/10/2026)
 
 | Sinal | O que aconteceu | Virou |

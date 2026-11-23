@@ -40,6 +40,8 @@ do lead, como não repetir o lote, e o circuito de aprendizado.
 **Consulta (não é leitura obrigatória):** `fontes/pesquisa-whatsapp-2026-10-09.md`, a pesquisa de evidência
 externa sobre prospecção fria por WhatsApp (cerca de 100 relatos de 2025 e 2026, Gong, Hunter, regras novas
 do WhatsApp), com força da evidência marcada. Abrir antes de propor mudança de método ou de abordagem.
+Complemento de 17/11/2026: `fontes/pesquisa-reddit-whatsapp-2026-11-17.md` (167 discussões novas do Reddit, funis
+brasileiros com número, o lado do dono, propostas pendentes do Marcelo na Parte 5).
 
 ## Antes de entregar
 

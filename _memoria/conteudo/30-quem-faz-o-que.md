@@ -8,12 +8,12 @@
 
 | Etapa | Quem faz | Quem aprova | Onde fica |
 |---|---|---|---|
-| 1. Pesquisa e pauta da semana | 📣 Mídia, sozinho, toda **quinta às 8h** (rotina `pauta`): radar dos perfis de referência pelo código + Opus com busca na web | **Marcelo** (1ª aprovação: os temas) | `marketing/conteudo/midia/pautas/<segunda>.md` + tarefa no Hounder + aviso no WhatsApp |
+| 1. Pesquisa e pauta | Claude, no chat, pela **`/pauta`** (manual desde 13/11/2026; a rotina de quinta foi desligada): radar da V4 no Chrome logado + buscas na web, 3 ideias com caso real | **Marcelo** (1ª aprovação: escolhe 1 das 3) | `marketing/conteudo/midia/pautas/<AAAA-MM-DD>.md` |
 | 2. Esboço de cada post | Claude, pela `/carrossel` (Passos 1 a 3): referência olhada, capa, slide a slide com função, texto exato, imagem e layout, ficha de direção de arte | **Marcelo** (2ª aprovação: o esboço) | no chat + pasta do post |
 | 3. Imagens | Uma das rotas da §3 | o esboço já diz o que cada imagem mostra | `<post>/img/` |
 | 4. Slides (HTML → PNG/JPG) | Código: `ferramentas/social/bin/render-carrossel.mjs` | | `<post>/instagram/` |
 | 5. Conferência | Claude: checklist, antipadrões, olho na folha da série; compliance em cliente regulado | | |
-| 6. Aprovação final | **Marcelo** na tela Semana do Hounder | | `social_posts` |
+| 6. Aprovação final | **Marcelo**, na folha mandada no chat; com o ok, o post entra `aprovado` com `agendado_para` | | `social_posts` |
 | 7. Publicação e métricas | Farejador pela API oficial da Meta (rotina `publicar`) | | |
 
 Nenhum slide nasce antes das duas aprovações (Marcelo, 28/10/2026). A rotina antiga `semana`, que montava os slides
@@ -24,7 +24,7 @@ direto, está desligada.
 | Agente | O que faz bem | Onde **não** entra | Estado em 29/10/2026 |
 |---|---|---|---|
 | **Claude Code** (esta conversa, `/carrossel`) | Esboço, fala humana, decisão de direção de arte, conferência final, compliance, conversa com o Marcelo | Trabalho braçal de volume quando houver alternativa testada | Em uso |
-| **📣 Mídia** (Claude dentro do Farejador) | Pesquisa e pauta toda quinta; publicação e métricas pela API | Montar slide sozinho (desligado em 28/10) | Rotina `pauta` ligada; reiniciar o Farejador pra valer |
+| **📣 Mídia** (Farejador) | Publicação pela API na hora marcada (rotina `publicar`) | Pesquisar pauta (desligado em 13/11, virou `/pauta`) e montar slide (desligado em 28/10) | Só `publicar`, `token` e `caixa` ligadas (conferido em 17/11) |
 | **Agy** (Antigravity CLI, Gemini na cota do Google) | **Buscar e trazer, com prova:** imagens do ChatGPT, Instagram pelo Playwright, prints, fontes de pesquisa de mercado (ver abaixo) | Tema, ideia, pauta, texto, escolha de imagem, slide, veredito, qualquer coisa logada no Instagram | Logado desde 29/10. Pauta reprovada (teste A); imagens em teste em 03/11 (teste B) |
 | **Codex** (CLI com a assinatura do ChatGPT) | Imagem pelo modelo do ChatGPT direto no terminal, sem Chrome; segunda opinião de código | Imagem que precisa das Fontes do projeto da marca no ChatGPT | Testado em 23/10 (1 min 26 por imagem) |
 | **Marcelo** | Tema, esboço, gosto, aprovação final, login em qualquer conta | | |

@@ -93,8 +93,14 @@ export function icone(nome, cls = '') {
 const SPARK = 'M56.2 50L53.4 9.5Q50 4.9 46.6 9.5L43.8 50ZM55.1 53.6L71.4 25.4Q71.2 19.7 65.8 21.5L44.9 46.4ZM53.4 55.2L83.8 32.1Q85.8 26.8 80.1 26.4L46.6 44.8ZM49.6 56.2L80.5 55.5Q85.3 52.5 80.9 48.8L50.4 43.8ZM47.1 55.5L84.2 72Q89.8 71.2 87.4 66L52.9 44.5ZM44.3 52.5L60.7 82.5Q65.7 85.3 66.9 79.7L55.7 47.5ZM43.8 50.4L49.3 89.4Q53.1 93.8 56.1 89L56.2 49.6ZM44.8 46.6L29.9 74.6Q30.3 80.3 35.6 78.3L55.2 53.4ZM46.4 44.9L17.5 68.6Q15.7 74 21.4 74.2L53.6 55.1ZM50.2 43.8L16.9 45.4Q12.2 48.7 16.7 52.2L49.8 56.2ZM52.8 44.5L15.8 28.8Q10.2 29.7 12.7 34.8L47.2 55.5ZM55.6 47.4L39.9 20.3Q34.9 17.6 33.7 23.2L44.4 52.6Z';
 
 /** Símbolo do Claude (spark terracota). */
+/* Desde 15/11/2026 (pedido do Marcelo: "Os símbolos do Claude, quero que mude para o Mascote do Claude"): o
+   bichinho de pixel laranja do Claude Code, no lugar da estrela. Mesmo nome e assinatura, então toda tela trocou junto.
+   Grade de 11 x 6: corpo, dois bracinhos, dois olhos e quatro perninhas. */
 export function sparkClaude(tamanho = 20, cor = '#D97757') {
-  return `<svg class="spark" viewBox="0 0 100 100" width="${tamanho}" height="${tamanho}" aria-label="Claude" role="img"><path fill="${cor}" d="${SPARK}"/><circle cx="50" cy="50" r="9" fill="${cor}"/></svg>`;
+  return `<svg class="spark mascote" viewBox="0 -1.5 11 11" width="${tamanho}" height="${tamanho}" aria-label="Claude" role="img" shape-rendering="crispEdges">
+    <g fill="${cor}"><rect x="1" y="1" width="9" height="4"/><rect x="0" y="2" width="1" height="2"/><rect x="10" y="2" width="1" height="2"/>
+    <rect x="2" y="5" width="1" height="2"/><rect x="4" y="5" width="1" height="2"/><rect x="6" y="5" width="1" height="2"/><rect x="8" y="5" width="1" height="2"/></g>
+    <rect x="3" y="2" width="1" height="1" fill="#141414"/><rect x="7" y="2" width="1" height="1" fill="#141414"/></svg>`;
 }
 
 /** Marca do Hound Dog: cabeça de cão de perfil, laranja em degradê (assets/logo-hound.png, fundo transparente). */

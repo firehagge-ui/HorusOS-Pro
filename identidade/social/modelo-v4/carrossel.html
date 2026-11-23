@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Molde V4 da Horus (demonstração)</title>
+<!--
+  MOLDE V4 DA HORUS (13/11/2026). Estrutura da @v4company, cor da Horus.
+  Estudo: _memoria/conteudo/referencias/2026-11-13-v4company.md
+  SEM BOTÃO-PONTE desde 17/11/2026 (Marcelo: "A faixa em baixo sai de todos"). Fonte e medidas da V4 de verdade: ver o post
+  marketing/conteudo/midia/2026-11-16/o-cliente-ja-sabe-o-seu-preco/carrossel.html (IBM Plex Sans + League Gothic).
+  A folha dele fica em identidade/social/modelo-v4/folha-post-modelo-2026-11-17.jpg (as imagens do post saem do repo depois de publicado).
+  COMO USAR: copiar este arquivo pra pasta do post, trocar texto e imagem, apagar o que não usar.
+  O TEXTO DAQUI É DEMONSTRAÇÃO (caso Shopee contado pela V4). Não publicar; todo fato do post real vem da fonte aberta.
+  Peças: .capa | .claro .azul .escuro (fundos) | .foto (imagem sangrando) | .ponte (botão-ponte no pé)
+         .marca-texto (tarja azul inline) | .mao (anotação à mão) | .riscado | .numero (número-choque condensado)
+         .recorte (manchete ou print REAL da fonte) | .perguntas | .cta (cartão do perfil)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root { --azul:#0077ff; --azul-esc:#005fd1; --tinta:#14121a; --cinza:#55525c; --claro:#f2f1ef; --void:#0e0918; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#888; font-family:'DM Sans','Noto Color Emoji',system-ui,sans-serif; }
+.slide { width:1080px; height:1440px; position:relative; overflow:hidden; margin-bottom:40px; }
+.claro { background:linear-gradient(180deg,#f7f6f4 0%,#e9e8e6 100%); color:var(--tinta); }
+.azul { background:var(--azul); color:#fff; }
+.escuro { background:var(--void); color:#fff; }
+.foto { background:var(--void) center / cover no-repeat; color:#fff; }
+
+/* logo no canto, igual em todo slide */
+.logo { position:absolute; left:84px; top:72px; width:76px; height:76px; border-radius:18px; background:var(--void); display:grid; place-items:center; z-index:5; }
+.azul .logo, .escuro .logo { background:rgba(255,255,255,.12); }
+.logo img { width:52px; }
+
+/* texto do miolo */
+.texto { position:absolute; left:84px; right:84px; top:200px; z-index:3; }
+.texto.estreito { right:400px; }
+h2 { font-size:66px; font-weight:800; line-height:1.1; letter-spacing:-.025em; }
+.texto p { margin-top:30px; font-size:42px; font-weight:400; line-height:1.32; letter-spacing:-.01em; }
+.texto p b { font-weight:700; }
+.claro .texto p { color:#2c2a31; }
+.marca-texto { background:var(--azul); color:#fff; padding:0 12px; border-radius:6px; font-weight:700; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.azul .marca-texto { background:#fff; color:var(--azul); }
+.riscado { text-decoration:line-through; text-decoration-thickness:6px; }
+.mao { font-family:'Caveat',cursive; font-weight:700; color:var(--azul); font-size:64px; line-height:1; }
+.azul .mao { color:#fff; }
+.escuro .mao { color:#ffd84a; }
+.numero { white-space:nowrap; font-family:'Anton',sans-serif; font-size:128px; line-height:1; letter-spacing:.005em; text-transform:uppercase; display:inline-block; margin-top:30px; padding:6px 22px 0; background:#fff; color:var(--azul); border-radius:10px; }
+
+/* imagem do slide (ChatGPT): posição livre, sem moldura */
+.img { position:absolute; z-index:2; background:center / contain no-repeat; }
+/* só no molde: marca onde entra a imagem nova do ChatGPT (apagar no post real) */
+.vaga { background:repeating-linear-gradient(45deg, rgba(0,119,255,.10) 0 24px, rgba(0,119,255,.04) 24px 48px); border:3px dashed rgba(0,119,255,.5); border-radius:24px; display:grid; place-items:center; font-size:30px; font-weight:700; color:var(--azul); text-align:center; padding:20px; }
+.escuro .vaga, .foto .vaga { color:#8fc0ff; border-color:rgba(143,192,255,.5); }
+
+/* recorte de manchete ou print REAL da fonte */
+.recorte { position:absolute; z-index:4; background:#fff; color:#111; padding:26px 32px; border-radius:6px; box-shadow:0 18px 40px rgba(0,0,0,.28); transform:rotate(-3deg); width:620px; }
+.recorte .veiculo { font-family:Georgia,serif; font-weight:700; font-size:34px; border-bottom:2px solid #111; padding-bottom:8px; }
+.recorte .titulo { font-family:Georgia,serif; font-size:36px; line-height:1.25; margin-top:12px; }
+
+/* botão-ponte no pé de todo slide (menos a capa e o último) */
+.ponte { position:absolute; left:64px; right:64px; bottom:0; height:118px; border-radius:40px 40px 0 0; background:var(--azul); color:#fff;
+  display:flex; align-items:center; justify-content:center; gap:20px; font-size:40px; font-weight:700; letter-spacing:-.01em; z-index:6; }
+.azul .ponte { background:#fff; color:var(--azul); }
+.ponte svg { width:46px; height:46px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+
+/* capa: assunto médio + palavra-choque gigante + tarja */
+.capa .sombra { position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,9,24,0) 30%, rgba(14,9,24,.75) 62%, rgba(14,9,24,.96) 100%); z-index:1; }
+.capa .titulo { position:absolute; left:60px; right:60px; bottom:120px; text-align:center; z-index:3; }
+.capa .assunto { font-size:76px; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+.capa .choque { font-family:'Anton',sans-serif; font-size:300px; line-height:.95; text-transform:uppercase; letter-spacing:.005em; margin-top:6px; }
+.capa .tarja { display:inline-block; margin-top:18px; background:var(--azul); color:#fff; font-size:64px; font-weight:800; padding:8px 30px 12px; border-radius:10px; letter-spacing:-.02em; }
+
+/* o que muda no seu negócio */
+.perguntas { margin-top:40px; }
+.perguntas .rot { font-size:40px; font-weight:800; color:var(--azul); }
+.perguntas li { list-style:none; font-size:40px; line-height:1.32; margin-top:16px; padding-left:40px; position:relative; }
+.perguntas li::before { content:''; position:absolute; left:0; top:20px; width:16px; height:16px; border-radius:50%; background:var(--azul); }
+
+/* CTA: cartão do perfil + chamada */
+.cta .cartao { position:absolute; left:84px; right:84px; top:430px; background:#fff; color:#111; border-radius:28px; padding:40px; box-shadow:0 30px 60px rgba(0,0,0,.35); z-index:3; }
+.cta .cab { display:flex; align-items:center; gap:28px; }
+.cta .av { width:150px; height:150px; border-radius:50%; background:var(--void); display:grid; place-items:center; border:5px solid var(--azul); }
+.cta .av img { width:100px; }
+.cta .nome { font-size:44px; font-weight:800; }
+.cta .sub { font-size:32px; color:#555; margin-top:4px; }
+.cta .link { margin-top:32px; font-size:36px; font-weight:700; color:var(--azul); border:3px solid var(--azul); border-radius:16px; padding:16px 22px; }
+.cta .chamada { text-wrap:balance; position:absolute; left:84px; right:84px; bottom:170px; text-align:center; font-size:60px; font-weight:800; line-height:1.18; letter-spacing:-.02em; z-index:3; }
+
+/* ===== templates da biblioteca (manual V4 §3) ===== */
+/* C4 capa clara "X NÃO É Y" */
+.c4 .titulo4 { position:absolute; left:84px; right:84px; top:230px; text-align:center; z-index:3; }
+.c4 .peq { margin-bottom:24px; font-size:80px; font-weight:800; letter-spacing:-.03em; }
+.c4 .gig { font-family:'Anton',sans-serif; font-size:280px; line-height:.95; color:var(--azul); text-transform:uppercase; }
+.c4 .fim { font-size:72px; font-weight:700; letter-spacing:-.02em; }
+/* C2 duelo */
+.c2 .meio2 { position:absolute; left:60px; right:60px; bottom:120px; text-align:center; z-index:3; }
+.c2 .x { position:absolute; left:50%; top:420px; transform:translate(-50%,-50%); width:130px; height:130px; border-radius:50%; background:var(--azul); color:#fff; font-family:'Anton',sans-serif; font-size:76px; display:grid; place-items:center; z-index:4; }
+/* M4 dado gigante */
+.m4 .gigante { font-family:'Anton',sans-serif; font-size:230px; line-height:.95; color:var(--azul); text-transform:uppercase; margin:40px 0 10px; }
+.azul.m4 .gigante, .escuro.m4 .gigante { color:#fff; }
+/* M6 janela de vídeo */
+.janela { position:absolute; left:84px; right:84px; top:640px; height:560px; border-radius:24px; overflow:hidden; background:#000; z-index:3; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+.janela .tag { position:absolute; left:20px; top:20px; background:rgba(0,0,0,.6); color:#fff; font-size:28px; font-weight:700; padding:6px 16px; border-radius:999px; }
+.janela .play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.9); }
+.janela .play::after { content:''; position:absolute; left:46px; top:34px; border-left:42px solid var(--azul); border-top:26px solid transparent; border-bottom:26px solid transparent; }
+/* M7 lista em cartões */
+.cartoes { margin-top:44px; display:grid; gap:20px; width:640px; }
+.cartoes div { background:#fff; color:var(--tinta); border-radius:18px; padding:22px 28px; font-size:38px; font-weight:700; display:flex; gap:20px; align-items:center; box-shadow:0 8px 24px rgba(0,0,0,.10); }
+.cartoes span { flex:none; width:56px; height:56px; border-radius:12px; background:var(--azul); color:#fff; display:grid; place-items:center; font-size:30px; font-weight:800; }
+/* M8 comparação */
+.compara { position:absolute; left:84px; right:84px; top:560px; display:grid; grid-template-columns:1fr 1fr; gap:28px; z-index:3; }
+.compara div { border-radius:24px; padding:36px 30px; min-height:520px; }
+.compara .ruim { background:#e1e0dd; color:#4a4750; }
+.compara .bom { background:var(--azul); color:#fff; }
+.compara b { display:block; font-family:'Anton',sans-serif; font-size:84px; line-height:1; text-transform:uppercase; margin-bottom:20px; font-weight:400; }
+.compara p { font-size:38px; line-height:1.32; }
+/* M9 autoridade com selo */
+.selo { position:absolute; z-index:5; background:#fff; color:var(--tinta); border-radius:16px; padding:18px 26px; box-shadow:0 12px 30px rgba(0,0,0,.25); }
+.selo b { display:block; font-size:36px; }
+.selo span { font-size:28px; color:var(--cinza); font-style:italic; }
+/* M11 a verdade nua e crua */
+.m11 .fantasma { position:absolute; left:0; right:0; top:170px; text-align:center; font-family:'Anton',sans-serif; font-size:150px; line-height:.95; color:var(--azul); opacity:.10; text-transform:uppercase; z-index:1; }
+.m11 .cab { font-family:'Anton',sans-serif; font-size:132px; line-height:1; text-transform:uppercase; color:var(--azul); }
+</style>
+</head>
+<body>
+
+<!-- C1. CAPA: cena do caso (ChatGPT; pessoa vale), assunto + palavra-choque + tarja -->
+<section class="slide foto capa">
+  <div class="img vaga" style="inset:0; border-radius:0; place-items:start center; padding-top:420px">CENA DO CASO, gerada no ChatGPT<br>(pessoa ou objeto da marca)</div>
+  <div class="sombra"></div>
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="titulo">
+    <div class="assunto">Como a Shopee</div>
+    <div class="choque">M@tou</div>
+    <div class="tarja">a Black Friday</div>
+  </div>
+</section>
+
+<!-- M1. CLARO: título, 2 blocos, imagem embaixo, ponte -->
+<section class="slide claro">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto">
+    <h2>Começou como brincadeira de faculdade na China</h2>
+    <p>Nos anos 90, estudantes criaram o <span class="marca-texto">Dia dos Solteiros no 11/11</span>, por causa dos quatro "uns" da data.</p>
+    <p>Em 2009, o Alibaba transformou a brincadeira em <b>liquidação</b>.</p>
+  </div>
+  <div class="img vaga" style="left:140px; right:140px; top:720px; height:560px; ">IMAGEM NOVA DO CHATGPT</div>
+</section>
+
+<!-- M3. AZUL CHAPADO: risco + correção à mão, número-choque -->
+<section class="slide azul">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto">
+    <div class="mao" style="margin-left:430px; transform:rotate(-4deg)">doze ↓</div>
+    <h2>A Shopee fabricou <span class="riscado">um</span> motivos pra comprar</h2>
+    <p>O varejo dependia de datas que já existiam, <b>como Dia das Mães e Natal.</b></p>
+    <p>As datas duplas caem todo mês, <b>quando o salário cai na conta.</b></p>
+    <div class="numero">R$ 205 milhões</div>
+  </div>
+</section>
+
+<!-- M2+M5. ESCURO COM PROVA: texto à esquerda, imagem à direita, recorte da fonte real -->
+<section class="slide escuro">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto estreito">
+    <h2>As datas duplas já movimentam bilhões</h2>
+    <p>Nas nove primeiras datas duplas de 2026, o e-commerce faturou <span class="marca-texto">R$ 14,4 bilhões</span>.</p>
+  </div>
+  <div class="img vaga" style="right:-60px; top:260px; width:560px; height:700px; ">IMAGEM NOVA DO CHATGPT</div>
+  <div class="recorte" style="left:110px; top:930px;"><div class="veiculo">Nome do veículo</div><div class="titulo">Aqui entra o print REAL da manchete que serviu de fonte</div></div>
+</section>
+
+<!-- M10. O QUE ISSO MUDA NO SEU NEGÓCIO (penúltimo, sempre) -->
+<section class="slide claro">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto">
+    <h2>O que isso muda <span style="color:var(--azul); font-style:italic">no seu negócio</span></h2>
+    <p>Você não precisa esperar o calendário pra ter pico de venda. <b>Crie o dia do cliente da sua loja</b>, todo dia 10, com cupom no WhatsApp na semana anterior.</p>
+    <ul class="perguntas">
+      <li class="rot" style="padding-left:0">Antes de esperar a próxima data, pergunte:</li>
+      <li>Que dia do mês o meu cliente recebe?</li>
+      <li>O que eu ofereço só nesse dia?</li>
+      <li>Como ele fica sabendo antes?</li>
+    </ul>
+  </div>
+  <div class="img vaga" style="right:60px; bottom:150px; width:380px; height:380px; ">IMAGEM NOVA DO CHATGPT</div>
+</section>
+
+
+<!-- ===== BIBLIOTECA: um exemplo de cada template que faltava (manual V4 §3). Copie só o que o post usar. ===== -->
+
+<!-- C4. CAPA CLARA "X NÃO É Y" -->
+<section class="slide claro c4">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="titulo4"><div class="peq">Branding</div><div class="gig">Não é</div><div class="fim">identidade visual</div></div>
+  <div class="img vaga" style="left:240px; right:240px; top:860px; height:460px;">OBJETO 3D DO CASO</div>
+</section>
+
+<!-- C2. CAPA DUELO -->
+<section class="slide foto capa c2">
+  <div class="img vaga" style="left:0; top:0; width:50%; height:860px; border-radius:0;">PESSOA A</div>
+  <div class="img vaga" style="right:0; top:0; width:50%; height:860px; border-radius:0;">PESSOA B</div>
+  <div class="x">X</div>
+  <div class="sombra"></div>
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="meio2"><div class="assunto">A China</div><div class="choque" style="font-size:250px">Roubou</div><div class="tarja">os elétricos do Brasil?</div></div>
+</section>
+
+<!-- M4. DADO GIGANTE (escuro) -->
+<section class="slide escuro m4">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto">
+    <h2>Em 2025, já com brasileiro no grid, o GP movimentou</h2>
+    <div class="gigante">R$ 2,3 bilhões</div>
+    <p>em São Paulo, segundo a FGV.</p>
+  </div>
+  <div class="img vaga" style="left:84px; right:84px; top:1010px; height:260px;">CENA OU PESSOA DO CASO</div>
+</section>
+
+<!-- M6. JANELA DE VÍDEO (o post real sai em MP4 neste slide; ver manual §8) -->
+<section class="slide claro">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto">
+    <h2>A aposentadoria mais cara do futebol mundial</h2>
+    <p>Hoje o jogador anunciou num vídeo que está deixando a seleção, <b>depois de 23 anos.</b></p>
+  </div>
+  <div class="janela"><div class="tag">vídeo real do fato</div><div class="play"></div></div>
+</section>
+
+<!-- M7. LISTA EM CARTÕES (azul) -->
+<section class="slide azul">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto">
+    <h2>O que a sua marca aprende com isso</h2>
+    <div class="cartoes"><div><span>01</span>Produto bom</div><div><span>02</span>Oferta clara</div><div><span>03</span>Comunicação</div><div><span>04</span>Marca forte</div></div>
+  </div>
+  <div class="img vaga" style="right:40px; bottom:150px; width:360px; height:620px;">PESSOA RECORTADA</div>
+</section>
+
+<!-- M8. COMPARAÇÃO -->
+<section class="slide claro">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto"><h2>O cliente não faz a conta igual a você</h2><p>Mesmo preço final, duas reações.</p></div>
+  <div class="compara">
+    <div class="ruim"><b>R$ 20 + frete</b><p>Ele vê o frete como <strong>perda</strong> e abandona o carrinho.</p></div>
+    <div class="bom"><b>R$ 40, frete grátis</b><p>Ele vê o frete como <strong>presente</strong> e fecha.</p></div>
+  </div>
+</section>
+
+<!-- M9. AUTORIDADE COM SELO (escuro) -->
+<section class="slide escuro">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto estreito"><h2>Marketing é analisar o mercado para vender melhor</h2><p>Quem fala é quem vendeu bilhões, <b>não quem só posta.</b></p></div>
+  <div class="img vaga" style="right:0; top:300px; width:500px; height:900px;">PESSOA CITADA</div>
+  <div class="selo" style="left:470px; top:1040px;"><b>Nome da pessoa</b><span>Cargo, empresa</span></div>
+</section>
+
+<!-- M11. A VERDADE NUA E CRUA -->
+<section class="slide claro m11">
+  <div class="fantasma">A verdade<br>nua e crua</div>
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="texto" style="top:520px">
+    <div class="cab">A verdade nua e crua</div>
+    <p>Quem segura a atenção do começo ao fim <b>constrói confiança antes da venda.</b></p>
+    <p>Quanto mais tempo alguém passa com uma marca, mais fácil ela vende.</p>
+  </div>
+  <div class="img vaga" style="left:240px; right:240px; top:1060px; height:220px;">ELEMENTO VISUAL</div>
+</section>
+
+<!-- F. CTA: cartão do perfil com o link marcado -->
+<section class="slide azul cta">
+  <div class="logo"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+  <div class="cartao">
+    <div class="cab"><div class="av"><img src="../../../site/assets/simbolo-grande.png" alt=""></div>
+      <div><div class="nome">horusagencia.br</div><div class="sub">Horus Agência | Marketing</div></div></div>
+    <div class="link">🔗 horusagencia.com.br</div>
+  </div>
+  <div class="chamada">Clique no link da bio e fale com a gente</div>
+</section>
+
+</body>
+</html>

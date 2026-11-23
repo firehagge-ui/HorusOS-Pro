@@ -2,7 +2,7 @@
 
 Por que existe e como vai ficar: `ARQUITETURA.md`. Como pegar a chave: `CHAVE-META.md`.
 
-> **Estado atual (29/10/2026):** o quadro abaixo é de 27/09. Hoje o Mídia pesquisa a pauta toda quinta e publica o que o
+> **Estado atual (17/11/2026):** o quadro abaixo é de 27/09. Desde 13/11 a pauta é manual (`/pauta` no chat) e o Mídia só publica o que o
 > Marcelo aprova; os posts saem da `/carrossel`. Estado vivo na seção do Mídia em `ferramentas/hound-dog/CLAUDE.md`;
 > mapa de tudo que é Instagram em `_memoria/conteudo/README.md`.
 

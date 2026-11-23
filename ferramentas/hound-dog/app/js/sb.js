@@ -61,7 +61,8 @@ export async function carregarBase() {
 let canal;
 const TABELAS_RT = ['empresas', 'atividades', 'agenda', 'jobs', 'chat_mensagens', 'chat_threads', 'whatsapp_conversas',
   'whatsapp_mensagens', 'farejador_status', 'listas', 'pesquisas', 'instagram_snapshots', 'negocios', 'financeiro', 'disparos', 'tarefas',
-  'social_posts', 'social_rotinas', 'social_acoes', 'social_interacoes', 'social_aprendizados', 'agentes', 'agente_eventos', 'especialista_notas'];
+  'social_posts', 'social_rotinas', 'social_acoes', 'social_interacoes', 'social_aprendizados', 'agentes', 'agente_eventos', 'especialista_notas',
+  'funis', 'site_eventos', 'cliente_medidas', 'mensagens_combinadas'];
 
 export function ligarTempoReal() {
   if (canal) sb.removeChannel(canal);
@@ -156,6 +157,25 @@ export function farejadorOnline() {
 
 export function estagio(id) { return estado.estagios.find((e) => e.id === id) || { id, nome: id, cor: '#64748b', tipo: 'aberto' }; }
 export function empresa(id) { return estado.empresas.find((e) => e.id === id) || null; }
+
+/* Uma regra de contagem para o menu, o Início, o Disparos e a Mesa (14/11/2026): todo número de "Envios" conta LEADS.
+   Antes o menu dizia 1 na Mesa com a Mesa vazia (contava agente de lead perdido) e o Disparos dizia 4 com a aba em 3
+   (contava cada opção A/B da mesma mensagem). */
+/** Mensagem do Disparos que espera o seu ok: abertura, follow-up, resposta, ou corpo do passo 2 com data marcada. */
+export function esperaAprovacao(d) {
+  if (d.status !== 'rascunho') return false;
+  const tipo = d.tipo || ((d.passo || 1) > 1 ? 'corpo' : 'abertura');
+  return tipo !== 'corpo' || !!d.sugerido_para;
+}
+/** Agente que aparece na Mesa: a Mesa esconde lead perdido ou ganho (regra de 05/10). */
+export function agenteNaMesa(a) {
+  const fim = ['perdido', 'ganho'];
+  return !fim.includes(a.fase) && !fim.includes(estado.empresas.find((e) => e.id === a.empresa_id)?.estagio);
+}
+/** O agente chama você: mensagem dele para aprovar ou pedido de decisão. */
+export function agenteChama(a, comRascunho) {
+  return agenteNaMesa(a) && (comRascunho.has(a.empresa_id) || (a.fase === 'precisa_voce' && !!a.precisa_de_voce));
+}
 
 /** Procura empresa já cadastrada (mesmo WhatsApp, Instagram ou nome+cidade). */
 export function acharDuplicada({ whatsapp, instagram, nome, cidade }) {

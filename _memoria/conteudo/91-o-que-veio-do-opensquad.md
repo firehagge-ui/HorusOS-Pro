@@ -121,3 +121,48 @@ mesmo cliente saem parecidas mas não idênticas. A mecânica de escolher entrou
 skill; **falta decidir se o template aprovado vira arquivo fixo** em
 `clientes/<nome>/carrossel-referencia.html`. Recomendo que sim, a partir do
 primeiro cliente com carrossel recorrente.
+
+---
+
+## 13/11/2026: o fluxo de carrossel, estudado de novo
+
+O Marcelo pediu para olhar o fluxo de novo ("gostei muito de como foi estruturado"). Usei o clone de 10/04/2026, pasta
+`temp/squads/instagram-carrossel/`, e o `pipeline.yaml` v2.0.0.
+
+**O fluxo deles tem 13 passos, 6 com parada para o usuário:**
+1. tema e período (parada);
+2. o pesquisador faz 3 ou mais buscas, junta 10 a 15 candidatos, dá a nota de potencial viral (surpresa 0-3,
+   relevância 0-3, acionável 0-2, atual 0-2) e entrega 5 a 7 notícias;
+3. escolher a notícia (parada);
+4. o redator abre a notícia, tira os dados e a "tensão central" e gera 5 ângulos (revelador, comparativo, pergunta
+   incômoda, tendência, passo a passo), com gancho, estrutura, força e risco;
+5. escolher o ângulo (parada);
+6. texto;
+7. aprovar o texto (parada);
+8. 3 identidades visuais;
+9. escolher (parada);
+10. slides;
+11. aprovar as imagens (parada);
+12. o revisor dá a nota, com veto se o slide 1 não para o scroll;
+13. publica.
+
+O **Sherlock** não é o pesquisador da semana. Ele roda **uma vez, na criação do squad**: abre os perfis de referência
+com Playwright logado e tira o padrão. O que fizemos com a @v4company em 13/11 é o Sherlock, feito à mão e sem guardar
+cookie.
+
+**O que é bom e entrou na casa:**
+- a pesquisa começa por notícia real com fonte;
+- a nota de 4 critérios;
+- a "tensão central" e os números tirados da fonte antes de escrever;
+- o veto do scroll-stop.
+
+Tudo isso está na `/pauta` (nova, 13/11) e já estava no `99-checklist.md`.
+
+**O que é demais para nós:**
+- **6 paradas.** O Marcelo escolhe a notícia e depois escolhe o ângulo da mesma notícia. Juntamos: a `/pauta` entrega 3
+  ideias **já com ângulo e capa**.
+- **A escolha de identidade visual a cada post.** Na Horus o visual é fixo, o molde V4 (`identidade/social/modelo-v4/`).
+- **Aprovar o texto e aprovar as imagens em paradas separadas.** O esboço já leva o texto e a cena de cada imagem, e a
+  folha final é uma parada só.
+
+Ficam 3 paradas: a ideia, o esboço e a folha.

@@ -11,7 +11,8 @@
     "conta-claude": "node scripts/conta-claude.mjs",
     "mcp": "node mcp/server.mjs",
     "hd": "node cli/hd.mjs",
-    "navegador": "node scripts/navegador-login.mjs"
+    "navegador": "node scripts/navegador-login.mjs",
+    "mensagens": "node scripts/exportar-mensagens.mjs"
   },
   "engines": {
     "node": ">=22"

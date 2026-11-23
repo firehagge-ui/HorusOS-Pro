@@ -75,7 +75,7 @@ Promessa de número na capa ("7 assuntos") é cumprida exata.
 Primeira linha (125 caracteres) repete o gancho com palavra que a pessoa buscaria. Depois:
 contexto em uma ou duas frases, o valor, **um** CTA que cita o conteúdo, hashtags. Carrossel
 pode ter legenda curta; quem carrega é o slide. **No máximo 5 hashtags** (limite do Instagram
-desde dez/2025), específicas, no fim. Sem link na legenda.
+desde dez/2025), específicas, no fim. Sem link na legenda. **Post da Horus: nenhuma hashtag** (13/11, como a V4).
 
 ## 6. Séries
 

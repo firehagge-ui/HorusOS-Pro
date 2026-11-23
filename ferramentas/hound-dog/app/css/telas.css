@@ -1217,3 +1217,170 @@ button.dsp-data { font-family: inherit; cursor: pointer; display: inline-flex; a
 button.dsp-data svg { width: 12px; height: 12px; opacity: 0.6; }
 button.dsp-data:hover { border-color: var(--line-3); }
 button.dsp-data:hover svg { opacity: 1; }
+
+/* Início · "A sua vez" (13/11/2026): tudo que espera o Marcelo hoje, numa lista só */
+.inicio-vez [data-sua-vez] { padding: 0 10px 8px; }
+.inicio-vez [data-sua-vez] .item { padding-left: 10px; padding-right: 10px; border-radius: 12px; }
+
+/* =============================== Caixa do WhatsApp (15/11/2026) ===============================
+   Conversas + Fila + Mesa num lugar só: lista por "Sua vez / Agendadas / Com o lead" e, à direita, a conversa com a
+   próxima mensagem pronta no lugar onde ela entra (mesmo balão tracejado da Mesa). */
+.caixa-grupo { padding: 12px 10px 6px; font-size: 11px; color: var(--txt-3); }
+.caixa-grupo:first-child { padding-top: 4px; }
+.caixa .conv-msgs { gap: 10px; }
+.caixa-proposta { align-self: stretch; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.caixa-proposta:empty { display: none; }
+.caixa-proposta .rev-entra { margin-top: 4px; }
+.caixa-proposta .rev-rascunho { margin-left: clamp(0px, 7%, 44px); }
+.caixa-proposta .rev-rascunho-pe { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--txt-3); }
+.caixa-proposta .rev-motivo { padding: 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--card-2); display: flex; flex-direction: column; gap: 8px; }
+.caixa-proposta .rev-motivo[hidden] { display: none; }
+.caixa-acoes[hidden] { display: none; }
+/* Aprovar sempre na linha de baixo, largo: o rótulo diz quando sai ("Aprovar · sai seg, 16/11 às 08:30") e não cabe ao lado */
+.caixa-acoes .btn.prim { flex: 1 1 100%; justify-content: center; }
+.caixa-proposta .rev-rascunho .row svg { flex: none; width: 14px; height: 14px; }
+.caixa-decisao { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--accent-line); background: var(--accent-soft); }
+.caixa-noar { padding: 10px 12px; margin-left: clamp(0px, 7%, 44px); border-radius: 14px; border: 1px dashed var(--line-2); background: var(--card-2); }
+.caixa-noar.erro { border-color: rgba(255, 90, 90, 0.4); }
+.caixa-prontidao { padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--line-2); }
+.caixa-sem-conversa { text-align: center; padding: 18px 0 4px; font-size: 13px; }
+.caixa-novidade { margin-left: auto; }
+.caixa .conv-pe .grow { display: flex; flex-direction: column; }
+@media (max-width: 900px) {
+  .caixa .conv-corpo { grid-template-columns: 1fr; }
+  .caixa .conv-lado { border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+  .caixa-proposta .rev-rascunho, .caixa-noar { margin-left: 0; }
+}
+
+/* =============================================================================
+   Caixa reformulada (16/11/2026, pedido do Marcelo: disparos e mensagens numa aba só, quem vai receber mensagem em
+   destaque, follow-up com outra cor, categorias agrupadas, a mensagem do jeito que chega no WhatsApp e o material do
+   lead do lado). Cores do WhatsApp escuro só dentro da conversa.
+   ============================================================================= */
+.caixa-grupo-bloco + .caixa-grupo-bloco { margin-top: 4px; }
+button.caixa-grupo { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 10px 6px; border: 0; background: none; color: var(--txt-3); font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; border-radius: 8px; }
+button.caixa-grupo:hover { color: var(--txt-2); }
+button.caixa-grupo svg { width: 14px; height: 14px; flex: none; }
+.caixa-grupo-n { font-family: var(--mono); font-size: 11px; color: var(--txt-2); background: var(--card-3); border-radius: 99px; padding: 1px 8px; letter-spacing: 0; }
+.caixa-grupo-ponto { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--steel); }
+.caixa-grupo-ponto.verde { background: var(--green); }
+.caixa-grupo-ponto.vermelho { background: var(--red); }
+.caixa-grupo-ponto.laranja { background: var(--accent); }
+.caixa-grupo-ponto.violeta { background: var(--violet); }
+.caixa-grupo-ponto.azul { background: var(--blue); }
+.caixa-grupo-ponto.amarelo { background: var(--yellow); }
+/* Quem vai receber mensagem fica destacado; enviou, perde o destaque (muda de grupo sozinho) */
+.inbox-itens .conv-item.cat-disparar { background: rgba(255, 122, 26, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 122, 26, 0.28); margin-bottom: 4px; }
+.inbox-itens .conv-item.cat-followup { background: var(--violet-soft); box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.3); margin-bottom: 4px; }
+.inbox-itens .conv-item.cat-followup.agendado { background: rgba(167, 139, 250, 0.06); box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.18); }
+.inbox-itens .conv-item.cat-respondeu { background: var(--green-soft); box-shadow: inset 0 0 0 1px rgba(37, 211, 102, 0.28); margin-bottom: 4px; }
+.inbox-itens .conv-item.cat-falhou { background: var(--red-soft); box-shadow: inset 0 0 0 1px rgba(240, 82, 82, 0.3); margin-bottom: 4px; }
+.inbox-itens .conv-item.on { background: rgba(255, 122, 26, 0.13); box-shadow: inset 0 0 0 2px var(--accent-line); }
+.inbox-itens .conv-item .conv-prev { color: var(--txt-2); }
+.inbox-itens .conv-item .dim { color: var(--txt-2); }   /* a hora em cima do destaque laranja precisa de contraste */
+
+/* A conversa com a cara do WhatsApp */
+.caixa .conv-msgs { background-color: #0b141a; background-image: radial-gradient(rgba(233, 237, 239, 0.035) 1px, transparent 1px); background-size: 18px 18px; }
+.caixa .bolha { border: 0; color: #e9edef; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25); }
+.caixa .bolha.out { background: #005c4b; border-radius: 8px 0 8px 8px; }
+.caixa .bolha.in { background: #202c33; border-radius: 0 8px 8px 8px; }
+.caixa .bolha small { color: #c9d3d8; }
+.caixa .wa-dia { align-self: center; padding: 6px 12px; border-radius: 8px; background: #182229; color: #aebac1; font-size: 12.5px; text-align: center; }
+/* A mensagem pronta aparece como vai chegar: bolha verde do lado de quem manda, tracejada até você aprovar */
+.caixa .caixa-proposta .rev-rascunho { margin-left: auto; max-width: min(80%, 580px); padding: 0; border: 0; background: none; box-shadow: none; }
+.caixa .rev-rascunho-cab { justify-content: flex-end; }
+.caixa .rev-bolha, .caixa .rev-rascunho.editando .rev-bolha { background: #005c4b; color: #e9edef; border: 1.5px dashed rgba(233, 237, 239, 0.5); border-radius: 10px 0 10px 10px; font-size: 14.5px; line-height: 1.5; }
+.caixa .rev-rascunho.editando .rev-bolha { border-style: solid; }
+.caixa .rev-rascunho-pe { justify-content: flex-end; }
+.caixa .rev-nao-saiu { display: inline-flex; align-items: center; gap: 5px; color: #c9d3d8; font-size: 12px; }
+.caixa .rev-nao-saiu svg { width: 13px; height: 13px; }
+.caixa .caixa-noar { margin-left: auto; max-width: min(80%, 580px); }
+.caixa .caixa-noar .row { justify-content: flex-end; }
+.caixa .caixa-noar .msg-sugerida, .caixa .caixa-prontidao .msg-sugerida { background: #005c4b; color: #e9edef; border: 1.5px dashed rgba(167, 139, 250, 0.7); border-radius: 10px 0 10px 10px; }
+.caixa .caixa-noar.erro .msg-sugerida { border-color: rgba(240, 82, 82, 0.7); }
+
+/* O material do lead, na coluna da direita (sem caixa dentro de caixa: seções separadas por linha) */
+.material { display: grid; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.material > .row b { font-size: 15px; }
+.material-dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; }
+.material-dados dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--txt-3); }
+.material-dados dd { margin: 1px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.material-sec { display: grid; gap: 4px; }
+.material-sec p, .material-sec li { margin: 0; font-size: 13.5px; color: var(--txt-2); line-height: 1.45; text-wrap: pretty; }
+.material-sec ul { margin: 0; padding-left: 18px; }
+.material-msg { padding-top: 8px; border-top: 1px solid var(--line); }
+.material-msg p { margin-top: 6px; white-space: pre-wrap; }
+.material-msg + .material-msg { margin-top: 2px; }
+
+/* =============================================================================
+   Painel do cliente (16/11/2026): o site (contador nosso), Google, Instagram e o caminho do site ao contrato.
+   Uma série só por gráfico (visitas por dia), na cor de destaque; dica ao passar o mouse ou focar a barra.
+   ============================================================================= */
+.pn-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.pn-grade .rotulo { margin-bottom: 8px; }
+.pn-grafico { display: grid; grid-template-columns: auto 1fr; gap: 8px; height: 170px; }
+.pn-eixo { display: flex; flex-direction: column; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--txt-3); text-align: right; padding-bottom: 1px; }
+.pn-barras { display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--line-2); background-image: linear-gradient(var(--line) 1px, transparent 1px); background-size: 100% 50%; min-width: 0; }
+.pn-dia { position: relative; flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; outline: none; min-width: 0; }
+.pn-barra { width: min(100%, 22px); background: var(--accent); border-radius: 4px 4px 0 0; }
+.pn-dia:hover .pn-barra, .pn-dia:focus-visible .pn-barra { background: var(--accent-2); }
+.pn-dia:focus-visible { box-shadow: inset 0 0 0 2px var(--accent-line); border-radius: 4px; }
+.pn-dica { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 6px 9px; border-radius: 8px; background: var(--card-3); border: 1px solid var(--line-2); color: var(--txt); font-size: 12.5px; pointer-events: none; opacity: 0; transition: opacity .12s; z-index: 2; }
+.pn-dia:first-child .pn-dica { left: 0; transform: none; }
+.pn-dia:last-child .pn-dica { left: auto; right: 0; transform: none; }
+.pn-dia:hover .pn-dica, .pn-dia:focus-visible .pn-dica { opacity: 1; }
+.pn-datas { display: flex; justify-content: space-between; margin: 6px 0 0 28px; font-family: var(--mono); font-size: 11px; color: var(--txt-3); }
+.pn-nota { display: flex; gap: 6px; align-items: flex-start; margin-top: 12px; font-size: 13px; line-height: 1.45; }
+.pn-nota svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+.pn-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.pn-rank li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13.5px; }
+.pn-rank-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--txt-2); }
+.pn-rank-barra { height: 8px; border-radius: 4px; background: var(--card-3); overflow: hidden; }
+.pn-rank-barra i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.pn-rank b { font-family: var(--mono); font-size: 13px; min-width: 2ch; text-align: right; }
+.pn-med { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+.pn-med:first-of-type { border-top: 0; padding-top: 0; }
+.pn-med-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.pn-med-cab span { color: var(--txt-2); font-size: 14px; }
+.pn-med-cab b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.pn-med-cab b.dim { font-size: 13px; font-weight: 500; }
+.pn-med small { font-size: 12.5px; }
+.pn-hist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.pn-hist .chip { font-size: 12px; }
+.pn-caminho { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.pn-passo { flex: 1 1 140px; display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); }
+.pn-passo b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.pn-passo.falta { border-style: dashed; }
+.pn-passo.falta b { font-size: 14px; font-weight: 500; color: var(--txt-3); }
+.pn-passo small { font-size: 12.5px; color: var(--txt-2); }
+.pn-seta { display: flex; align-items: center; color: var(--txt-3); }
+.pn-seta svg { width: 16px; height: 16px; }
+.pn-form-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 700px) {
+  .pn-seta { display: none; }
+  .pn-passo { flex-basis: calc(50% - 4px); }
+  .pn-form-linha { grid-template-columns: 1fr; }
+  .pn-grafico { height: 140px; }
+}
+.pn-cab { flex-wrap: wrap; }
+.pn-cab h3 { min-width: min(100%, 220px); overflow-wrap: anywhere; }
+/* Sem cartão dentro de cartão: os números do site e os passos do caminho viram colunas separadas por fio */
+.card-cab h2 { font-size: 15.5px; }
+.pn-kpis { gap: 0; margin-bottom: 16px; }
+.pn-kpis .kpi { background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: 4px 18px; }
+.pn-kpis .kpi:first-child { border-left: 0; padding-left: 0; }
+.pn-caminho { gap: 0; }
+.pn-passo { background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: 4px 16px; }
+.pn-passo:first-child { border-left: 0; padding-left: 0; }
+.pn-passo.falta { border-style: solid; }
+@media (max-width: 700px) {
+  .pn-kpis .kpi { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0; }
+  .pn-kpis .kpi:first-child { border-top: 0; }
+  .pn-passo { border-left: 0; border-top: 1px solid var(--line); padding: 10px 0; flex-basis: 100%; }
+  .pn-passo:first-child { border-top: 0; }
+}
+@media (max-width: 700px) {
+  .pn-cab h2 { flex: 1 1 calc(100% - 44px); }
+  .pn-cab .selo { margin-left: 42px; }
+}
+.msgs-grupo + .msgs-grupo { margin-top: 10px; } .msgs-grupo > summary { cursor: pointer; padding: 6px 0; }

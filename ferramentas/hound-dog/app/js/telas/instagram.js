@@ -1,9 +1,9 @@
 /* =============================================================================
-   HOUND DOG — Instagram da Hórus: perfil, crescimento, posts e ideias do Claude
+   HOUND DOG — Instagram da Hórus: perfil, crescimento, posts (as ideias de post saíram em 14/11: o post da Horus é feito à mão, no chat)
    ============================================================================= */
 import { sb, estado, ouvir, criarJob, farejadorOnline, acompanharJob } from '../sb.js';
-import { $, $$, esc, num, compacto, relativo, dataLonga, vazio, esqueleto, debounce, kpi, toast, erroAmigavel, botaoCarregando, preencherMarkdown } from '../ui.js';
-import { icone, sparkClaude } from '../icones.js';
+import { $, $$, esc, num, compacto, relativo, dataLonga, vazio, esqueleto, debounce, kpi, toast, erroAmigavel, botaoCarregando } from '../ui.js';
+import { icone } from '../icones.js';
 import { ABAS, abaMidia, barraMidia } from './midia.js';
 
 export default async function instagram(v) {
@@ -11,17 +11,16 @@ export default async function instagram(v) {
   let ordem = 'recentes';
   let aba = (location.hash.match(/aba=(w+)/) || [])[1] || 'visao';
   let desligarAba = null;
-  v.innerHTML = `<div class="cab"><div class="tt"><h1>Instagram</h1><p>O painel do <b>@${esc(handle)}</b>: crescimento, o que engaja e o que postar.</p></div>
-    <div class="acoes"><a class="btn" href="https://instagram.com/${esc(handle)}" target="_blank" rel="noopener">${icone('instagram')}Abrir perfil</a><button class="btn" data-manual-topo>${icone('editar')}Registrar na mão</button><button class="btn prim" data-coletar>${icone('atualizar')}Atualizar agora</button></div></div>
+  v.innerHTML = `<div class="cab"><div class="tt"><h1>Instagram</h1><p>O painel do <a href="https://instagram.com/${esc(handle)}" target="_blank" rel="noopener" title="Abrir o perfil no Instagram"><b>@${esc(handle)}</b></a>: crescimento e o que engaja.</p></div>
+    <div class="acoes"><button class="btn" data-manual-topo>${icone('editar')}Registrar na mão</button><button class="btn prim" data-coletar>${icone('atualizar')}Atualizar agora</button></div></div>
     <div data-midia-barra></div>
     <nav class="abas mt-12" data-abas><button data-aba="visao">${icone('instagram')}Visão</button>${ABAS.map(([k, r, ic]) => `<button data-aba="${k}">${icone(ic)}${r}</button>`).join('')}</nav>
     <div data-corpo>${esqueleto(8, 30)}</div>`;
 
   async function carregar() {
     if (!v.isConnected || aba !== 'visao') return;
-    const [{ data: snaps, error }, { data: ideias }, { data: jobIg }] = await Promise.all([
+    const [{ data: snaps, error }, { data: jobIg }] = await Promise.all([
       sb.from('instagram_snapshots').select('*').eq('handle', handle).order('coletado_em', { ascending: false }).limit(120),
-      sb.from('pesquisas').select('*').eq('tipo', 'instagram').order('criado_em', { ascending: false }).limit(1),
       sb.from('jobs').select('*').in('tipo', ['instagram']).order('criado_em', { ascending: false }).limit(1),
     ]);
     const corpo = $('[data-corpo]', v);
@@ -65,11 +64,7 @@ export default async function instagram(v) {
         ${kpi({ icone: 'comentario', rotulo: 'Comentários por post', valor: ultimo.media_comentarios != null ? num(Math.round(ultimo.media_comentarios * 10) / 10) : '—', sub: 'média dos últimos posts', cor: 'azul' })}
         ${kpi({ icone: 'tendencia', rotulo: 'Engajamento', valor: ultimo.engajamento != null ? `${String(ultimo.engajamento).replace('.', ',')}%` : '—', sub: '(curtidas + comentários) ÷ seguidores', cor: 'verde' })}
       </div>
-      <div class="ig-grade">
-        <section class="card"><div class="card-cab"><div class="icone-caixa sm violeta">${icone('tendencia')}</div><h3>Seguidores ao longo do tempo</h3></div>${grafico(snaps)}</section>
-        <section class="card"><div class="card-cab"><div class="icone-caixa sm claude">${sparkClaude(18)}</div><div class="grow"><h3>O que postar</h3><p class="dim" style="font-size:12.5px">Ideias do Claude a partir do que engaja e do posicionamento da Hórus.</p></div><button class="btn sm claude" data-ideias>${sparkClaude(13)}${ideias?.[0] ? 'Novas ideias' : 'Gerar ideias'}</button></div>
-          <div data-ideias-corpo>${ideias?.[0] ? (ideias[0].status === 'pronta' ? '<div class="md" data-md></div>' : `<p class="dim">${ideias[0].status === 'erro' ? 'Falhou: ' + esc(ideias[0].resumo || '') : 'O Claude está pensando nas ideias…'}</p>`) : '<p class="dim">Nenhuma ideia gerada ainda.</p>'}</div></section>
-      </div>
+      <section class="card mt-16"><div class="card-cab"><div class="icone-caixa sm violeta">${icone('tendencia')}</div><h3>Seguidores ao longo do tempo</h3></div>${grafico(snaps)}</section>
       <section class="card mt-16"><div class="card-cab"><div class="icone-caixa sm">${icone('grade')}</div><h3>Últimas publicações</h3><div class="right"><div class="segmento">${[['recentes', 'Recentes'], ['melhores', 'Melhores']].map(([k, r]) => `<button data-ordem="${k}" class="${ordem === k ? 'on' : ''}">${r}</button>`).join('')}</div></div></div>
         ${posts.length ? `<div class="ig-posts">${posts.map((p) => {
           const eng = ultimo.seguidores ? (((p.curtidas || 0) + (p.comentarios || 0)) / ultimo.seguidores * 100) : null;
@@ -79,17 +74,7 @@ export default async function instagram(v) {
             <p class="ig-legenda">${esc((p.legenda || '').slice(0, 120))}</p><small class="dim">${p.data ? dataLonga(p.data) : ''}</small></a>`;
         }).join('')}</div>` : vazio('imagem', 'Sem publicações na coleta', 'O perfil pode estar sem posts públicos.')}
       </section>`;
-    if (ideias?.[0]?.status === 'pronta') preencherMarkdown($('[data-md]', corpo), ideias[0].conteudo_md || ideias[0].resumo || '');
     $$('[data-ordem]', corpo).forEach((b) => (b.onclick = () => { ordem = b.dataset.ordem; carregar(); }));
-    $('[data-ideias]', corpo).onclick = async (ev) => {
-      botaoCarregando(ev.currentTarget, true, 'Pedindo…');
-      try {
-        const job = await criarJob('ideias_instagram', { handle }, {}, 6);
-        await sb.from('pesquisas').insert({ tipo: 'instagram', titulo: `Ideias de conteúdo @${handle}`, status: 'fila', job_id: job.id, criado_por: estado.eu?.nome });
-        toast(farejadorOnline() ? 'O Claude está pensando nas ideias' : 'Na fila: roda quando o Farejador ligar', 'info');
-        carregar();
-      } catch (e) { toast(erroAmigavel(e), 'erro'); botaoCarregando(ev.currentTarget, false); }
-    };
   }
 
   function grafico(snaps) {

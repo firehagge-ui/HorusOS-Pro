@@ -38,7 +38,8 @@
   o código encaixa a obra real e o texto (modo híbrido, `build.cjs`).
 - **Não é editável.** Trocar uma palavra é gerar de novo. Por isso o texto é aprovado antes (passo 1).
 - **Rosto e o que o cliente vende nunca por IA** (regra da casa, `CLAUDE.md`). A série com personagem
-  constante (@ideiasquepagam25) funciona no nicho deles; aqui, rosto só o real e com autorização.
+  constante (@ideiasquepagam25) funciona no nicho deles; aqui, rosto só o real e com autorização. **Exceção desde 13/11/2026:** post da Horus no jeito
+  da @v4company usa pessoa, inclusive famosa, gerada no ChatGPT (decisão do Marcelo); o texto segue só com fato conferido.
 
 ## Recurso pra consistência máxima: o panorama
 

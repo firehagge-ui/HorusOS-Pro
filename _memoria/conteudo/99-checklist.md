@@ -82,7 +82,7 @@ Tem energia e identidade, ou é template morno?
 - [ ] HTML autocontido, sem dependência externa além de Google Fonts
 - [ ] Nenhum tracinho como separador na copy nem na legenda
 - [ ] Primeiros 125 caracteres da legenda funcionam sozinhos como gancho
-- [ ] Até 5 hashtags, específicas (limite do Instagram desde dez/2025; o Mosseri diz que ajudam na busca, não no alcance)
+- [ ] Até 5 hashtags, específicas (limite do Instagram desde dez/2025; o Mosseri diz que ajudam na busca, não no alcance). **Post da Horus: nenhuma** (13/11, como a V4)
 - [ ] `legenda.md` gerada e salva na pasta da peça
 
 ---

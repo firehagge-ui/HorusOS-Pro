@@ -72,7 +72,8 @@ que recusa. Olha como cliente, não como auditor. O problema é do Google, nunca
 - Posição de alguém na busca que não foi conferida no dia (regra da prospecção).
 - Preço, faixa de preço ou "a partir de" (`_memoria/comercial.md`: preço vai para a conversa).
 - Material do network (`_conhecimento/network/`) citado como fonte: é privado.
-- Imagem de IA no lugar de trabalho real ou de pessoa.
+- Imagem de IA no lugar de trabalho real (de cliente ou nosso). Pessoa feita no ChatGPT para ilustrar um caso vale desde
+  13/11/2026 (jeito @v4company, decisão do Marcelo), sem fala inventada.
 
 ## 8. Visual
 
@@ -84,7 +85,8 @@ do símbolo. Sem Inter, Montserrat ou Poppins em texto.
 
 - **Formato: 1080 × 1440 (3:4)**, aprovado em 27/09/2026 para a Horus como teste; a regra dos
   clientes segue 4:5 até o teste dizer o contrário.
-- Identidade travada em `identidade/social/carrossel-referencia.html` (criada com os 3 fixados).
+- Desde 13/11/2026 o molde é o V4: `identidade/social/modelo-v4/carrossel.html` (14 templates). *(Histórico: a
+  identidade de antes era `identidade/social/carrossel-referencia.html`, criada com os 3 fixados.)*
 - **ChatGPT liberado em todo post da Hórus** para elementos visuais (fundo, textura, objeto
   ilustrativo), nunca no lugar de pessoa ou trabalho real. (Marcelo, 07/10/2026) Desde 28/10 o Mídia não monta mais
   post; a imagem sai na `/carrossel`, depois do esboço aprovado, por uma das rotas de

@@ -8,9 +8,9 @@
 
 ## O processo, em uma linha
 
-**Pauta** (o Mídia pesquisa toda quinta) → **Marcelo aprova os temas** → **esboço** de cada post (Claude, `/carrossel`)
-→ **Marcelo aprova o esboço** → imagens e slides → conferência → **Marcelo aprova na tela Semana** → publicação pela
-API. Detalhe e quem faz cada etapa: `30-quem-faz-o-que.md`.
+**`/pauta`** no chat (3 casos reais, desde 13/11/2026) → **Marcelo escolhe 1** → **esboço** (Claude, `/carrossel`)
+→ **Marcelo aprova o esboço** → imagens novas no ChatGPT, molde V4, conferência → **Marcelo aprova a folha no chat** →
+agendado no Hounder → o Farejador publica pela API → as imagens saem do repositório. Detalhe e quem faz cada etapa: `30-quem-faz-o-que.md`.
 
 ## 1. Doutrina (ler antes de produzir; esta pasta)
 
@@ -32,7 +32,7 @@ API. Detalhe e quem faz cada etapa: `30-quem-faz-o-que.md`.
 |---|---|
 | `/carrossel` | A central: pauta, esboço, imagem, slides, checklist, legenda. O "padrão da casa" no topo dela também vai dentro do pedido do Mídia |
 | `/midia` | Conversar com o 📣 Mídia: estado, rotinas, pedir a pauta agora, ajuste, pausa |
-| `/publicar-tema` e `/aprovar-post` | Fluxo antigo de artigo de blog + carrossel no site com publicação pela API. O Instagram da Horus hoje passa pelo Mídia e pela tela Semana |
+| `/publicar-tema` e `/aprovar-post` | Fluxo antigo de artigo de blog + carrossel no site com publicação pela API. O Instagram da Horus hoje passa pela `/pauta` e pela `/carrossel` |
 
 ## 3. Marca e estratégia da Horus no Instagram (`identidade/social/`)
 
@@ -42,7 +42,7 @@ API. Detalhe e quem faz cada etapa: `30-quem-faz-o-que.md`.
 | `referencias/2026-10-07-essencia.md` | A essência que o Marcelo quer (07/10): o que é tema "sexy" pra ele, prova visual, gancho de curiosidade |
 | `referencias/perfis.md` | Os perfis de referência dele (e os de apoio achados em 23/10) |
 | `referencias/2026-10-10-valerio.md`, `2026-10-10-brun0gpt.md`, `2026-10-15-brunofraga/` | Estudos de perfil |
-| `carrossel-referencia.html` | A identidade travada dos carrosséis da Horus |
+| `modelo-v4/carrossel.html` | O molde V4 dos carrosséis da Horus desde 13/11 (14 templates); `carrossel-referencia.html` é o de antes |
 | `elementos/` | Elementos visuais aprovados, reaproveitáveis |
 | `auditoria-2026-09-27.md` | A auditoria inicial do perfil |
 
@@ -50,7 +50,7 @@ API. Detalhe e quem faz cada etapa: `30-quem-faz-o-que.md`.
 
 | Peça | Onde | O que faz |
 |---|---|---|
-| 📣 Mídia | `ferramentas/hound-dog/farejador/midia.mjs` (seção do Mídia no `ferramentas/hound-dog/CLAUDE.md`) | Rotinas em `social_rotinas`: `pauta` (quinta 8h), `publicar`, `token`, `caixa`. Desligadas: `semana`, `triagem`, `metricas` |
+| 📣 Mídia | `ferramentas/hound-dog/farejador/midia.mjs` (seção do Mídia no `ferramentas/hound-dog/CLAUDE.md`) | Rotinas em `social_rotinas`: `publicar`, `token`, `caixa`. Desligadas: `pauta` (13/11), `semana`, `triagem`, `metricas` |
 | Motor social | `ferramentas/social/` (`README.md`, `ARQUITETURA.md` §7 e §8) | API da Meta (`lib/meta.mjs`), política de autonomia, marcas, séries de slide (`lib/carrossel-v2.mjs`) |
 | Render | `ferramentas/social/bin/render-carrossel.mjs` | HTML → PNG e JPG, miniatura pro painel |
 | Radar de referência | `ferramentas/social/bin/referencias.mjs` | Perfil (12 posts, curtidas, outlier) e download de carrossel com folha, pelo Playwright sem login |

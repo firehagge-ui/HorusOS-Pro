@@ -1,5 +1,61 @@
 # Débora Reis Arquitetura: esboço (lead, interiores, Barra/Salvador)
 
+> 🟢 **18/11/2026, noite: os 2 posts da semana grátis estão montados** (esboço aprovado pelo Marcelo): carrossel "A casa
+> com alma brasileira" (Graça, 6 slides, 3 capas) e Reels "Você não enjoa?" (13 s, só fotos), em
+> `instagram/posts/2026-11-semana-gratis/`. Enviados ao Antônio às 21:54 para opinião e tempo de revisão. Antes de subir:
+> número do CAU (hoje `[FALTA]`), revisão do Antônio e o ok dela. Tarefa e20d97b2.
+
+> 🟡 **18/11/2026: o Antônio respondeu e o Marcelo trouxe três ideias.** (1) **Decidido:** os 10% valem só no primeiro
+> projeto de cada cliente (cláusula 3.1 do contrato em `_gestao/` e o resumo c90a032a). (2) **O Antônio está sem tempo**
+> (TCC, estudo, estágio): topa os 8 posts só se saírem muito rápido. É o gatilho do plano B do Conselho, a menos que a
+> produção fique rápida. (3) As ideias da conversa dos dois: vender a ela um gerador de carrossel que posta sozinho
+> (modelo MazyOS, ideia do Antônio); manter os posts com conversa franca e dividir o valor mais pro Antônio (ideia do
+> Marcelo, que acha os R$ 350 baratos); ou cancelar. A recomendação e as respostas prontas estão em `instagram/PLANO.md`,
+> seção de 18/11, e na tarefa 551b4f1e.
+
+> 🔴 **16/11/2026, noite: as mensagens dela moram num lugar só** (Hounder › ficha › aba Mensagens = cartão do Funil =
+> `MENSAGENS.md` desta pasta, gerado; não editar o arquivo). **A v4 do pedido das fotos nunca saiu:** o cartão do mapa
+> dizia "enviada em 13/11", mas ela não aparece no WhatsApp sincronizado (a v5 já registrava isso). Para mandar agora: a
+> v5, no cartão "Pedido das fotos e convite pra ligação", com o botão verde. Antes, trocar "amanhã às 10h ou quarta às
+> 16h" pelos horários livres. A semana grátis (12/11) virou "substituída": entra na proposta da ligação.
+
+> 🟢 **16/11/2026, noite: contador de visitas no domínio e Painel no Hounder** (pedido do Marcelo). `site/assets/medida.js`
+> conta visitas, páginas, origem, celular ou computador e os cliques no WhatsApp, Instagram, telefone e Google. É nosso,
+> sem cookie e sem dado pessoal; só roda no domínio (o `publicar-dominio.cjs` põe a tag). Deploy Netlify 6afb7c87: nada
+> visível mudou, revisão de produção com 0 problema. Números em Hounder › Clientes › Painel, com o Google e o Instagram
+> do marco zero. Para não contar as próprias visitas: botão "Abrir o site sem contar" no Painel, uma vez por aparelho (tarefa 42b69d68). Todo dia
+> 10 ela conta contatos, propostas e fechados (tarefa 8d73a55b). Decidido o contador da tarefa e0134436: o nosso, no
+> lugar do GoatCounter (grátis, sem conta nova, e o número já cai no Hounder).
+
+> 🟢 **17/11/2026: formulário revisto, só no esboço.** Título "Conte seu projeto" e subtítulo de uma linha. A pergunta do
+> investimento saiu. O "momento" agora separa imóvel novo ou na planta, imóvel usado pra reformar e obra começada, porque
+> "comprei" e "vou reformar" se sobrepunham. Conferido no esboço a 390 e a 1440 px. Domínio sem mudança: ainda espera a
+> Débora (tarefa 63bec6e0).
+>
+> 🟢 **17/11/2026, decidido pelo Marcelo: os 10% valem por 12 meses, até 07/11/2027.** Clientes que chegarem nesse
+> período e fecharem até 6 meses depois também contam. No fim, os números do site na mesa e a proposta de como seguir:
+> mensalidade fixa, como o Google em dia, ou renovar. O dia do Pix do Instagram fica pra ela escolher. Ainda em aberto:
+> "só o primeiro projeto de cada cliente" (recomendado). Ordem: hoje só o pedido das fotos. O resumo espera as horas do
+> Antônio (18/11). Rastreio dos 10%: o botão do site abre com "Vim pelo seu site" e o contador de visitas registra os
+> cliques. O formulário no domínio (tarefa 63bec6e0) fecha o rastreio. Cláusula 3.8 no contrato de `_gestao/`.
+>
+> 🟡 **17/11/2026: o combinado vai por mensagem, sem ligação** (decisão do Marcelo). São duas mensagens na aba
+> Mensagens da ficha ("Resumo do contrato"), e o convite pra ligação saiu. O ok dela vale como aceite: guardar o print em
+> `_gestao/contratos/`. O PDF pelo Gov.br só se faz se ela pedir. Antes de mandar, o Marcelo responde duas perguntas
+> (tarefa 55432761): os 12 meses mínimos dos 10% e o dia 10 do Pix. A proposta do Instagram (v3) vai por mensagem depois
+> do Antônio. **Tráfego pago (pergunta de 17/11):** fica fora do começo. Primeiro vêm as avaliações, as 3 páginas e o
+> Search Console (`estrategia-visibilidade.md` §6). Se um dia ela pagar anúncio que leva ao site, combinar antes se
+> esse cliente conta nos 10%.
+>
+> 📎 **16/11/2026 (substituído em 17/11): contrato e Instagram numa ligação só.** Rascunho v5 na ficha: o pedido das fotos e o convite pra uma
+> ligação de 20 min (amanhã 10h ou quarta 16h) que mostra a proposta do Instagram (v3) e passa o contrato. Na ligação,
+> pegar o endereço residencial, o número do CAU e o dia do Pix. O site é dela pra sempre: o domínio está no CPF dela, o
+> conteúdo é dela e, se o contrato acabar, ela recebe os arquivos (cláusulas 2.1, 2.3 e 2.4). Isso vale em qualquer
+> resposta. **Decisão pendente do Marcelo** (tarefa 55432761): os 10% valem no mínimo 12 meses da publicação
+> (07/11/2026), mesmo se ela sair antes? "Como recomendado": acrescentar isso na cláusula 3.6. "Não": fica como está, com
+> os 10% enquanto o contrato valer e mais 6 meses para os clientes que já chegaram. Depois do plano do Antônio, ajustar
+> a 4.1 (2 vídeos feitos com fotos) e a 1.4 (semana grátis).
+
 > 🟢 **12/11/2026: rodada 1 no domínio, SEM o formulário** (Netlify, deploy 6af5d8f3, aprovação do Marcelo). Entraram o
 > 5,0 no Google, o fecho do Como trabalho e o contato novo. O botão da capa virou "Começar meu projeto". No computador
 > saíram as setas e a pausa dos Projetos (`estudio.css`, fim). O formulário fica só no esboço até a Débora opinar: ela

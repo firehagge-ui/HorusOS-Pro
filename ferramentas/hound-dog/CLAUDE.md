@@ -127,13 +127,145 @@ o Marcelo aprova no Disparos → o Farejador envia. O Conselho só roda quando o
 - **Motor do Maps no botão Buscar (10/11/2026, pedido do Marcelo):** motor padrão "Google Maps" (job `buscar_maps`, `farejador/maps.mjs`), sem Claude; "Claude" continua como segunda opção (`pesquisar_clientes`). O motor mora em `ferramentas/maps-local/motor.mjs`, o mesmo do scraper local, e segue o método do MazyOS Scraper: só com o agente antigo do Chrome (`AGENTE`) o Google entrega número de avaliações e comentários. Uma busca por vez (as outras esperam), grava conforme acha via `adicionarItensLista` (que agora aceita `dados` e `origem`), confere se o site abre e guarda posição, horários, fotos e 5 comentários em `dados`. Migração 021: origem `maps` nas listas.
 - **Proposta, prévia e CNPJ (10/11/2026):** botões Prévia e Proposta na ficha (`app/js/documentos.js`) e "Conferir CNPJ" na lista. Tarefas `gerar_proposta`, `gerar_previa` (Opus escreve o texto só com os fatos da ficha) e `conferir_cnpj` em `farejador/documentos.mjs`, que rodam os scripts da skill `prospecta-maps`. A prévia só sai para lead que respondeu (mensagem recebida ou "Respondeu" no Disparos). PDF em `Downloads\Propostas` e no bucket público `documentos` (caminho com uuid); prévia no projeto Vercel `horus-previas` (noindex, `.previas/`, fora do Git). CNPJ: mapa de ramos por nicho (`CNAES_POR_NICHO`), base da Minha Receita com espera no 429, páginas menores (1000, 200, 100) quando a grande é recusada como "busca muito custosa", e base parcial aceita e guardada com o ponto de parada (`<municipio>-<cnae>.parcial.json`; a próxima rodada continua dali em vez de baixar tudo de novo, 11/11); o selo diz só se o cadastro confere (sem corte por idade nem MEI).
 - **Celular (11/11/2026, pedido do Marcelo: "quero poder usar ele pelo telefone"):** até 900 px aparece a barra de baixo
-  (`.barra-mob`, montada em `desenharNav` com os contadores: Início, Tarefas, Conversas, Mesa e Menu). Campos a 16 px (o
+  (`.barra-mob`, montada em `desenharNav` com os contadores; desde 13/11: Início, Conversas, Agenda, Leads e Menu). Campos a 16 px (o
   iPhone dá zoom abaixo disso), botões pequenos com 38 px, janela sem foco automático em tela de toque (o teclado cobria
   tudo), ficha em tela cheia. **Trocar de tela fecha ficha, janelas e menus** (`fecharSobreposicoes` em `ui.js`, chamado no
   `navegar`): o Voltar do celular deixava a ficha por cima de todas as telas. Conversas mostra a lista OU a conversa, com
   seta de voltar. A lista do Encontrar vira cartões até 620 px e abre rolada até as empresas. `manifest.webmanifest`
   deixa instalar na tela inicial ("Adicionar à tela de início"), abrindo sem a barra do navegador. Teste: `node ferramentas/hound-dog/scripts/testar-celular.cjs`
   (390 px, conta QA, escritas interceptadas: mede estouro lateral, botões pequenos, campos que dão zoom e erros).
+
+- **Menu em três grupos (13/11/2026, pedido do Marcelo: "a gente tá cheio de aba, cheio de coisa... dê uma organizada"):**
+  Meu dia (Início, Conversas, Agenda), Prospectar na ordem do trabalho (Buscar, Leads, Envios; os quadradinhos 1, 2 e 3
+  saíram em 14/11, "não gostei desses botões de 1, 2 e 3": o grupo usa ícone como os outros) e Clientes
+  (Clientes, Instagram, Relatórios). Telas que fazem o mesmo trabalho dividem um lugar e ganham abas no alto
+  (`#sub-telas`, fora do `#vista`, então as telas não mudaram): Buscar = Encontrar + Pesquisa de mercado, Envios =
+  Disparos ("Para aprovar") + Mesa, Agenda = Calendário + Tarefas. Mapa em `LUGARES` e `GRUPOS` no `app.js`. **As rotas
+  antigas continuam** (`#/mercado`, `#/tarefas`, `#/agentes?lead=`): notificação, `linkDoJob` e link salvo não quebram.
+  Contador de Envios = lead sem agente com M1 ou follow-up para aprovar (passo 2 de prontidão não conta) + a Mesa. O
+  Início abre com **"A sua vez"**: quem respondeu, mensagens para aprovar, quem chama na Mesa, reuniões e tarefas de hoje.
+  **Contagem única (14/11):** todo número de Envios conta LEADS, com as mesmas funções em `sb.js` (`esperaAprovacao`,
+  `agenteNaMesa`, `agenteChama`) no menu, no Início, no Disparos e na Mesa. A tela aberta manda o número exato com os ids
+  (`hounder:contador` com `ids`), e Envios é a união dos dois conjuntos: lead com agente aparece no Disparos e na Mesa, mas
+  conta uma vez. Antes a Mesa dizia 1 vazia (contava agente de lead perdido) e o Disparos dizia 4 com a aba em 3.
+  **Botões repetidos fora (14/11):** o Início ficou só com "Buscar negócios" (planilha e pesquisa moram no Buscar), a
+  tela Leads perdeu "Importar da lista" (era o mesmo "Enviar planilha" do Buscar), o Instagram perdeu "Abrir perfil" (o
+  @ no subtítulo virou o link) e o texto do Disparos encolheu para uma linha. Também em 14/11 (ok do Marcelo): o cartão
+  "O que postar / Gerar ideias" saiu do Instagram (o post da Horus é manual no chat desde 13/11; a tarefa
+  `ideias_instagram` do Farejador continua existindo, só sem botão), e a tela Leads ficou com 3 atalhos de filtro (Todos,
+  Precisa de atenção, Quentes). Alta prioridade, Regulados e Sem site moram no painel "Filtros"; quem tinha um deles
+  salvo no navegador cai no mesmo recorte do painel (`VIROU_PAINEL` em `telas/esteira.js`).
+
+- **Caixa do WhatsApp (15/11/2026, pedido do Marcelo: "Quero juntar os disparos com aba whatsapp e mesa de agentes. Num
+  lugar só."; ele escolheu a "caixa única" no lugar de só três abas):** `app/js/telas/caixa.js`, rota `#/caixa`, item
+  **WhatsApp** em "Meu dia" (o item Conversas e o grupo "Envios" saíram do menu; a barra do celular mostra WhatsApp).
+  - Lista de leads em **Sua vez** (abertura ou follow-up para aprovar, lead que respondeu com o corpo pronto, lead que
+    falou por último ou mensagem não lida nos últimos 7 dias, pedido ou recomendação do agente, envio que falhou),
+    **Agendadas** e **Com o lead**. À direita, a conversa e a próxima mensagem no lugar onde ela entra (o balão tracejado
+    da Mesa), com opções A/B/C, revisor ao vivo, fatos conferidos, Rejeitar, Refazer (só lead com agente), Agendar… e
+    Aprovar. Do lado, o porquê do lead, a leitura do Claude, respostas prontas e o playbook; embaixo, a resposta livre.
+  - **Aprovar:** corpo de quem respondeu e tem conversa sai na hora pela conversa (5 s pra desfazer, como na Mesa);
+    abertura e follow-up vão pra próxima vaga (janela comercial, limite de 10 por dia, 4 a 7 min depois da última marcada
+    no dia; `proximaVaga`). Toda escrita leva a trava `status = rascunho`, então a Caixa, a Fila e a Mesa nunca mandam a
+    mesma mensagem duas vezes. Corpo de resposta com mais de 7 dias fica aprovável, mas sai da Sua vez.
+  - **Abas do lugar WhatsApp:** Caixa, **Fila** (o antigo Disparos: lote, "Aprovar todas", aprovadas sem horário,
+    histórico) e Mesa (diário, escritório, especialistas). A regra antiga "lead com agente se decide SÓ na Mesa" acabou:
+    a Caixa decide também, com o mesmo efeito na memória e no diário do agente.
+  - `#/conversas` e `#/conversas/<id>` redirecionam para `#/caixa?conv=<id>`; notificação de mensagem e de agente abre
+    `#/caixa?lead=<id>`. `telas/conversas.js` continua no código só pelo `modalConexao` (conexão do WhatsApp).
+  - **Contador único:** o número do WhatsApp no menu soma, uma vez por lead, Fila + Mesa + quem falou por último (7 dias)
+    ou tem não lida (`idsConversa` no `app.js`); com a Caixa aberta, vale o número exato dela (`hounder:contador` rota
+    `caixa`). Conferido em 15/11: menu 9, Caixa 9, Fila 9.
+  - Teste: `scratchpad/pw/caixa.cjs` (QA, escritas interceptadas; 1440 e 390 px, sem estouro e sem erro).
+  - **Reformulada em 16/11/2026 (Marcelo: "Quero que disparos e as mensagens fiquem em uma aba só"):** o lugar WhatsApp
+    não tem mais abas; a Fila (lote e histórico, `#/disparos`) e a Mesa (`#/agentes`) ficam em botões no topo da Caixa.
+    A lista é agrupada por categoria (`situacao` e `GRUPOS` em `caixa.js`), cada grupo abre e fecha e fica lembrado no
+    navegador: Responderam (verde), Não saiu (vermelho), O agente chama, **Para disparar** (destaque laranja, a prévia
+    da lista diz "Vai sair: ..."), **Follow-up** (violeta; o agendado fica mais claro), Agendadas (azul), Calados há dias
+    (você falou por último há 3 dias ou mais, sem nada preparado), Esperando o lead e Outras conversas. Enviou, o lead
+    muda de grupo sozinho e perde o destaque. O contador do menu conta os grupos com `acao`.
+  - A conversa usa as cores do WhatsApp escuro e a mensagem pronta aparece como a bolha verde que vai chegar,
+    tracejada até a aprovação, com "Prévia · sai hoje às 14:09 se você aprovar" embaixo.
+  - **Material do lead** na coluna da direita (`blocoMaterial`), o que o painel da `/prospecta-maps` mostrava: nota e
+    avaliações, site, Instagram, CNPJ, a tese e o "não usar na mensagem" da investigação (`pesquisas`), o roteiro de
+    mensagens com a etapa de cada uma (copiar), a prévia e a proposta (atividades `tipo_doc`, botões de `documentos.js`).
+
+- **Limpeza de 15/11/2026 (pedido do Marcelo: "Tire os clientes que deixamos de lado... Pode apagar. Veja se tem algo
+  para aprender"):** 22 empresas apagadas de vez (19 em Perdido + Amparo, Leal e Sates na geladeira), com ficha, linha do
+  tempo, conversa, mensagens e agente. Backup completo e resumo legível em `_gestao/hounder-apagados-2026-11-15/`
+  (`tudo.json`, `resumo.md`); as lições novas foram para `_memoria/prospeccao/aprendizados.md` ("Limpeza de 15/11"). Os 7
+  itens de lista ligados a eles ficaram `descartado` com o motivo (não voltam no Montar lote) e as 6 tarefas abertas foram
+  canceladas. As pastas `clientes/<nome>/` continuam. **Lead apagado pode reaparecer numa busca nova do Maps:** conferir o
+  `resumo.md` antes de abordar de novo.
+- **Ficha numa página só (15/11/2026, Marcelo: "na aba Geral e briefing se repete mensagens... Quero que se concentrem em
+  uma página só: na página Geral"):** a aba Briefing saiu. A Geral tem, em ordem: raio-x, próxima ação, **Mensagens** (uma
+  vez, do Disparos; "Se responder assim" fechado dentro; atalhos "Abrir no WhatsApp" = Caixa e "Pedir ao Claude"), Para
+  abordar, resumo, **Investigação** (`secaoInvestigacao`: botão Investigar, veredito, tese, caminho, leitura cruzada, o
+  que vender, fontes...), dados. O Copiloto (mensagem de modelo) só aparece quando não há mensagem do Disparos nem da
+  investigação. `abrirFicha(id, { aba: 'dossie' })` cai na Geral.
+- **Ficha no celular rola inteira (15/11):** o cabeçalho (nome, estágio, botões, abas) ocupava a tela e ficava parado;
+  até 900 px a `.gaveta.ficha` rola toda (`ui.css`, fim do arquivo). Conferido a 390 px: rolou 1.600 px com o dedo sobre
+  o cabeçalho, sem estouro lateral.
+- **Menu sem títulos e mascote do Claude (15/11):** os títulos "Meu dia", "Prospectar" e "Clientes" viraram uma linha fina
+  (`.nav-sep`); `sparkClaude()` em `icones.js` desenha o mascote de pixel do Claude Code no lugar da estrela (toda tela
+  trocou junto) e, pensando, ele dá pulinhos em vez de girar.
+- **Tarefas de volta ao menu (15/11, "Retome a aba de tarefas que você tirou"):** item próprio em "Meu dia" (Início,
+  WhatsApp, Tarefas, Agenda). A Agenda deixou de ter abas e conta só os compromissos do dia; as tarefas com prazo
+  continuam aparecendo no calendário.
+
+- **Mensagens combinadas (16/11/2026, noite; Marcelo: "dentro do próprio funil, tenha a mensagem que devemos enviar
+  antes de avançar para o próximo passo... botão verde... Poder editar também... Funil, ficha do Hounder e informações
+  do repositório sempre sincronizadas"):** migração 025, tabela `mensagens_combinadas` (empresa, `funil_id` + `cartao`,
+  rótulo, texto, versão, status rascunho/enviada/substituida/descartada, nota, `atividade_id` de onde veio).
+  - É o único lugar do texto. O cartão do Funil (`funis.js`), a aba **Mensagens** da ficha (`ficha.js`) e o
+    `MENSAGENS.md` da pasta do cliente (`lib/mensagens-repo.mjs`) leem daqui. O cartão não guarda mais `mensagens`; o
+    MCP recusa (`hd_salvar_funil`) e manda usar `hd_salvar_mensagem`. `hd_mensagens` lista.
+  - Envio, edição e descarte num módulo só, `app/js/mensagens.js`. O botão verde abre o texto exato (ainda editável, e o
+    que mudar ali grava), avisa fora das 8h às 20h e põe na fila do Farejador; sem conversa sincronizada, abre o
+    WhatsApp e pergunta se mandou. Mandou a última pendente de um cartão de mensagem: o cartão vira Feito (verde).
+  - No cartão: balão com a próxima pendente ("1 de 2"), botão verde só quando o cartão está na sua vez ("Sai quando
+    chegar a vez" nos outros); de longe ficam só os botões. Substituída some do cartão e fica em "Versões antigas".
+  - Repositório: o Farejador regrava o `MENSAGENS.md` de minuto em minuto (`rotinaMensagensRepo` em
+    `farejador/index.mjs`; entra na próxima vez que ele ligar). Na mão: `npm run mensagens`. O arquivo é gerado:
+    não se edita.
+  - Migração dos textos que moravam nos cartões: `scripts/migrar-mensagens-funis.mjs` (rodou em 16/11; corrigiu a
+    Débora contra o WhatsApp sincronizado: a v4 do pedido das fotos, que o cartão dizia "enviada em 13/11", nunca saiu).
+  - Teste: `scratchpad/scripts/h-msgs.cjs` (QA, escritas interceptadas, 19 checagens no Funil e na ficha).
+- **Painel do cliente (16/11/2026, noite; Marcelo mudou de ideia: "Eu gostaria que a gente fizesse para a Débora... não
+  precisa ser tão complexo"):** aba Clientes › Painel (`#/painel?empresa=`, `app/js/telas/painel.js`) e botão "Painel" no
+  cartão do cliente. Os números do negócio do cliente moram aqui, nunca no Mapa.
+  - **Contador do site, nosso** (migração 024): tabela `sites` (chave pública por site → empresa) e `site_eventos`
+    (visita, whatsapp, instagram, telefone, email, google, formulario; página, origem só na primeira página da visita,
+    celular ou computador). Sem cookie e sem dado pessoal: não grava IP nem navegador. O site chama a função
+    `site_evento()` com a chave publicável (a única porta do anônimo; ignora site falso e tipo fora da lista, para acima
+    de 600 eventos por minuto). O anônimo não lê nenhuma tabela (testado em 16/11).
+  - O script do site é `clientes/_prototipos/debora-reis/site/assets/medida.js`, ligado só no domínio pelo
+    `publicar-dominio.cjs`. Não conta fora do domínio, em navegador automático (Playwright) nem no navegador de quem abriu o
+    site pelo botão "Abrir o site sem contar" do Painel (o endereço leva `#n`, que o script grava e apaga da barra na
+    hora; nada aparece na URL). Concluído no Funil fica verde (cartão e linha entre dois feitos), pedido de 16/11. Cliente novo: cadastrar a linha em `sites`, copiar o script trocando domínio e chave.
+  - **Anotados** (`cliente_medidas`: métrica, valor, data, fonte): Google, Instagram e o que o cliente conta todo dia 10
+    (contatos, contatos pelo site, propostas, fechados, valor fechado pelo site e os 10%). Catálogo `METRICAS` em
+    `painel.js`. Clicar no número do histórico apaga. O que não tem número aparece "não medido".
+  - Teste: `scratchpad/scripts/h-painel.cjs` (QA, escritas interceptadas; 1440 e 390, 14 checagens) e
+    `t-medida.cjs` (o contador simulando o domínio, chamadas interceptadas).
+- **Funis no Hounder (16/11/2026, pedido do Marcelo: "pode aplicar imediatamente e já levantar no Hounder"):** lugar
+  **Funis** no grupo Clientes, abas **Mapas** (`telas/funis.js`, rota `#/funis`, `?mapa=` ou `?empresa=`) e
+  **Automações** (`telas/automacoes.js`). Um mapa = uma linha da tabela `funis` (migração 023: cartões, ligações e
+  faixas em jsonb; vazio em `empresa_id` = mapa da Horus). O Drawflow (`app/vendor/`, MIT) só desenha.
+  - **Cartão vivo:** `tarefas_ids` (atraso e "tarefa feita" lidos do banco), `auto` (chave do catálogo
+    `app/js/automacoes.js`: Ligada, Desligada, Você aperta, Parada, Rodando agora, lidos de config, `social_rotinas`,
+    `farejador_status` e `jobs`), `estagio` (leads de agora), `vivo: 'aprovar'`, `ativo` ("No ar"), `canal` (ícone:
+    marcas do Simple Icons em `app/js/marcas.js`, CC0; o Claude é o mascote). Oferta de venda tem duas saídas
+    (`[de, para, 2]` = "não comprou"); oferta "outro" tem uma.
+  - **Regras:** número do negócio do cliente (site, tráfego) não mora no mapa, vai pro painel de cada cliente (tarefa
+    própria, quando a operação da Débora começar). Automação nova nasce como cartão "Quando... Então..." com estado
+    "falta" e só ganha `auto` quando existir no Farejador. Enviar do cartão mostra o texto exato e só manda depois do
+    ok, pelo caminho da Caixa. A tecla Delete do desenhista é desligada: cartão só sai pela gaveta, em dois cliques.
+  - **Pelo chat:** `hd_funis` (lista ou abre um mapa) e `hd_salvar_funil` (cria ou muda: `cartoes_mudar`,
+    `cartoes_tirar`, `ligar`, `desligar`); a tela aberta acompanha pelo tempo real. Mapas semeados por
+    `scripts/semear-funis.mjs` (a partir do protótipo). Estudo, decisões e o que vem: `PLANO-FUNIS.md` (seções 7 e 8).
+  - O protótipo da Vercel (`prototipos/funis/`, protegido, nunca com `--prod`) ficou como referência. A proposta de
+    15/11 (`PROPOSTA-FLUXO.md`, aba "Fluxo" em Leads) ficou superada.
 
 ## Time de agentes de prospecção (Fase 1 no ar desde 29/09/2026)
 
@@ -181,8 +313,9 @@ na oferta, nunca se passar por cliente), pode investigar sozinho (freio: 1 por s
   - **Escritório:** mapa da Bahia na tela da parede (leads por cidade, `CIDADES` em pixel.js), camadas fixas + rAF ~24 fps.
 - **Perdido sai da Mesa e não volta (05/10, Marcelo):** lead com agente em perdido/ganho (fase do agente OU estágio
   da ficha) ou encerrado fora da geladeira some da Mesa (filtro no carregamento de `telas/agentes.js`); geladeira e
-  pausado seguem em "Parados", com o selo "Geladeira". Mover a ficha pra perdido NÃO muda o agente: por isso o
-  `followup.mjs` também não acorda agente de ficha perdida ou ganha. Origem: Land Car e Autobahn, que iam voltar
+  pausado seguem em "Parados", com o selo "Geladeira". **Desde 15/11/2026 (migração 022, gatilho
+  `hd_perdido_fecha_tudo`) mover a ficha pra Perdido fecha tudo:** cancela os rascunhos e encerra o agente, por qualquer
+  caminho (painel, MCP, Farejador). Agendada não é tocada. O `followup.mjs` continua sem acordar agente de ficha perdida ou ganha. Origem: Land Car e Autobahn, que iam voltar
   em 10/11 e 23/11 depois de perdidos. Geladeira com data só pra quem demonstrou interesse; quem nunca reagiu
   vai pra perdido e só reabre com fato novo (anúncio, inauguração, vaga), nunca por data.
 - **Revisão sem sair do aviso (02/10, pedido do Marcelo):** tudo que espera o Marcelo (aprovar, responder, decidir) abre
@@ -340,6 +473,7 @@ sem conferir a 002** (tem o @ antigo como padrão); aplicar só a migração nov
 **🔎 Pesquisa e pauta da semana (28/10/2026, pedido do Marcelo: "ao invés de deixarmos agendado os carrosséis, deixar
 agendado a pesquisa, planejamento e estudo de ideias", como o Sherlock do opensquad):**
 - Rotina `pauta` (quinta 8h) → tarefa `midia_pauta` (`midiaPauta` em `farejador/midia.mjs`). Pesquisa a semana seguinte.
+  **Desligada em 13/11/2026** (Marcelo quis o post manual): a pesquisa virou a skill `/pauta` no chat. O código fica.
   **Não monta post, não gera imagem, não precisa do Chrome.**
 - Radar pelo código (o Claude do Farejador não roda Bash, por isso a pesquisa da pauta nunca tinha rodado de verdade):
   `ferramentas/social/bin/referencias.mjs` lê os 12 posts recentes de cada perfil de `config.midia.radar_perfis` (padrão
@@ -370,6 +504,7 @@ ficam ligadas em `social_rotinas`. `caixa` (comentários e DMs) e `triagem` est�
 sem a caixa, DM nova não avisa no WhatsApp. `metricas` também desligada (05/10). Religar = `ativo = true` na linha.
 **Conferido em 28/10/2026:** `caixa` está LIGADA de novo (quem religou não ficou registrado); `triagem` e `metricas` seguem desligadas.
 **28/10/2026 (Marcelo):** `semana` desligada; `pauta` (quinta 8h, pesquisa e pauta) ligada no lugar.
+**13/11/2026 (Marcelo):** `pauta` desligada; o post da Horus é manual (`/pauta` → `/carrossel` → molde V4). Ligadas em 17/11: `publicar`, `token`, `caixa`.
 
 ## Dívidas conhecidas (27/09/2026)
 

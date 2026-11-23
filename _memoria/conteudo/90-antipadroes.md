@@ -147,9 +147,65 @@ montado em código por cima. Antes de montar, pedir ao ChatGPT o roteiro da sér
 "o ChatGPT roteiriza bem". Roteiro em `marketing/conteudo/midia/2026-11-02/5-chatices-.../v2/roteiro-chatgpt.md`.
 → *Origem: Marcelo, 05/11/2026, sobre o "5 chatices" montado em 04/11.*
 
+**Título do item com explicação dentro.** "Pergunte o motivo quando ele diz que não quer fechar" (12 palavras) virou,
+na mão dele, "Pergunte o que o impediu de fechar" (7). A condição ("quando ele diz que não quer") já está na cena do
+texto de baixo. O título leva só o verbo e o objeto. Mesma família do "texto com freio" de 03/11.
+→ *Origem: Marcelo, 13/11/2026, no "5 chatices" v3.*
+
+**Slide de contexto que repete a capa, em post de lista.** No "5 chatices" v3 ele tirou o slide 2 ("Tem dono de
+negócio que não manda mensagem para não parecer chato..."): a capa já dizia a cena, e o slide só atrasava o item 1.
+A regra de 28/10 ("introdução antes do passo") vale pra post que ensina ferramenta ou processo, quando o leitor não
+sabe onde fica nem que bagunça resolve. Na lista com capa que se explica, o item 1 entra no slide 2. Aconteceu uma vez:
+se ele cortar de novo, a regra fica firme.
+→ *Origem: Marcelo, 13/11/2026: "Tire esse slide 2".*
+
 ---
 
 ## Design
+
+**"Inspirado na V4" feito com o molde, sem abrir os slides originais.** O primeiro post no molde V4 (Black Friday,
+17/11) saiu com DM Sans e Anton, três slides só de texto e layouts inventados. Ele pediu: "Queria que fosse ainda mais
+próximo dos estilo V4... Quase copiado mesmo. Só não peguei as cores." Na v2, cada slide copiou um slide real da V4,
+medido no original (1080 × 1440): IBM Plex Sans 60/36px, League Gothic na palavra condensada, pessoa ou foto grande em
+quase todo slide, frase condensada amarela no escuro, faixa de foto no topo, lista com check e personagem 3D. Muda:
+**antes de montar, abrir 3 ou 4 slides originais da V4 e escrever no comentário de cada slide qual deles ele copia; só
+a cor muda.** O molde (`identidade/social/modelo-v4/`) ainda usa as fontes antigas; o modelo de verdade agora é o post
+`marketing/conteudo/midia/2026-11-16/o-cliente-ja-sabe-o-seu-preco/carrossel.html` (cada `<section>` diz qual slide da V4 copia).
+→ *Origem: Marcelo, 17/11/2026, na primeira folha do post da Black Friday.*
+
+**Acerto (repetir): post de cliente feito só com o material dele, aprovado de primeira.** O esboço dos 2 posts da Débora
+(carrossel da Graça e Reels "Você não enjoa?") saiu com o texto tirado das legendas que ela mesma escreveu, as fotos do
+fotógrafo dela, a moldura do site (cores e fontes) e 3 capas para ela escolher. Ele respondeu "Gostei, faça". Na montagem,
+a folha da série pegou a mesma foto na capa e no slide 3, e o post caiu de 7 para 6 slides. Muda: **em post de cliente,
+a frase vem da legenda ou do site dele (com a fonte no esboço), a capa vai em 3 direções e a folha da série se olha antes
+de mostrar, procurando foto repetida.** Reels sem gravar: foto num quadro 4:5 com faixa de cal em cima e embaixo, assim
+nenhuma foto é ampliada além do que aguenta (`clientes/_prototipos/debora-reis/instagram/posts/2026-11-semana-gratis/`).
+→ *Origem: Marcelo, 18/11/2026.*
+
+**Post sem gente e sem marca que o público conhece.** Na v2 do post da Black Friday, a capa era uma etiqueta e o slide 6 uma
+cliente genérica. Ele pediu o Terry Crews (rosto da Shopee), a Anitta (rosto da Black Friday do Mercado Livre), robôs com
+as marcas do Claude, do ChatGPT e do Gemini e o sistema da Horus mandando a mensagem: "Gosto de poder usar coisas, pessoas
+e elementos que as pessoas conhecem. Os posts do V4 são todos mais ou menos assim ou são imagens muito malucas." Muda:
+**em cada slide, perguntar "que pessoa, marca ou objeto conhecido mostra isso?" antes de cair em cena genérica; conferir na
+fonte o vínculo da pessoa com a marca (campanha, data) e nunca pôr fala na boca dela.**
+→ *Origem: Marcelo, 17/11/2026, v3 do post da Black Friday.*
+
+**Título que repete a promoção da marca famosa.** "O Mercado Livre escalou a Anitta e R$ 100 MILHÕES EM CUPONS", com a
+Anitta segurando a sacola, "ficou parecendo uma propaganda" do Mercado Livre. A imagem podia ficar; o título não. Virou
+"Você não ganha dos gigantes NO PREÇO.", com o número da campanha no corpo. Muda: **com famoso de marca no slide, o título é
+a tese do post (o que isso significa pro dono), nunca a oferta da marca.** E o pedido de mudança mira uma parte só: ele
+disse "eu estava apenas me referindo ao título", e eu tinha trocado o slide inteiro e os textos do slide 3. Mesma família
+de "Apagar só o que foi pedido" (`CLAUDE.md`).
+→ *Origem: Marcelo, 17/11/2026, v4 e v5 do post da Black Friday.*
+
+**Enfeite que a arte do ChatGPT inventa.** Ele mandou artes feitas no ChatGPT para o CTA e para o slide do gasto médio, e
+o nível delas (cartões de vidro com brilho azul, pílula inclinada, tarja amarela, número riscado em vermelho, cartões com
+ícone) virou o padrão. Mas, copiadas, ele tirou: os arcos de luz azuis, o sublinhado dourado, o ícone de gráfico ao lado da
+palavra e a faixa "A Black Friday entrou na compra do dia a dia" com o ícone de etiqueta. O logo da arte (asa + "Horus
+Marketing Digital") era inventado: entrou o nosso olho. Muda: **arte de referência dele é especificação do que informa
+(estrutura, hierarquia, vidro, pílula, botão); o que só enfeita (arco, sublinhado, ícone decorativo, faixa de fecho) sai
+de saída, e logo sempre o nosso.** Família de "Mockup é especificação" (memória), com o filtro do enfeite.
+→ *Origem: Marcelo, 17/11/2026, v5 e v6 do post da Black Friday.*
 
 **Repetir o visual do post anterior.** Mesma capa (o olho 3D no mesmo canto), mesma sequência de layouts
 (números 01-02-03, lista, frase sublinhada, botão) em temas diferentes. O perfil vira a mesma peça repintada
@@ -194,7 +250,10 @@ local tinha dado "limpo" nos mesmos arquivos. O "Quanto custa?" foi ao ar com o 
 **O detector é de site; três regras dele não valem pra carrossel.** `oversized-h1` (capa de carrossel é pra ser
 grande, o piso é de `10-legibilidade.md`), `clipped-overflow-container` (o slide é um quadro de 1080 de propósito) e
 `tight-leading` em frase de destaque de 90px ou mais (a regra mira texto corrido). Os outros achados valem. Silenciar
-no `.impeccable/config.json` só com o ok do Marcelo.
+no `.impeccable/config.json` só com o ok do Marcelo. **Post da Horus no jeito V4 (17/11/2026):** `cramped-padding` no
+`<section>` inteiro (o slide é o quadro), `dark-glow` (o brilho azul das caixas de vidro veio da arte dele),
+`nested-cards` (a tela de WhatsApp dentro da faixa) e `overused-font` (Montserrat e Plex vieram da V4 e da arte dele)
+são o estilo aprovado, não defeito. `low-contrast` continua valendo: no mesmo post pegou o horário azul no balão verde.
 
 **Texto sem proteção sobre foto.** Ver `10-legibilidade.md`. Sombra de texto não
 é proteção.
@@ -247,6 +306,20 @@ gancho.
 → *Origem: o Marcelo sobre o carrossel "Seu próximo cliente ainda não te segue",
 post fixado da Horus, 27/09/2026: "faz o menor sentido esse título pequeno em cima
 e o grande embaixo".*
+
+**Imagem reaproveitada de post anterior.** O molde V4 saiu com as imagens do "5 chatices" nos lugares de foto. Ele
+entendeu como provisório, mas cortou: "nada de reutilizar imagens que a gente fez antes". Imagem repetida denuncia o
+perfil e briga com a regra de nunca repetir o visual (23/10). Muda: **toda imagem do post nasce nova no ChatGPT; molde
+e rascunho usam vaga tracejada, nunca foto de outro post.** E publicou, apagou (`git rm` das imagens da pasta).
+→ *Origem: Marcelo, 13/11/2026, olhando o molde V4.*
+
+**Manter a trava antiga quando ele adota uma referência inteira.** Com a V4 escolhida como referência "100%", eu
+mantive "nunca rosto" e propus deixar pessoa fora dos posts. Ele reverteu: "rostos, pessoas... se as pessoas fazem, não
+tem por que a gente não fazer". A trava de rosto nasceu pra cliente (rosto falso do profissional de saúde mata a
+credibilidade) e não pra pessoa de cena num post da Horus. Muda: **quando ele adota uma referência, o que ela faz vale
+por padrão no post da Horus. Só a integridade segue travando (fato conferido, nenhuma fala inventada na boca de
+ninguém). Restrição nova se pergunta, não se presume.** Em cliente, a trava de rosto continua.
+→ *Origem: Marcelo, 13/11/2026, sobre a @v4company.*
 
 ---
 

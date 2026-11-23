@@ -144,6 +144,33 @@
         ],
         "createdAt": "2026-11-13T19:23:42.504Z",
         "reason": "Claude: a section .slide é a própria tela 1080x1440 do carrossel; o texto fica a 84-108px da borda. Falso positivo de carrossel já registrado em _memoria/conteudo/90-antipadroes.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "identidade/social/modelo-v4/carrossel.html"
+        ],
+        "createdAt": "2026-11-13T21:22:42.384Z",
+        "reason": "Claude: a section .slide é a tela 1080x1440 do carrossel; texto a 84px da borda. Falso positivo de carrossel registrado em _memoria/conteudo/90-antipadroes.md"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "identidade/social/modelo-v4/carrossel.html"
+        ],
+        "createdAt": "2026-11-13T21:55:54.529Z",
+        "reason": "Claude: é o texto-fantasma decorativo do slide 'A verdade nua e crua' (opacidade 10%, cópia do título que aparece legível logo abaixo), padrão da @v4company estudado em 13/11"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "identidade/social/modelo-v4/carrossel.html"
+        ],
+        "createdAt": "2026-11-13T21:55:54.888Z",
+        "reason": "Claude: listras só nas vagas tracejadas do molde, que marcam onde entra a imagem do ChatGPT; não vão para o post"
       }
     ]
   }

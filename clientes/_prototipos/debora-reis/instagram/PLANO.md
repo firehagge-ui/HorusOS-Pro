@@ -99,3 +99,61 @@ Conclusão: o portfólio é a base, mas só portfólio vira vitrine. Em 6 dos 9 
 Reels (tour de obra pronta, história da arquiteta, solução útil). Nos outros 3, é carrossel com opinião ou com a vida
 dela, nunca a foto solta. O mês de 8 posts proposto: 3 carrosséis de projeto, 2 Reels simples, 2 de opinião ou pergunta,
 1 da Débora. Decisões do Marcelo no fim do arquivo da pesquisa e na tarefa do Hounder.
+
+## 17/11/2026: o Conselho sobre os R$ 350
+
+Pergunta do Marcelo: "vale pagar esse valor pra gente apenas repostar fotos do apartamento dela?" Log:
+`_conselho/logs/2026-11-17-debora-reis-instagram-vale-350.md` (confiança 66%, média).
+
+- **Repostar não vale R$ 350** e ainda tira alcance: o Instagram corta quem republica mais do que cria. As ~27 fotos
+  que temos já foram postadas por ela.
+- **O preço fica.** O que se entrega muda: cada projeto vira peças novas (história, série por ambiente, antes e
+  depois, Reels montado só com foto); a voz dela vira 2 posts por mês a partir de áudio; o perfil é arrumado; e
+  "vi no Instagram" é medido.
+- **A quantidade depende do material.** Com foto nova ou áudio, 8 posts. Sem material, 4 posts, ou pausa antes de
+  cobrar.
+- **Antes de falar com ela:** o Antônio confirma as horas por semana. A semana grátis mede quanto tempo leva cada peça.
+- **Plano B:** só a arrumação do perfil e um mês de 4 posts. Depois, ela posta com o molde.
+- **Decisão pendente do Marcelo:** tarefa 551b4f1e no Hounder.
+
+## 18/11/2026: o Antônio sem tempo e as três ideias da conversa
+
+**O que o Antônio disse (contado pelo Marcelo):** está puxado, com TCC, estudo e estágio. Faz os 8 posts só se saírem
+muito rápido. Pelo critério do Conselho de 17/11, isso aciona o plano B, a menos que a produção fique rápida.
+
+**As três ideias:**
+1. **Gerador de carrossel pra ela** (ideia do Antônio, modelo da skill de carrossel do MazyOS, que o autor diz ter
+   vendido bem): ela gera os posts, o sistema posta sozinho, responde comentário e mostra os números num lugar só.
+2. **Manter os posts com conversa franca** (ideia do Marcelo): explicar que as referências são portfólio, perguntar se é
+   isso que ela quer, misturar com outro tipo de post. O Marcelo acha R$ 350 por 8 barato e quer que o Antônio fique com a
+   maior parte, porque é ele quem faz.
+3. **Cancelar:** dizer que o serviço ficaria simples demais, ou dizer que o Antônio não pôde.
+
+**Recomendação (Claude, 18/11):** a 2, produzida com o nosso próprio sistema, que é a parte boa da ideia 1.
+- **Não vender o gerador a ela agora.** A imagem que o sistema geraria é ambiente de interiores, o produto que ela vende:
+  trava da casa e o caso Girassol (13/11). Postar sozinho quebra a cláusula 4.2 (nada vai ao ar sem ela aprovar). Em 20
+  anos ela não fez o Instagram andar: ferramenta não dá disciplina, e o que ela compra é alguém fazendo. E a regra de
+  ferramenta nova (21/10) segura sistema novo até 3 clientes.
+- **Usar o gerador por dentro.** A casa já tem a `/carrossel` e o Farejador publica no Instagram. Afinado nela, as peças
+  saem rápido e o Antônio só revisa. É isso que torna o "só se for rápido" possível. O produto vendável fica pra depois,
+  pra outros clientes.
+- **Além do portfólio, sim, com material dela:** a pergunta de cliente a partir de áudio, o "sem projeto / com projeto"
+  com foto de obra contra a pronta e o Reels feito só com as fotos. Nunca imagem de ambiente por IA.
+- **Preço:** R$ 350 é barato, mas ela aceitou em 04/11. Subir agora parece troca depois do sim e arrisca os 10%. Mantém
+  nos 90 dias e revisa com os números (cláusula 8.1).
+- **Tráfego pro Instagram com esse valor: não.** R$ 350 não paga verba e gestão, e a casa ainda não tem número próprio de
+  tráfego.
+- **Divisão:** quem produz leva a maior parte. Dividir pelas horas anotadas na semana grátis.
+- **Cancelar com desculpa: não.** Se a semana grátis mostrar que não cabe, o plano B se diz com a verdade.
+- **Na conversa com ela:** perguntar primeiro o que ela quer, como o Marcelo propôs, mas sem chamar o próprio trabalho
+  de simples. A frase é "só repostar não te traz cliente, então o meu plano é outro".
+
+**Gatilho:** na semana grátis, 1 carrossel com história e 1 Reels de fotos saem pela `/carrossel`, com o tempo de revisão
+do Antônio anotado. Até uns 45 minutos por post, os 8 cabem. Acima disso, plano B.
+
+**Quando subir o preço (18/11):** na revisão de 90 dias do contrato (cláusula 8.1, tarefa ffcbbf6d em 16/02/2027), com as
+horas reais e os números na mesa. Antes, só sobe se ela pedir algo a mais, orçado à parte.
+
+**Se o Antônio disser que não dá (18/11):** o Marcelo combina com ele e conta a ela a verdade, que o Antônio não vai
+conseguir fazer os carrosséis. Isso é fato, não desculpa. Junto, oferece o plano B: o perfil arrumado e o molde pronto
+pra ela postar.

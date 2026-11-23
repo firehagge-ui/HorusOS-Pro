@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Desconto não é o que vai vender na sua Black Friday</title>
+<!--
+  Versão 2 (17/11/2026): cópia slide a slide da @v4company, só com a cor trocada (vermelho → azul da Horus).
+  Cada slide diz de qual post da V4 ele copia o layout. Medidas tiradas dos slides originais (1080 × 1440).
+  Fonte: IBM Plex Sans (texto) + League Gothic (palavra condensada), as duas da V4.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=League+Gothic&family=Montserrat:wght@500;600;700;800;900&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root { --azul:#0077ff; --azul-esc:#0047b8; --tinta:#1c1c1c; --corpo:#262626; --amarelo:#ffd60a; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#777; font-family:'IBM Plex Sans','Noto Color Emoji',sans-serif; }
+.slide { width:1080px; height:1440px; position:relative; overflow:hidden; margin-bottom:40px; color:var(--tinta); }
+.claro { background:linear-gradient(180deg,#ffffff 0%,#f4f4f4 100%); }
+.escuro { background:#0b0b0d; color:#fff; }
+.gradiente { background:linear-gradient(140deg,#0077ff 0%,#0a4fd6 40%,#1b2a9e 75%,#24135e 100%); color:#fff; }
+
+/* logo: quadrado arredondado de 80px, como o da V4 */
+.logo { position:absolute; top:62px; width:80px; height:80px; border-radius:14px; z-index:8; display:grid; place-items:center; }
+.logo i { width:62px; height:52px; -webkit-mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; }
+.logo.az { background:var(--azul); } .logo.az i { background:#fff; }
+.logo.br { background:#fff; } .logo.br i { background:var(--azul); }
+
+/* texto (medidas da V4: título 60px/80, corpo 36px/47) */
+.txt { position:absolute; z-index:5; }
+h2 { font-size:60px; font-weight:600; line-height:1.32; letter-spacing:-.01em; }
+.txt p { font-size:36px; font-weight:400; line-height:1.31; margin-top:44px; color:var(--corpo); }
+.escuro .txt p, .gradiente .txt p, .foto-escura .txt p { color:#fff; }
+.txt p b { font-weight:700; }
+.lead { font-size:46px; font-weight:600; line-height:1.2; }
+.cond { font-family:'League Gothic',sans-serif; text-transform:uppercase; line-height:.9; font-weight:400; }
+.amarelo { color:var(--amarelo); }
+.tarja { display:inline-block; background:var(--azul); color:#fff; font-weight:700; font-size:34px; line-height:1.3; padding:10px 16px 12px; border-radius:12px; }
+
+/* foto */
+.img { position:absolute; background:center / cover no-repeat; }
+.contain { background-size:contain; }
+
+/* recorte de manchete (V4: cartão branco girado, nome do veículo no alto, título em Plex) */
+.recorte { position:absolute; z-index:7; background:#fff; color:#222; border-radius:18px; padding:26px 30px 30px; box-shadow:0 14px 36px rgba(0,0,0,.28); text-align:center; }
+.recorte .veic { font-weight:700; font-size:30px; color:#0b2e6b; letter-spacing:-.01em; }
+.recorte .veic span { display:inline-block; width:22px; height:22px; border-radius:50%; background:#f5a400; margin-right:10px; vertical-align:-2px; }
+.recorte .tit { font-weight:600; font-size:31px; line-height:1.25; margin-top:10px; }
+
+/* botão-ponte (V4: 67px das bordas, 109px de altura, canto de 44px em cima) */
+.ponte { position:absolute; left:67px; right:67px; bottom:0; height:109px; border-radius:44px 44px 0 0; background:var(--azul); color:#fff;
+  display:flex; align-items:center; justify-content:center; gap:18px; font-size:36px; font-weight:700; letter-spacing:-.01em; z-index:9; }
+.ponte.br { background:#fff; color:var(--azul); }
+.ponte svg { width:52px; height:52px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* capa C4 */
+.c4 .bloco { position:absolute; left:0; right:0; top:205px; text-align:center; z-index:5; }
+.c4 .peq { font-size:96px; font-weight:400; letter-spacing:-.02em; line-height:1.1; }
+.c4 .gig { font-size:350px; color:var(--azul); margin-top:22px; }
+.c4 .fim { font-size:82px; font-weight:700; letter-spacing:-.02em; line-height:1.08; margin-top:6px; }
+
+/* lista em cartões (V4 "BRANDING inclui:") */
+.cartoes { position:absolute; left:78px; width:786px; z-index:5; display:grid; gap:22px; }
+.cartoes div { background:#fff; border-radius:8px; box-shadow:0 6px 16px rgba(0,0,0,.12); padding:26px 250px 26px 96px; font-size:34px; line-height:1.24; position:relative; color:var(--corpo); }
+.cartoes div::before { content:''; position:absolute; left:28px; top:50%; width:42px; height:42px; margin-top:-21px; border-radius:50%; background:var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/26px no-repeat; }
+.etiq { display:inline-block; background:var(--amarelo); color:var(--tinta); font-weight:700; font-size:44px; padding:2px 12px 6px; border-radius:8px; }
+.fonte { position:absolute; left:55px; right:55px; bottom:48px; font-size:24px; color:rgba(255,255,255,.72); z-index:6; }
+.claro .fonte { color:#6b6b6b; }
+/* tela do sistema (slide 7) */
+.chat { position:absolute; left:150px; right:150px; top:70px; background:#efe7de; border-radius:30px; overflow:hidden; box-shadow:0 26px 60px rgba(0,0,0,.35); z-index:5; }
+.chat .topo { background:#fff; display:flex; align-items:center; gap:18px; padding:20px 26px; }
+.chat .av { width:62px; height:62px; border-radius:50%; background:#1c1c1c; color:#fff; display:grid; place-items:center; font-weight:700; font-size:30px; }
+.chat .nome { font-weight:700; font-size:30px; } .chat .sub { font-size:22px; color:#5b5b5b; }
+.chat .corpo { padding:22px 26px 28px; }
+.chat .sis { display:flex; align-items:center; gap:12px; width:max-content; margin:0 auto 18px; background:#fff; border-radius:999px; padding:8px 18px 8px 8px; font-size:22px; font-weight:600; color:#333; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+.chat .sis .lg { width:38px; height:38px; border-radius:9px; background:var(--azul); display:grid; place-items:center; }
+.chat .sis .lg i { width:28px; height:24px; background:#fff; -webkit-mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; }
+.chat .b { max-width:82%; font-size:26px; line-height:1.32; padding:14px 18px 10px; border-radius:16px; margin-top:12px; color:#111; }
+.chat .b small { display:block; text-align:right; font-size:18px; color:#667; margin-top:4px; }
+.chat .out { background:#d9fdd3; margin-left:auto; border-top-right-radius:4px; }
+.chat .in { background:#fff; border-top-left-radius:4px; }
+.chat .out small { color:#3a8fd8; }
+.ex { position:absolute; right:22px; top:22px; background:#1c1c1c; color:#fff; font-size:20px; font-weight:700; letter-spacing:.08em; padding:4px 12px; border-radius:6px; z-index:7; }
+.notif { position:absolute; left:110px; width:760px; font-size:28px !important; z-index:6; display:flex; align-items:center; gap:22px; text-align:left; background:rgba(245,245,247,.93); color:#111; border-radius:30px; padding:22px 26px; box-shadow:0 18px 40px rgba(0,0,0,.35); font-size:30px; line-height:1.3; }
+.notif div { flex:1; } .notif small { font-size:22px; color:#666; align-self:flex-start; }
+.notif .ap { flex:none; width:68px; height:68px; border-radius:16px; display:grid; place-items:center; }
+.notif .wa { background:#25d366 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.4 20.6l4.4-1.1A8.7 8.7 0 1 0 12 3.2z' fill='none' stroke='white' stroke-width='1.8'/%3E%3Cpath d='M9 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5-.1.9-.8 1.6-1.7 1.7-2.5.2-5.6-2.6-6.1-5-.2-1 .1-1.9.6-2.6z' fill='white'/%3E%3C/svg%3E") center/44px no-repeat; }
+.notif .hz { background:var(--azul); } .notif .hz i { width:46px; height:40px; background:#fff; -webkit-mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; }
+/* slide final (arte de referência do Marcelo, 17/11) */
+.final { background:#040816; color:#fff; font-family:'Montserrat',sans-serif; }
+.final .arcos { position:absolute; inset:0; width:100%; height:100%; z-index:2; }
+.final .simb { position:absolute; left:50%; top:34px; transform:translateX(-50%); width:96px; height:80px; z-index:6; filter:drop-shadow(0 0 14px rgba(0,119,255,.7)); }
+.final .simb i { display:block; width:100%; height:100%; background:#fff; -webkit-mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; }
+.final .faisca { position:absolute; left:780px; top:360px; width:76px; height:76px; z-index:7; filter:drop-shadow(0 0 8px rgba(0,119,255,.9)); }
+.nt { position:absolute; z-index:6; display:flex; align-items:center; gap:22px; background:linear-gradient(180deg,rgba(250,251,255,.97),rgba(226,232,246,.95)); color:#111; border-radius:26px; padding:15px 24px 15px 18px;
+  border:2px solid rgba(255,255,255,.95); box-shadow:0 0 0 3px rgba(80,150,255,.35), 0 0 34px rgba(0,119,255,.65), 0 18px 40px rgba(0,0,0,.45); font-family:'IBM Plex Sans',sans-serif; font-size:26px; line-height:1.28; white-space:nowrap; }
+.nt div { flex:1; } .nt b { font-weight:700; } .nt small { align-self:flex-start; font-size:21px; color:#555; }
+.nt .ico { flex:none; width:62px; height:62px; border-radius:17px; display:grid; place-items:center; box-shadow:inset 0 -3px 6px rgba(0,0,0,.18); }
+.nt .ico svg { width:40px; height:40px; }
+.nt .wa { background:linear-gradient(180deg,#4ee37b,#1fb855); }
+.nt .hz { background:linear-gradient(180deg,#2f8bff,#0a5cff); } .nt .hz i { width:48px; height:40px; background:#fff; -webkit-mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; mask:url(../../../../../site/assets/simbolo-grande.png) center/contain no-repeat; }
+.bloco-f { position:absolute; left:0; right:0; top:745px; z-index:6; text-align:center; }
+.ainda { font-size:64px; font-weight:700; letter-spacing:-.02em; text-shadow:0 4px 20px rgba(0,0,0,.6); }
+.linha-vm { position:relative; display:inline-block; margin-top:22px; }
+.vm { display:inline-block; font-size:94px; font-weight:900; letter-spacing:-.02em; line-height:1; padding:22px 46px 18px; border-radius:46px 30px 46px 30px;
+  background:linear-gradient(100deg,#0a5cff 0%,#1f7bff 55%,#0a5cff 100%); box-shadow:0 0 0 2px rgba(120,180,255,.5), 0 0 46px rgba(0,119,255,.75), inset 0 2px 0 rgba(255,255,255,.25); transform:skewX(-6deg); }
+.vm span { display:inline-block; transform:skewX(6deg); }
+.graf { position:absolute; right:-104px; top:-14px; width:118px; height:118px; border-radius:26px; background:linear-gradient(160deg,#0d1b3d,#071026); border:3px solid #2f8bff;
+  box-shadow:0 0 30px rgba(0,119,255,.8); transform:rotate(8deg); display:grid; place-items:center; }
+.graf svg { width:84px; height:84px; }
+.sublinha { display:block; width:300px; height:20px; margin:8px auto 0; transform:translateX(30px); }
+.fp { font-size:36px; font-weight:500; line-height:1.3; margin-top:24px; }
+.fp b { font-weight:800; }
+.vidro { display:inline-flex; align-items:center; gap:14px; margin-top:30px; background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(230,236,248,.93)); color:#1a1a2a; border-radius:20px; padding:16px 30px;
+  border:2px solid #fff; box-shadow:0 0 30px rgba(0,119,255,.45); font-size:30px; font-weight:500; }
+.vidro svg { width:34px; height:34px; } .vidro b { color:#0a4fe0; font-weight:800; }
+.botao { display:inline-flex; align-items:center; gap:30px; margin-top:42px; padding:24px 28px 24px 42px; border-radius:38px; text-align:center;
+  background:linear-gradient(180deg,#2a86ff 0%,#0a5cff 60%,#0848c8 100%); border:2px solid rgba(150,200,255,.75); box-shadow:0 0 50px rgba(0,119,255,.75), inset 0 2px 0 rgba(255,255,255,.3); font-size:41px; font-weight:800; line-height:1.15; }
+.botao .elo { width:58px; height:58px; }
+.botao .seta { width:80px; height:80px; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+.botao .seta svg { width:44px; height:44px; }
+</style>
+</head>
+<body>
+
+<!-- 1. CAPA C4. Copia: "Branding NÃO É identidade visual" (DfS1yC9lGYQ 1) e "Marketing NÃO SALVA" (DeP7Ly6kShJ 2) -->
+<section class="slide claro c4" style="background:#fff">
+  <div class="logo az" style="left:500px"><i></i></div>
+  <div class="bloco">
+    <div class="peq">Desconto</div>
+    <div class="cond gig">Não é</div>
+    <div class="fim">o que vai vender na<br>sua Black Friday</div>
+  </div>
+  <div class="img" style="left:0; right:0; top:850px; bottom:0; z-index:1; background-image:url(img/01-famosos.png); background-position:center 12%"></div>
+</section>
+
+<!-- 2. ESCURO, PESSOA À DIREITA, FRASE CONDENSADA AMARELA. Copia: "A disputa passa a ser ENTRAR NA LISTA DA IA!" (DfDdLHukVEQ 8) -->
+<section class="slide escuro">
+  <div class="img" style="inset:0; background-image:url(img/02-anitta.png); background-position:70% center"></div>
+  <div class="img" style="inset:0; background:linear-gradient(90deg, rgba(5,5,8,.95) 0%, rgba(5,5,8,.8) 40%, rgba(5,5,8,.1) 72%, rgba(5,5,8,0) 100%)"></div>
+  <div class="logo br" style="left:55px"><i></i></div>
+  <div class="txt" style="left:55px; top:205px; width:560px">
+    <div class="lead" style="color:#fff">Você não ganha dos gigantes</div>
+    <div class="cond amarelo" style="font-size:200px; margin-top:12px">no preço.</div>
+    <p>O Mercado Livre escalou a Anitta e prevê mais de <b>R$ 100 milhões em cupons,</b> com até 70% de desconto.</p>
+    <p style="margin-top:36px">E o seu cliente chega preparado: <b>56%</b> começam a pesquisar mais de um mês antes.</p>
+    <div style="margin-top:22px"><span class="tarja">Em 2021, eram só 21%.</span></div>
+  </div>
+  <div class="fonte">Fontes: Propmark (nov/2026) e Stefanini Marketing, via E-Commerce Brasil (16/11/2026)</div>
+</section>
+
+<!-- 3. GRADIENTE NA COR + PESSOAS + RECORTES. Copia: "Os bancos brasileiros também apostam na IA própria" (DfDdLHukVEQ 6) e os recortes de "A IA entrou na rotina" (DfDdLHukVEQ 2) -->
+<section class="slide gradiente">
+  <div class="logo br" style="left:108px"><i></i></div>
+  <div class="txt" style="left:108px; top:190px; width:860px">
+    <h2 style="color:#fff">O 11.11 virou a régua do desconto</h2>
+    <p style="margin-top:32px; width:860px"><b>45,6%</b> comparam o desconto da Black Friday com o preço que viram no <b>9.9, no 10.10 e no 11.11.</b></p>
+    <p style="margin-top:32px; width:860px">E <b>94%</b> conhecem essas datas. O preço do dia 11 virou o <b>ponto de partida.</b></p>
+  </div>
+  <div class="img contain" style="left:0; right:0; top:900px; bottom:0; background-image:url(img/03-1111.png); background-position:center bottom"></div>
+  <div class="recorte" style="left:50px; top:720px; width:470px; transform:rotate(-4deg)">
+    <div class="veic"><span></span>E-Commerce Brasil</div>
+    <div class="tit">Mercado Livre antecipa 11.11 e Black Friday com descontos de até 70%</div>
+  </div>
+  <div class="recorte" style="left:560px; top:740px; width:470px; transform:rotate(3deg)">
+    <div class="veic"><span></span>E-Commerce Brasil</div>
+    <div class="tit">Shopee registra alta de 40% nos acessos nas primeiras horas do 11.11</div>
+  </div>
+</section>
+
+<!-- 4. CLARO, TÍTULO + TEXTO + IMAGEM GRANDE SANGRANDO. Copia: "Os bancos americanos começaram a barrar a IA" (DfDdLHukVEQ 3), com a imagem maior -->
+<section class="slide claro">
+  <div class="logo az" style="left:108px"><i></i></div>
+  <div class="txt" style="left:108px; top:190px; width:860px">
+    <h2>O consumidor chega mais preparado e usa IA para checar ofertas</h2>
+    <p style="margin-top:36px"><b>62%</b> dizem que separam fácil a promoção boa da ruim. E <b>47%</b> vão pedir pra IA conferir se o desconto é real.</p>
+    <p style="margin-top:30px">Subiu o preço em novembro pra fingir desconto no dia 27? <b>Ele vai perceber.</b></p>
+  </div>
+  <div class="img" style="left:0; right:0; top:790px; bottom:0; background-image:url(img/04-robos.png); background-position:center 35%"></div>
+</section>
+
+<!-- 5. FOTO NO TOPO + BLOCO NA COR. Copia: "O que se sabe e o que falta provar" (DfDdLHukVEQ 4) -->
+<section class="slide gradiente" style="background:linear-gradient(180deg,#0a7cff 0%,#0058d6 100%)">
+  <div class="img" style="left:0; right:0; top:0; height:620px; background-image:url(img/05-balcao.png)"></div>
+  <div class="logo br" style="left:108px"><i></i></div>
+  <div class="txt" style="left:108px; top:700px; width:800px">
+    <h2 style="color:#fff">Pela primeira vez, o gasto médio caiu</h2>
+    <p>O gasto médio por compra deve cair de <b>R$ 808 para R$ 790,71.</b> É a primeira queda da série.</p>
+    <p>Roupa lidera a lista com <b>55%</b>, e o mercado já aparece com <b>26%</b>. A Black Friday entrou na compra do dia a dia.</p>
+  </div>
+</section>
+
+<!-- 6. ESCURO, PESSOA À DIREITA, LEAD + CONDENSADA + TARJA. Copia: "A disputa passa a ser ENTRAR NA LISTA DA IA!" (DfDdLHukVEQ 8) -->
+<section class="slide escuro">
+  <div class="img" style="inset:0; background-image:url(img/06-terry.png); background-position:85% center"></div>
+  <div class="img" style="inset:0; background:linear-gradient(90deg, rgba(8,8,14,.93) 0%, rgba(8,8,14,.72) 40%, rgba(8,8,14,.05) 72%, rgba(8,8,14,0) 100%)"></div>
+  <div class="logo br" style="left:55px"><i></i></div>
+  <div class="txt" style="left:55px; top:205px; width:500px">
+    <div class="lead" style="color:#fff">Na Black Friday, ele volta pra</div>
+    <div class="cond amarelo" style="font-size:180px; margin-top:16px">quem já<br>conhece!</div>
+    <p>A vontade de voltar a comprar de uma empresa que ele tinha largado subiu <b>13 pontos.</b> A curiosidade por marca desconhecida <span class="tarja" style="font-size:32px; padding:4px 12px 6px">caiu 8.</span></p>
+    <p style="margin-top:36px">Não é à toa que a Shopee renovou com o <b>Terry Crews.</b> Rosto conhecido vende.</p>
+  </div>
+  <div class="fonte">Fontes: Stefanini Marketing, via E-Commerce Brasil (16/11/2026) e O Globo (05/08/2026)</div>
+</section>
+
+<!-- 7. FAIXA NO TOPO + CLARO. Copia: "Seu cliente pode mandar uma IA te comparar" (DfDdLHukVEQ 9); no lugar da foto, a tela do follow-up automático -->
+<section class="slide claro">
+  <div class="img" style="left:0; right:0; top:0; height:640px; background:linear-gradient(140deg,#0077ff 0%,#0a4fd6 45%,#1b2a9e 100%)"></div>
+  <div class="chat">
+    <div class="topo"><div class="av">J</div><div><div class="nome">Juliana</div><div class="sub">online</div></div></div>
+    <div class="corpo">
+      <div class="sis"><span class="lg"><i></i></span>Follow-up automático da Horus</div>
+      <div class="b out">Oi, Juliana! Você levou a calça jeans aqui em outubro. Separei um combo da Black Friday pra você: calça e camisa por R$ 189. Quer que eu reserve?<small>09:00 ✓✓</small></div>
+      <div class="b in">Quero sim! Separa pra mim 🙏<small>09:04</small></div>
+    </div>
+  </div>
+  <div class="logo az" style="left:108px; top:690px"><i></i></div>
+  <div class="txt" style="left:108px; top:810px; width:860px">
+    <h2>O que isso muda no seu negócio</h2>
+    <p style="margin-top:34px">Desconto grande não ganha de relacionamento. Antes do dia 27, <b>mande a oferta no WhatsApp de quem já comprou de você.</b></p>
+    <p style="margin-top:34px">Coloque o preço de outubro ao lado do de agora. Troque o desconto solto por um combo.</p>
+  </div>
+</section>
+
+<!-- 8. PALAVRA CONDENSADA + ETIQUETA AMARELA + LISTA COM CHECK + OBJETO 3D. Copia: "BRANDING inclui:" (DfS1yC9lGYQ 6) -->
+<section class="slide claro">
+  <div class="logo az" style="left:103px"><i></i></div>
+  <div class="txt" style="left:100px; top:200px">
+    <div class="cond" style="font-size:250px; color:var(--azul)">Pergunte</div>
+    <div style="margin:-14px 0 0 330px"><span class="etiq">antes de baixar o preço:</span></div>
+  </div>
+  <div class="img contain" style="right:-20px; top:560px; width:540px; height:820px; background-image:url(img/08-whatsapp.png); background-position:right center; z-index:6"></div>
+  <div class="cartoes" style="top:540px">
+    <div>Quem já comprou de mim e ainda não sabe da oferta?</div>
+    <div>Qual era o meu preço em outubro, e ele está à vista?</div>
+    <div>Tenho um combo que vale mais que o desconto sozinho?</div>
+    <div>Já mandei a oferta pros meus clientes antigos?</div>
+  </div>
+</section>
+
+<!-- 9. CTA. Copia a arte que o Marcelo mandou em 17/11 (versão ChatGPT do nosso CTA), com o nosso símbolo no lugar do logo inventado -->
+<section class="slide final">
+  <div class="img" style="inset:0; background-image:url(img/07-dono-balcao.png); background-size:auto 112%; background-position:50% 0"></div>
+  <div class="img" style="inset:0; background:radial-gradient(ellipse 60% 40% at 50% 22%, rgba(0,0,0,0) 0%, rgba(4,8,22,.35) 70%), linear-gradient(180deg, rgba(4,8,22,.35) 0%, rgba(4,8,22,.05) 16%, rgba(4,8,22,.35) 40%, rgba(4,8,22,.92) 54%, #040816 100%)"></div>
+  <svg class="arcos" viewBox="0 0 1080 1440" preserveAspectRatio="none">
+    <defs><filter id="brilho" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <path d="M-40 1120 C 260 980, 520 960, 1120 760" stroke="#1f7bff" stroke-width="10" fill="none" filter="url(#brilho)" opacity=".8"/>
+    <path d="M-40 1120 C 260 980, 520 960, 1120 760" stroke="#7fb6ff" stroke-width="2.5" fill="none" opacity=".9"/>
+    <path d="M820 1500 C 960 1330, 1040 1230, 1120 1180" stroke="#1f7bff" stroke-width="10" fill="none" filter="url(#brilho)" opacity=".8"/>
+    <path d="M820 1500 C 960 1330, 1040 1230, 1120 1180" stroke="#7fb6ff" stroke-width="2.5" fill="none" opacity=".9"/>
+  </svg>
+  <div class="simb"><i></i></div>
+  <svg class="faisca" viewBox="0 0 80 80"><path d="M14 10 L22 38 M38 4 L40 34 M64 14 L50 38" stroke="#2f8bff" stroke-width="8" stroke-linecap="round"/></svg>
+  <div class="nt" style="left:105px; top:408px; width:620px; transform:rotate(-1.5deg)"><span class="ico wa"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.4 20.6l4.4-1.1A8.7 8.7 0 1 0 12 3.2z" fill="none" stroke="white" stroke-width="1.9"/><path d="M9 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5-.1.9-.8 1.6-1.7 1.7-2.5.2-5.6-2.6-6.1-5-.2-1 .1-1.9.6-2.6z" fill="white"/></svg></span><div><b>Juliana</b> · WhatsApp<br>Quero sim! Separa pra mim 🙏</div><small>agora</small></div>
+  <div class="nt" style="left:382px; top:506px; width:585px; transform:rotate(.8deg)"><span class="ico wa"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.4 20.6l4.4-1.1A8.7 8.7 0 1 0 12 3.2z" fill="none" stroke="white" stroke-width="1.9"/><path d="M9 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5-.1.9-.8 1.6-1.7 1.7-2.5.2-5.6-2.6-6.1-5-.2-1 .1-1.9.6-2.6z" fill="white"/></svg></span><div><b>Carlos</b> · WhatsApp<br>Ainda tem no tamanho M?</div><small>2 min</small></div>
+  <div class="nt" style="left:148px; top:600px; width:615px; transform:rotate(-.6deg)"><span class="ico hz"><i></i></span><div><b>Horus</b> · Follow-up<br>Oferta enviada para 48 clientes</div><small>9h00</small></div>
+  <div class="bloco-f">
+    <div class="ainda">Ainda dá tempo de</div>
+    <div class="linha-vm">
+      <div class="vm"><span>VENDER MAIS</span></div>
+      <div class="graf"><svg viewBox="0 0 100 100"><rect x="14" y="58" width="16" height="26" rx="4" fill="#2f8bff"/><rect x="40" y="44" width="16" height="40" rx="4" fill="#2f8bff"/><rect x="66" y="28" width="16" height="56" rx="4" fill="#5aa6ff"/><path d="M12 48 L44 30 L58 38 L86 16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 14 L88 14 L88 30" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <svg class="sublinha" viewBox="0 0 300 20"><path d="M6 14 C 90 4, 210 4, 294 12" stroke="#f5b942" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <p class="fp">O cliente que já te conhece <b>compra de novo,</b><br>se você chamar antes do dia 27.</p>
+    <div class="vidro"><svg viewBox="0 0 24 24"><path d="M12 1.5 C 12.8 8, 16 11.2, 22.5 12 C 16 12.8, 12.8 16, 12 22.5 C 11.2 16, 8 12.8, 1.5 12 C 8 11.2, 11.2 8, 12 1.5z" fill="#1f7bff"/></svg><span>A Horus monta esse <b>follow-up automático</b> pra você.</span></div>
+    <div class="botao">
+      <svg class="elo" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      <span>Clique no link da bio e<br>fale com a gente agora</span>
+      <span class="seta"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="#0a5cff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

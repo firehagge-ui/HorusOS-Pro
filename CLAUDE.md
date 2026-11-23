@@ -194,6 +194,10 @@ diferente e elogiou, e transforma isso em regra, checklist ou script.
 - **Opção apresentada ao Marcelo não fica só no chat.** Toda decisão pendente (preço A/B, escopo,
   caminho) vai também pro documento do cliente e vira tarefa no Hounder. Origem: 01/10/2026, Paralela
   Film (as opções de preço estavam só na conversa e o Marcelo não achou).
+  **A tarefa leva as respostas prontas e o caminho do contexto (Marcelo, 15/11/2026: "quando eu responder, quero que
+  independente do chat você entenda o contexto"):** a descrição traz a pergunta na língua dele, as respostas possíveis
+  ("como recomendado", o número que muda, "não") e o arquivo com a proposta inteira e o que fazer em cada resposta. Quem
+  receber a resposta em outra conversa abre esse arquivo antes de agir e grava a decisão lá.
 - **Apagar só o que foi pedido.** Pedido de apagar uma parte apaga só aquela parte; na dúvida sobre o
   escopo, perguntar. Arquivo fora do Git (`_gestao/`) não tem volta. Origem: 01/10/2026, o arquivo de
   perguntas do oráculo foi apagado inteiro quando o pedido era só as perguntas novas (reconstruído).
@@ -310,20 +314,22 @@ responde sozinha; aprovar mensagem por mensagem é só o jeito da nossa prospec�
 ## Trabalho de carrossel e post: leitura obrigatória
 
 Antes da primeira linha de copy:
-0. **Duas aprovações antes do primeiro slide** (28/10/2026): os **temas da semana** (toda semana, mesmo com pauta antiga
-   aprovada), depois o **esboço** de cada post (texto, imagem e layout slide a slide). Só então os slides. Em 28/10 o
-   Marcelo reprovou os três posts da semana, montados direto de uma pauta de 10/10. A `/carrossel` é a central.
+0. **Post da Horus é manual, no chat, desde 13/11/2026** (Marcelo: "quero que isso seja algo manual que eu faça"):
+   `/pauta` traz 3 casos reais da semana → ele escolhe → `/carrossel` faz o esboço → ele aprova → imagens no ChatGPT,
+   cópia slide a slide da V4 a partir do post modelo de 17/11 (`marketing/conteudo/midia/2026-11-16/o-cliente-ja-sabe-o-seu-preco/`),
+   folha → ele aprova e entra agendado (`ferramentas/social/bin/agendar-post.mjs`). A pauta de quinta e a
+   montagem pelo Farejador estão desligadas; nenhum slide nasce sem o esboço aprovado (regra de 28/10).
 1. `_memoria/conteudo/00-formatos.md` — os nove formatos narrativos (os sete + print de tweet e antes/depois de fala, 07/10). **Escolher UM antes de escrever.**
 2. `_memoria/conteudo/10-legibilidade.md` — pisos de fonte/contraste/densidade (corpo ≥ 34px, nada de leitura < 24px; renderiza a 1080px, lido num celular de 390px)
 3. `_memoria/conteudo/90-antipadroes.md` — o que denuncia carrossel feito por IA
 4. `_memoria/integridade.md` — dado que falta vira `[FALTA: ...]`
 5. `_memoria/conteudo/20-direcao-de-arte.md` — 🔴 **post da Horus desde 13/11/2026: 100% @v4company** (§0 e
-   `referencias/2026-11-13-v4company.md`: caso real em capítulos, capa-manchete, botão-ponte; azul da Horus; pessoa real
-   nunca por IA). Cliente: **nunca o visual do post anterior**, imagem que mostra a ideia, fala
+   `referencias/2026-11-13-v4company.md`: caso real em capítulos, capa-manchete, sem a faixa do botão-ponte (17/11); azul da Horus; pessoa feita no
+   ChatGPT vale, sem fala inventada). Cliente: **nunca o visual do post anterior**, imagem que mostra a ideia, fala
    direta; olhar um carrossel de referência (pelo Playwright) e seguir a organização dele antes de montar. Imagem no
    ChatGPT: `25-imagem-no-chatgpt.md` (plano completo antes, conversa no projeto da marca). Origem: reprovação do
    post do cliente que volta, 20/10/2026.
-6. `_memoria/conteudo/30-quem-faz-o-que.md` — quem faz cada etapa (Mídia pesquisa a pauta toda quinta, Claude faz o
+6. `_memoria/conteudo/30-quem-faz-o-que.md` — quem faz cada etapa (desde 13/11 a pesquisa é a `/pauta`, no chat; Claude faz o
    esboço e confere, Agy em teste), rotas de imagem e vídeo. **Mapa de tudo que é Instagram:** `_memoria/conteudo/README.md`.
 
 Antes de entregar, rodar `_memoria/conteudo/99-checklist.md` (vetos primeiro, rubrica
@@ -404,9 +410,13 @@ Chegou algo na conversa (print de WhatsApp, resposta do lead, envio feito, dado 
 no CRM sem esperar pedido (`hd_mover_estagio`, `hd_salvar_empresa`, `hd_registrar_atividade`...)
 e dizer em uma linha o que foi gravado. Reverte a regra de 18/09 ("não gravar sozinho").
 🔴 **Mensagem pra cliente ou lead → gravada na ficha do Hounder (Marcelo, 15/10/2026).** Toda mensagem que o Claude
-escreve pro Marcelo enviar, e toda versão atualizada dela, vai na hora pra ficha do cliente (`hd_registrar_atividade`,
-tipo nota, "Rascunho: <texto>"; primeiro contato de prospecção continua pelo `hd_preparar_disparo`), dizendo qual
-versão substitui. Sessão sem acesso ao Hounder (nuvem): avisar e deixar a lista do que falta gravar na pasta do cliente.
+escreve pro Marcelo enviar, e toda versão atualizada dela, vai na hora pro Hounder, dizendo qual versão substitui.
+**Desde 16/11/2026 o texto mora num lugar só** (Marcelo: "Funil, ficha do Hounder e informações do repositório sempre
+sincronizados"): `hd_salvar_mensagem` (tabela `mensagens_combinadas`), com `funil_id` + `cartao` quando ela é o passo
+de um mapa, e `substitui` pra versão nova. O mesmo texto aparece no cartão do Funil (botão verde Enviar), na aba
+Mensagens da ficha e no `MENSAGENS.md` da pasta do cliente, que se regrava sozinho. Nunca copiar o texto inteiro em nota
+nem no dossiê: o dossiê aponta pra mensagem. Primeiro contato de prospecção continua pelo `hd_preparar_disparo`. Sessão
+sem acesso ao Hounder (nuvem): avisar e deixar a lista do que falta gravar na pasta do cliente.
 
 As travas da casa valem no CRM: nada inventado, nunca presumir dígito, compliance trava a
 mensagem, sem disparo em massa e sem bot respondendo sozinho. **Disparo de prospecção (regra

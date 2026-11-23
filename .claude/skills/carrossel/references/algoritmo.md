@@ -23,7 +23,8 @@ As primeiras respostas decidem se o post sai pra quem não segue. Responder come
   rebaixa. Pergunta real pros comentários pode; ordem de comentar pra ganhar alcance, não.
   **"Comenta PALAVRA que eu te mando no Direct" não se usa**: precisa de bot mandando DM sozinho, e o
   Marcelo decidiu que não tem bot respondendo sozinho, por enquanto (10/10/2026). O material vai nos
-  últimos slides e o CTA pede pra salvar.
+  últimos slides e o CTA pede pra salvar. (13/11: proposto de novo com entrega concreta e resposta à mão no Direct, como
+  a V4; pendente do Marcelo.)
 - Muitas hashtags: o limite é **5 por post**, e o próprio Mosseri diz que hashtag ajuda na busca,
   não no alcance.
 - Vídeo com marca d'água de outro app.

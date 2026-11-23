@@ -446,6 +446,8 @@ Duas paradas em vez de seis: **aprovar a ideia** e **aprovar o post pronto**.
   dos perfis pelo código (`bin/referencias.mjs`, sem login) + Opus com busca na web → arquivo da pauta, tarefa no Hounder
   e aviso no WhatsApp. Ainda sem tabela `social_pautas` nem botões Aprovar/Trocar: a aprovação é no chat. A `semana`
   foi desligada de novo (montava slides direto). Detalhe no `ferramentas/hound-dog/CLAUDE.md` (seção do Mídia).
+- **13/11/2026: a `pauta` também foi desligada.** O Marcelo quis o post manual, no chat: `/pauta` (3 casos reais no
+  jeito da @v4company) → `/carrossel` → molde V4. O Farejador só publica.
 - **Por que a pesquisa nunca tinha rodado de 08 a 28/10:** estava escrita na skill e nesta seção, mas nenhum código a
   executava. A sessão `semana` só tinha "pesquisa de tendências" em semana par, por busca na web (Firecrawl sem crédito
   desde 14/10), e o Claude do Farejador não roda Bash, então nunca abriu um perfil de referência. **Lição: passo que um

@@ -1,6 +1,6 @@
 /* "Começar meu projeto" (11/11/2026, rodada 1 da AUDITORIA-CONVERSAO-2026-11.md, item 1).
    Todo botão de WhatsApp com a mensagem genérica abre esta janela antes: quatro toques (imóvel, o que procura, momento
-   e quando) e um opcional (investimento previsto na obra). A mensagem abre pronta no WhatsApp da Débora, com a origem
+   e quando) e o bairro, opcional. A pergunta do investimento saiu em 17/11. A mensagem abre pronta no WhatsApp da Débora, com a origem
    (a página do site). Modelo: Studio McGee e Queen B Studio (formulário curto que filtra e abre a conversa).
    - Nada é enviado sozinho: o botão só abre o WhatsApp com o texto, e a pessoa manda se quiser.
    - Nenhuma pergunta é obrigatória. O "Prefiro escrever do meu jeito" abre o WhatsApp direto.
@@ -24,10 +24,10 @@
   var GRUPOS = [
     { id: 'imovel', rot: 'Imóvel', titulo: 'O imóvel é', ops: ['Apartamento', 'Casa'] },
     { id: 'quer', rot: 'O que procuro', titulo: 'O que você procura', ops: ['Projeto completo', 'Alguns ambientes', 'Ainda não sei'] },
-    { id: 'momento', rot: 'Momento', titulo: 'Em que momento você está', ops: ['Comprei ou vou comprar', 'Vou reformar', 'A obra já começou'] },
-    { id: 'quando', rot: 'Quando', titulo: 'Quando quer começar', ops: ['Nos próximos 3 meses', 'De 3 a 6 meses', 'Mais pra frente'] },
-    { id: 'invest', rot: 'Investimento previsto na obra', titulo: 'Quanto pensa investir na obra', opcional: true,
-      ops: ['Até R$ 100 mil', 'De R$ 100 a 300 mil', 'Acima de R$ 300 mil', 'Prefiro falar na conversa'] }
+    // 17/11: "comprei" e "vou reformar" se sobrepunham (quem compra usado também reforma). Agora separa imóvel novo,
+    // imóvel usado e obra em andamento, que é o que muda o trabalho dela. A pergunta do investimento saiu (Marcelo).
+    { id: 'momento', rot: 'Momento', titulo: 'Em que momento você está', ops: ['Imóvel novo ou na planta', 'Imóvel usado, pra reformar', 'A obra já começou'] },
+    { id: 'quando', rot: 'Quando', titulo: 'Quando quer começar', ops: ['Nos próximos 3 meses', 'De 3 a 6 meses', 'Mais pra frente'] }
   ];
 
   var css = document.createElement('link');
@@ -46,8 +46,8 @@
         '<p class="cm-rot">Começar meu projeto</p>' +
         '<button type="button" class="cm-fechar" aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16"/></svg></button>' +
       '</div>' +
-      '<h2 id="cm-t" class="cm-t">Conte rapidinho sobre a sua casa</h2>' +
-      '<p class="cm-sub">São quatro toques. A mensagem abre pronta no seu WhatsApp, e quem responde é a própria Débora.</p>' +
+      '<h2 id="cm-t" class="cm-t">Conte seu projeto</h2>' +
+      '<p class="cm-sub">Quatro toques, e a mensagem abre pronta no seu WhatsApp.</p>' +
       GRUPOS.map(function (g) {
         return '<fieldset class="cm-grupo">' +
           '<legend>' + g.titulo + (g.opcional ? ' <span>(opcional)</span>' : '') + '</legend>' +

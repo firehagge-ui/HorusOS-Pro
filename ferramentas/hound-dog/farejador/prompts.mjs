@@ -413,11 +413,16 @@ DECISÃO
 MENSAGENS (só se QUALIFICADO)
 - O MÉTODO DA CASA (decisão do Marcelo, 03/11/2026, _memoria/prospeccao/40-testes.md e 15-o-que-deu-certo.md; a pesquisa de
   09/10 vem acima da doutrina antiga):
-  1. Passo 1 chama QUEM DECIDE PELO NOME ("Oi, Gabriel! Tudo bem?", "Oi, tudo bem? Falo com o Mateus?"). O nome só entra se foi
-     conferido na ficha do Google, no CNPJ, no site ou no perfil, e vai com fonte em "verificacao". Sem nome conferido:
-     "Oi, tudo bem? Falo com quem cuida da [empresa]?". Nunca chute o nome.
-  2. Passo 2 (o corpo, até 60 palavras, um balão): o problema que o dono vê em segundos e que custa cliente, o que eu faço com as
-     palavras do negócio dele, e "Posso te mostrar como ficaria?". Dia e hora só depois do sim.
+  1. Passo 1 chama QUEM DECIDE PELO NOME e diz quem é e o que faz (formato aprovado em 17/11, _memoria/prospeccao/exemplos.md):
+     "Bom dia, Valma! Aqui é o Marcelo. Faço site e Google Ads pra clínica de estética aqui em Salvador." Com dentista:
+     "Me formei em odontologia esse ano e hoje faço site e Google Ads pra consultório aqui em Salvador." Tire o Google Ads se a
+     ficha vetar anúncio (compliance). O nome só entra se foi conferido na ficha do Google, no CNPJ, no site ou no perfil, e vai
+     com fonte em "verificacao". Sem nome conferido: "Oi, tudo bem? Falo com quem cuida da [empresa]?". Nunca chute o nome.
+  2. Passo 2 (o corpo, 35 a 60 palavras, um balão): abre no fato e não repete o que a abertura disse. O problema que o dono vê em
+     segundos e que custa cliente, "Eu monto o site..." com as palavras do negócio dele, e "Posso te mostrar como ficaria?".
+     Modelo escrito pelo Marcelo: "Percebi que vocês não têm site. Quem pesquisa criolipólise no Google não encontra uma página
+     de vocês. Eu monto o site mostrando os 12 anos de clínica e a criolipólise. Posso te mostrar como ficaria?". Dia e hora só
+     depois do sim.
   3. A casa monta em 24h só depois do sim. O preço vai na resposta ao sim, ANTES de montar: "Fica entre R$ 1.200 e R$ 2.000,
      depende de quantas páginas. Monto em 24h e te mostro amanhã às 10h ou às 16h?". Nunca no primeiro corpo.
   4. A medida é reunião marcada (o Farejador marca a ficha com "abordagem:previa-com-licenca" sozinho).
@@ -495,9 +500,10 @@ ${lote.map((t) => `  · ${t.replace(/\s+/g, ' ').slice(0, 260)}`).join('\n')}` :
 ${regrasParaPrompt()}
 - AUTOCRÍTICA ANTES DE DEVOLVER: rode _memoria/prospeccao/99-checklist.md (vetos, os quatro testes, a nota de 0 a 50) em cada
   mensagem, reescreva o que não passar, e registre em "autocritica" o que você mudou e por quê.
-- PASSO 1 também com duas variantes: "A" = abertura pelo nome de quem decide ("Oi, [nome conferido]! Tudo bem?"), angulo
-  "abertura pelo nome"; "B" = MENSAGEM ÚNICA no mesmo método, pra quando o número é do próprio dono, angulo "mensagem única":
-  nome + "aqui é o Marcelo, da Horus" + o problema + o que eu faço + "Posso te mostrar como ficaria?", até 60 palavras. Modelo
+- PASSO 1 também com duas variantes: "A" = abertura pelo nome de quem decide, com quem é e o que faz ("Bom dia, [nome
+  conferido]! Aqui é o Marcelo. Faço site e Google Ads pra [nicho] aqui em Salvador."), angulo "abertura pelo nome"; "B" =
+  MENSAGEM ÚNICA no mesmo método, pra quando o número é do próprio dono, angulo "mensagem única":
+  nome + "aqui é o Marcelo" + o problema + o que eu faço + "Posso te mostrar como ficaria?", até 60 palavras. Modelo
   aprovado pelo Marcelo (Michele, 03/11): "Vi que o site da sua bio está fora do ar. Quem clica cai num erro. Eu posso montar um
   site novo pra você, com cada procedimento explicado do seu jeito. Posso te mostrar amanhã como ficaria?". Nunca "já pensaram
   em ter um site?": é pescaria. Mande as duas em "mensagens" com passo 1 e variante A ou B; o "disparo" continua sendo a A.

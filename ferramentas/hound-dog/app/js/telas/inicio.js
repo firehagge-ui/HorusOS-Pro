@@ -1,7 +1,7 @@
 /* =============================================================================
    HOUND DOG — Início: o painel do dia
    ============================================================================= */
-import { sb, estado, ouvir, farejadorOnline, estagio as achaEstagio } from '../sb.js';
+import { sb, estado, ouvir, farejadorOnline, estagio as achaEstagio, esperaAprovacao, agenteChama } from '../sb.js';
 import { $, $$, esc, brl, relativo, dataHora, hora, saudacao, kpi, vazio, esqueleto, debounce, compacto, iniciais } from '../ui.js';
 import { icone, sparkClaude } from '../icones.js';
 import { abrirFicha } from '../ficha.js';
@@ -19,22 +19,21 @@ export default async function inicio(v) {
         <p class="muted mt-8" data-resumo>Farejando o dia…</p>
       </div>
       <div class="hero-acoes">
-        <a class="btn prim lg" href="#/encontrar">${icone('radar')}Farejar clientes</a>
-        <a class="btn lg" href="#/encontrar?planilha=1">${icone('planilha')}Enviar planilha</a>
-        <a class="btn lg" href="#/mercado?nova=1">${icone('mercado')}Pesquisar um nicho</a>
+        <a class="btn prim lg" href="#/encontrar">${icone('radar')}Buscar negócios</a>
       </div>
     </section>
+    <section class="card pad-0 mt-16 inicio-vez"><div class="card-cab pad-cab"><div class="icone-caixa sm laranja">${icone('sino')}</div><h3>A sua vez</h3></div><div data-sua-vez>${esqueleto(3)}</div></section>
     <div class="kpis mt-16" data-kpis>${Array.from({ length: 5 }, () => '<div class="kpi"><div class="esq" style="height:14px;width:60%"></div><div class="esq" style="height:28px;width:40%;margin-top:14px"></div></div>').join('')}</div>
     <div class="inicio-grade">
       <div class="col gap-18">
         <section class="card pad-0"><div class="card-cab pad-cab"><div class="icone-caixa sm violeta">${icone('checkc')}</div><h3>Tarefas de hoje</h3><div class="right"><a class="btn xs fantasma" href="#/tarefas">Todas ${icone('chevd')}</a></div></div><div class="tarefas-lista" data-tarefas>${esqueleto(3)}</div></section>
-        <section class="card"><div class="card-cab"><div class="icone-caixa sm vermelho">${icone('alerta')}</div><h3>Precisa de você</h3><div class="right"><a class="btn xs fantasma" href="#/esteira">Esteira ${icone('chevd')}</a></div></div><div data-atencao>${esqueleto(3)}</div></section>
+        <section class="card"><div class="card-cab"><div class="icone-caixa sm vermelho">${icone('alerta')}</div><h3>Precisa de você</h3><div class="right"><a class="btn xs fantasma" href="#/esteira">Leads ${icone('chevd')}</a></div></div><div data-atencao>${esqueleto(3)}</div></section>
         <section class="card"><div class="card-cab"><div class="icone-caixa sm">${icone('agenda')}</div><h3>Agenda: hoje e amanhã</h3><div class="right"><a class="btn xs fantasma" href="#/agenda">Agenda ${icone('chevd')}</a></div></div><div data-agenda>${esqueleto(2)}</div></section>
         <section class="card"><div class="card-cab"><div class="icone-caixa sm violeta">${icone('esteira')}</div><h3>A esteira agora</h3></div><div data-funil>${esqueleto(4, 12)}</div></section>
       </div>
       <div class="col gap-18">
         <section class="card"><div class="card-cab"><div class="icone-caixa sm verde">${icone('estrela')}</div><h3>Melhores oportunidades</h3><div class="right"><a class="btn xs fantasma" href="#/encontrar?aba=listas">Listas ${icone('chevd')}</a></div></div><div data-oport>${esqueleto(3)}</div></section>
-        <section class="card"><div class="card-cab"><div class="icone-caixa sm verde">${icone('whatsapp')}</div><h3>Conversas quentes</h3><div class="right"><a class="btn xs fantasma" href="#/conversas">Conversas ${icone('chevd')}</a></div></div><div data-conv>${esqueleto(2)}</div></section>
+        <section class="card"><div class="card-cab"><div class="icone-caixa sm verde">${icone('whatsapp')}</div><h3>Conversas quentes</h3><div class="right"><a class="btn xs fantasma" href="#/caixa">WhatsApp ${icone('chevd')}</a></div></div><div data-conv>${esqueleto(2)}</div></section>
         <section class="card"><div class="card-cab"><div class="icone-caixa sm claude">${sparkClaude(18)}</div><h3>O que aconteceu</h3></div><div data-feed>${esqueleto(4)}</div></section>
       </div>
     </div>
@@ -48,7 +47,7 @@ export default async function inicio(v) {
     const semana = new Date(hoje); semana.setDate(semana.getDate() - ((semana.getDay() + 6) % 7));
     const em7 = new Date(hoje); em7.setDate(em7.getDate() + 7);
 
-    const [atencao, agenda, itens, conversas, feed, fin, abordagens, reunioes, ig, tarefas] = await Promise.all([
+    const [atencao, agenda, itens, conversas, feed, fin, abordagens, reunioes, ig, tarefas, rasc, ags] = await Promise.all([
       sb.from('vw_atencao').select('id,nome,estagio,motivo,proxima_acao,proxima_acao_em,categoria,cidade').limit(8),
       sb.from('agenda').select('*').gte('inicio', hoje.toISOString()).lt('inicio', depoisAmanha.toISOString()).neq('status', 'cancelado').order('inicio'),
       sb.from('lista_itens').select('id,nome,categoria,cidade,bairro,score,prioridade,site_status,whatsapp,lista_id,instagram_seguidores,google_avaliacoes').is('empresa_id', null).eq('descartado', false).order('score', { ascending: false }).limit(6),
@@ -59,6 +58,8 @@ export default async function inicio(v) {
       sb.from('agenda').select('id', { count: 'exact', head: true }).in('tipo', ['r1', 'r2', 'visita']).gte('inicio', hoje.toISOString()).lt('inicio', em7.toISOString()).neq('status', 'cancelado'),
       sb.from('instagram_snapshots').select('seguidores,coletado_em').order('coletado_em', { ascending: false }).limit(1),
       sb.from('tarefas').select('*').in('status', ['a_fazer', 'fazendo', 'travada']).order('prazo', { nullsFirst: false }).limit(300),
+      sb.from('disparos').select('empresa_id,passo,tipo,status,sugerido_para').eq('status', 'rascunho'),
+      sb.from('agentes').select('empresa_id,fase,precisa_de_voce').eq('status', 'ativo'),
     ]);
     if (!v.isConnected) return;
 
@@ -83,9 +84,37 @@ export default async function inicio(v) {
     const igTxt = ig.data?.[0]?.seguidores ? ` · @${estado.config.instagram?.handle || 'horuspublicidade'} com ${compacto(ig.data[0].seguidores)} seguidores` : '';
     $('[data-resumo]', v).innerHTML = `${nAt ? `<b>${nAt}</b> ${nAt === 1 ? 'negócio pede' : 'negócios pedem'} atenção` : 'Nenhum negócio travado'} · ${nAg ? `<b>${nAg}</b> compromisso${nAg > 1 ? 's' : ''} hoje` : 'agenda livre hoje'} · Farejador <b class="${online ? 'ok' : 'erro'}">${online ? 'online' : 'offline'}</b>${esc(igTxt)}`;
 
+    // ------------------------------- A sua vez (13/11/2026): tudo que espera você hoje, numa lista só
+    const h = hojeBahia();
+    {
+      const responderam = (conversas.data || []).filter((c) => c.nao_lidas && c.ultima_direcao === 'in');
+      const comRascunho = new Set((rasc.data || []).map((d) => d.empresa_id));
+      const paraAprovar = new Set((rasc.data || []).filter(esperaAprovacao).map((d) => d.empresa_id)).size;
+      const daMesa = (ags.data || []).filter((a) => agenteChama(a, comRascunho)).length;
+      const atrasadas = (tarefas.data || []).filter((t) => t.prazo && t.prazo < h).length;
+      const deHoje = (tarefas.data || []).filter((t) => t.prazo === h).length;
+      const reunHoje = (agenda.data || []).filter((a) => new Date(a.inicio) < new Date(hoje.getTime() + 86400000) && a.status !== 'feito');
+      const linha = (href, ic, cor, tit, sub, n) => `<a class="item clicavel" href="${href}"><div class="icone-caixa sm ${cor}">${icone(ic)}</div><div class="grow"><div class="tit ellipsis">${tit}</div><div class="sub ellipsis">${sub}</div></div>${n ? `<span class="badge ${cor === 'verde' ? 'verde' : 'acc'}">${n}</span>` : ''}${icone('chevd')}</a>`;
+      const linhas = [
+        ...responderam.slice(0, 4).map((c) => {
+          const emp = estado.empresas.find((e) => e.id === c.empresa_id);
+          return linha(`#/conversas/${c.id}`, 'whatsapp', 'verde', `${esc(emp?.nome || c.nome || c.telefone)} respondeu`, esc(/^\[[^\]]*\]$/.test(c.ultima_mensagem || '') || !c.ultima_mensagem ? 'Mandou uma mensagem' : c.ultima_mensagem), c.nao_lidas);
+        }),
+        responderam.length > 4 ? linha('#/conversas', 'whatsapp', 'verde', `Mais ${responderam.length - 4} conversas esperando resposta`, 'Abrir as conversas', 0) : '',
+        paraAprovar ? linha('#/caixa', 'enviar', 'laranja', `${paraAprovar} ${paraAprovar === 1 ? 'lead com mensagem para aprovar' : 'leads com mensagem para aprovar'}`, 'Primeiras mensagens e follow-ups que só saem com o seu ok', 0) : '',
+        daMesa ? linha('#/caixa', 'robo', 'laranja', `${daMesa} ${daMesa === 1 ? 'lead chama' : 'leads chamam'} você na Mesa`, 'O agente propôs uma mensagem ou precisa de uma decisão', 0) : '',
+        ...reunHoje.map((a) => {
+          const emp = estado.empresas.find((e) => e.id === a.empresa_id);
+          return `<div class="item clicavel" data-ag="${a.id}"><div class="hora-bloco"><b>${hora(a.inicio)}</b><small>hoje</small></div><div class="grow"><div class="tit ellipsis">${esc(a.titulo)}</div><div class="sub ellipsis">${esc([emp?.nome, a.local].filter(Boolean).join(' · ') || 'Sem local')}</div></div>${icone('chevd')}</div>`;
+        }),
+        atrasadas || deHoje ? linha('#/tarefas', 'checkc', atrasadas ? 'vermelho' : 'violeta', [atrasadas ? `${atrasadas} ${atrasadas === 1 ? 'tarefa atrasada' : 'tarefas atrasadas'}` : '', deHoje ? `${deHoje} para hoje` : ''].filter(Boolean).join(' e '), 'A lista completa está logo abaixo, em Tarefas de hoje', 0) : '',
+      ].filter(Boolean);
+      $('[data-sua-vez]', v).innerHTML = linhas.length ? linhas.join('')
+        : `<div class="pad-cab">${vazio('checkc', 'Nada esperando você agora', 'Quando um lead responder, uma mensagem ficar pronta ou uma tarefa vencer, aparece aqui.')}</div>`;
+    }
+
     // ------------------------------- Tarefas (atrasadas + hoje; se não houver, as 3 próximas)
     const abertas = tarefas.data || [];
-    const h = hojeBahia();
     let doDia = abertas.filter((t) => t.prazo && t.prazo <= h);
     const proximas = !doDia.length;
     if (proximas) doDia = abertas.filter((t) => t.prazo).slice(0, 3);
@@ -117,7 +146,7 @@ export default async function inicio(v) {
     $('[data-oport]', v).innerHTML = (itens.data || []).length ? itens.data.map((i) => `
       <a class="item clicavel" href="#/encontrar/lista/${i.lista_id}"><span class="score sm ${i.prioridade}">${i.score}</span><div class="grow"><div class="tit ellipsis">${esc(i.nome)}</div>
       <div class="sub ellipsis">${esc([i.categoria, i.bairro || i.cidade].filter(Boolean).join(' · '))}${i.site_status === 'sem' ? ' · sem site' : i.site_status === 'fora_do_ar' ? ' · site fora do ar' : ''}</div></div>${i.whatsapp ? `<span class="selo verde">${icone('whatsapp')}</span>` : ''}</a>`).join('')
-      : vazio('radar', 'Nenhuma lista ainda', 'Suba a planilha do Spark ou peça uma farejada ao Claude: os melhores aparecem aqui.', '<a class="btn sm prim" href="#/encontrar">Encontrar clientes</a>');
+      : vazio('radar', 'Nenhuma lista ainda', 'Suba a planilha do Spark ou peça uma farejada ao Claude: os melhores aparecem aqui.', '<a class="btn sm prim" href="#/encontrar">Buscar negócios</a>');
 
     // ------------------------------- Conversas
     const quentes = (conversas.data || []).filter((c) => c.empresa_id).slice(0, 5);
@@ -152,6 +181,6 @@ export default async function inicio(v) {
 
   try { await carregar(); } catch (e) { console.error(e); $('[data-resumo]', v).textContent = 'Parte do painel não carregou. Recarregue a página.'; }
   const recarregar = debounce(() => carregar().catch(console.error), 1200);
-  const tiras = ['empresas', 'agenda', 'atividades', 'whatsapp_conversas', 'financeiro', 'farejador_status', 'listas', 'tarefas'].map((t) => ouvir(t, recarregar));
+  const tiras = ['empresas', 'agenda', 'atividades', 'whatsapp_conversas', 'financeiro', 'farejador_status', 'listas', 'tarefas', 'disparos', 'agentes'].map((t) => ouvir(t, recarregar));
   return () => tiras.forEach((f) => f());
 }

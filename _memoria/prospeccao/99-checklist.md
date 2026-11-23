@@ -65,6 +65,13 @@ Com mais de um lead no dia, olhar as mensagens juntas antes de aprovar:
 - [ ] O revisor não acusou "esqueleto repetido" (ou foi aceito com motivo)
 - [ ] As variantes do mesmo lead são ângulos de verdade diferentes, de serviços diferentes do catálogo
 
+## Parte 6: depois do envio (14/11/2026, caso Michele)
+
+- [ ] Se a mensagem sai de manhã, o PC passa a noite ligado com o Farejador no ar.
+- [ ] No dia seguinte, a abertura está como "entregue" em `whatsapp_mensagens`. Se ficou em "enviada" por mais de 24
+  horas, o número não serve. Use o da ficha do Google.
+- [ ] O que estava agendado saiu de fato. Se voltou a "Para aprovar", pergunte ao Marcelo se ele tirou de propósito.
+
 ## O que registrar
 
 Correção do Marcelo em mensagem (edição no Disparos, comentário no chat) vira linha em

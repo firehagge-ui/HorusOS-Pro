@@ -1,9 +1,8 @@
 ---
 name: carrossel
 description: >
-  Central de post e carrossel do Instagram (e TikTok/LinkedIn): da pauta à peça pronta, com duas
-  aprovações do Marcelo antes do primeiro slide (os temas e o esboço). Lê a pauta que o Mídia
-  pesquisa toda quinta (ou monta uma), faz o esboço de cada post (texto, imagem e layout slide a
+  Central de post e carrossel do Instagram (e TikTok/LinkedIn): da ideia escolhida na /pauta à peça
+  pronta, no jeito da @v4company (molde V4), com o esboço aprovado antes do primeiro slide. Faz o esboço de cada post (texto, imagem e layout slide a
   slide), gera as imagens no ChatGPT, renderiza HTML em PNG via Playwright, roda o checklist e o
   detector, e entrega a legenda. Também estuda post ou reel de referência
   (engenharia reversa de gancho e estrutura). Use quando o Marcelo pedir "carrossel", "post",
@@ -13,23 +12,28 @@ description: >
 
 # /carrossel: da pauta ao post pronto
 
-**Primeiro o esboço, depois o carrossel. Duas aprovações do Marcelo, e nenhum slide nasce antes da segunda
-(28/10/2026):**
+**Desde 13/11/2026 o post da Horus é manual, no chat, e 100% no jeito da @v4company** (Marcelo: "quero que isso a
+partir de agora seja algo manual que eu faça"). A pauta automática de quinta e a montagem pelo Farejador foram
+desligadas; o Farejador só publica o que foi aprovado e agendado. Três paradas, nenhuma a mais:
 
-1. **Temas da semana** (Passo 0): o 📣 Mídia pesquisa sozinho toda **quinta às 8h** e deixa a pauta em
-   `marketing/conteudo/midia/pautas/<segunda>.md`. Mostrar a tabela curta, com a recomendação. Espera o ok, mesmo
-   que as ideias já tenham sido aprovadas numa pauta antiga.
-2. **Esboço de cada post** (Passos 1 a 3): capa, slide a slide com função, texto exato, imagem (print, réplica da
-   tela, obra, diagrama) e layout, mais a referência olhada e o que muda em relação ao post anterior. Espera o ok.
-3. **Slides** (Passos 4 a 9), só com o esboço aprovado.
+1. **Ideia** (`/pauta`): 3 casos reais da semana com capa, números conferidos, capítulos e a lição. Ele escolhe um.
+2. **Esboço** (Passos 1 a 3): texto exato de cada slide, a cena de cada imagem e o fundo
+   (claro, azul, escuro, foto). Espera o ok. Nenhuma imagem nem HTML antes.
+3. **Slides** (Passos 4 a 9): imagens no ChatGPT do Chrome dele, o **molde V4**
+   (`identidade/social/modelo-v4/carrossel.html`, copiar pra pasta do post e trocar texto e imagem), render, checklist,
+   folha. Ele aprova a folha e o post entra agendado no Hounder (`social_posts`, status `aprovado`, `agendado_para`,
+   slides hospedados pelo `hospedar()`), como no "5 chatices" de 13/11.
 
-Origem: em 28/10 o Marcelo reprovou os três posts da semana de 26/10, montados direto a partir de uma pauta
-aprovada duas semanas antes, sem que ele visse texto, imagem nem layout. Em 29/10 ele aprovou o formato da pauta
-nova ("Amei seus temas!!").
+**Imagem e limpeza (Marcelo, 13/11/2026):**
+- Toda imagem do post é **nova, gerada no ChatGPT** pelo Chrome dele, no jeito da @v4company: cena fotográfica do caso,
+  pessoa, objeto 3D da marca. **Nunca reaproveitar imagem de post anterior** nem as vagas do molde.
+- **Publicou, apagou.** Quando o post sai (`social_posts.status` = `publicado` ou `medido`), apague as imagens da pasta
+  dele com `git rm` (img/, instagram/*.png e *.jpg, folha). Ficam `carrossel.html`, `legenda.md`, `esboco.md` e
+  `previa.json`. Nunca antes de publicar: o Farejador publica a partir do arquivo local. Versões que não foram ao ar
+  (v1, v2) também perdem as imagens nesse dia. Primeira limpeza em 13/11: 105 imagens de 6 posts publicados.
 
-**Desde 03/11/2026 o caminho comum é automático:** o Farejador pesquisa a pauta (quinta 8h), o Marcelo aprova os temas e o
-esboço no painel (Instagram › Semana) e o Farejador gera imagens e slides sem sessão aberta. Esta skill fica para o que a
-série automática não faz (print real de tela, diagrama em código, layout novo) e para ajuste fino. Detalhe no `CLAUDE.md` do Hounder.
+Origem das paradas: 28/10 (três posts reprovados montados sem ele ver o texto) e 13/11 (fluxo do OpenSquad estudado:
+`_memoria/conteudo/91-o-que-veio-do-opensquad.md`, seção de 13/11).
 
 **Mapa de tudo que é Instagram** (doutrina, referências, ferramentas, agentes, posts antigos): `_memoria/conteudo/README.md`.
 **Quem faz cada etapa** (Claude, Mídia, Agy, Codex) e as **rotas de imagem e vídeo** (ChatGPT pelo Chrome, pelo Codex
@@ -63,6 +67,10 @@ Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Ori
 **Tema**
 - **O teste é: o Marcelo, como dono de negócio, salvaria isso?** "Eu já sabia" ou "isso eu resolvo sozinho" =
   genérico, não vai (o "5 coisas pra pedir pro ChatGPT" foi reprovado por isso, 15/10).
+- **O que ele elogiou em 13/11:** "Gostei" do "5 chatices" v3 no jeito do @emidioscruz (papel com grão, número grande
+  em serif itálico, slide da frase forte com serif itálico e negrito misturados e rabisco azul, CTA com botão azul "Conta
+  aqui 👇" e "E compartilha com aquele empreendedor..."). E "ficou bastante legal" do molde V4 com os 14 templates: a
+  biblioteca tirada de 35 posts reais, com vaga tracejada onde entra a imagem nova.
 - **O que ele elogiou em 15/10:** "adorei como você montou tudo, tá muito bonito" (as capas com ilustração do
   ChatGPT na mesma conversa, os cartões com print real, o par ✕/✓ com destaque) e "gostei demais" da bio (o recurso
   que quase ninguém usa, com a fonte). Desde 20/10 o visual também reprova quando se repete (ver Visual abaixo).
@@ -74,7 +82,8 @@ Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Ori
   tem que sobreviver na nossa versão.
 - O que ele aprovou: a frase pronta pra uma cena de cliente ("Quanto custa?"), o recurso que quase ninguém usa (a bio
   com 5 links e botão de WhatsApp), o achado de um perfil que bombou refeito pro dono daqui.
-- O que ele não quer: tema de Google repetido, post sobre o método da Horus, isca "comenta PALAVRA" (sem bot de DM).
+- O que ele não quer: tema de Google repetido, post sobre o método da Horus. "Comente PALAVRA" só com entrega concreta
+  e resposta à mão no Direct (é o motor de comentário da V4; decisão pendente do Marcelo desde 13/11, até lá não usar).
 - **Fonte de ideia nova:** os perfis em `identidade/social/referencias/perfis.md` (aqui e na gringa). Antes de propor
   pauta, olhar o que fugiu da média neles.
 
@@ -111,11 +120,18 @@ Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Ori
 
 **Visual (Horus)**
 - 🔴 **Desde 13/11/2026, 100% @v4company** (Marcelo): capa-manchete com palavra-choque condensada e tarja, caso real em
-  capítulos com número e fonte, botão-ponte no pé de todo slide, "o que isso muda no seu negócio", CTA do link da bio.
-  Azul da Horus, nunca o vermelho deles; pessoa real nunca por IA. Estudo: `_memoria/conteudo/referencias/2026-11-13-v4company.md`.
-  Onde as linhas abaixo brigarem com isso, vale a V4.
-- Assina o avatar da Horus, nunca rosto. 1080 × 1440. Formatos que funcionaram: antes/depois de fala (escuro), print
-  de tweet (branco), lista de cartões (claro, borda e sombra deslocada azul).
+  capítulos com número e fonte, **sem a faixa do botão-ponte** (Marcelo, 17/11: "A faixa em baixo sai de todos"), "o que isso muda no seu negócio", CTA do link da bio.
+  Azul da Horus, nunca o vermelho deles; pessoa (inclusive famosa) gerada no ChatGPT vale (13/11), sem fala inventada. Estudo: `_memoria/conteudo/referencias/2026-11-13-v4company.md`.
+- **Desde 17/11 (post da Black Friday, 6 rodadas):** copiar slide por slide da V4 real, com as fontes dela (IBM Plex Sans +
+  League Gothic), partindo do post `marketing/conteudo/midia/2026-11-16/o-cliente-ja-sabe-o-seu-preco/carrossel.html`;
+  gente, marca e objeto que o público conhece (rosto de campanha conferido na fonte, logo de IA, ícone do WhatsApp); título
+  com famoso é a tese, nunca a oferta da marca; arte que ele manda do ChatGPT é especificação, menos o enfeite (arco de
+  luz, sublinhado, ícone decorativo) e o logo inventado. Detalhe em `90-antipadroes.md` e no manual V4 §8.
+  Onde as linhas abaixo brigarem com isso, vale a V4. **Manual completo (35 carrosséis, 6 capas, 11 tipos de miolo,
+  botão-ponte deles, que a Horus não usa, legenda, rodízio): `_memoria/conteudo/referencias/2026-11-13-v4company.md`.** No esboço, escrever
+  "capa = Cx, miolo = ..." e conferir que não repete o post anterior.
+- 1080 × 1440, a partir do **molde V4** (`identidade/social/modelo-v4/carrossel.html`: capas C1, C2, C4, miolo M1 a M11
+  e o CTA). Os formatos de antes de 13/11 (antes/depois de fala, print de tweet, cartões) ficam pra cliente.
 - Capa com ilustração do ChatGPT pelo Chrome, sempre na mesma conversa pra manter o estilo (balão, estrela, etiqueta).
 - Print de verdade quando o post fala de ferramenta.
 - Fundo chapado: **sem brilho azul no canto, sem barra grossa de um lado só, sem brilho colorido**. Destaque é fundo
@@ -126,12 +142,12 @@ Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Ori
   quem não segue. Formato bom não resolve sozinho. Cada post leva junto um jeito de chegar em gente nova (story,
   repost do Antônio e do Marcelo, colaboração, ou o post de contraste que vira anúncio, tarefa de 06/11).
 - A cadência trava na aprovação: post que não foi aprovado até a véspera perde a data (o do ChatGPT perdeu). Avisar o
-  Marcelo na véspera, com a folha, em vez de deixar na tela Semana.
+  Marcelo na véspera, com a folha, em vez de esperar ele procurar.
 
 **Antes de mostrar**
 - Render com `ferramentas/social/bin/render-carrossel.mjs`, folha da série olhada, detector `npx impeccable@4.8.2`
-  (três regras dele não valem pra carrossel, ver `90-antipadroes.md`), checklist, até 5 hashtags.
-- Gravar em `social_posts` como `revisao` e mandar a folha pro Marcelo. Ele aprova na tela Semana.
+  (três regras dele não valem pra carrossel, ver `90-antipadroes.md`), checklist, até 5 hashtags (post da Horus desde 13/11: **nenhuma**, como a V4).
+- Mandar a folha pro Marcelo no chat. Com o ok dele, gravar em `social_posts` como `aprovado` com `agendado_para` (Passo 9).
 
 ## Referências desta skill (abrir no passo que pede)
 
@@ -152,8 +168,9 @@ via `/consultar`. Personas de copy (Ogilvy, Schwartz, Halbert) na prateleira
 
 ## Passo 0: Pauta (nada se monta sem ideia aprovada)
 
-Regra do Marcelo (08/10/2026). **Primeiro, ler a pauta mais nova** em `marketing/conteudo/midia/pautas/`
-(a da rotina de quinta do Mídia; o radar com as folhas fica em `<segunda>-radar/`). Antes de mostrar, atacar a
+Regra do Marcelo (08/10/2026). **Post da Horus: a ideia sai da `/pauta`** (desde 13/11 a rotina de
+quinta está desligada). Se o Marcelo chamou a `/carrossel` direto, rode a `/pauta` primeiro ou use a ideia que ele
+escolheu numa pauta desta semana em `marketing/conteudo/midia/pautas/`. Antes de mostrar, atacar a
 pauta: tema que ele já recusou em pauta antiga, fonte não conferida, dois temas do mesmo assunto, e dar a minha
 recomendação (em 28/10 o Mídia recomendou um tema que estava numa pauta que o Marcelo achou fraca).
 
@@ -169,7 +186,7 @@ no topo do arquivo da pauta (o Mídia só trata como aprovada a pauta sem "ESPER
 
 ## Passo 1: Entender
 
-1. Marca e estilo: Horus parte de `identidade/social/carrossel-referencia.html` e do perfil §8;
+1. Marca e estilo: Horus parte do molde V4 (`identidade/social/modelo-v4/carrossel.html`) e do manual V4;
    cliente com `marca.md` usa a dele; sem estilo definido, `identidade/catalogo-estilos.md`
    (sugerir 1 ou 2 e perguntar). Sempre UM estilo; a marca vence o estilo.
 2. **Formato narrativo** (um dos nove). Se dois servem, o que a marca menos usou nas últimas semanas.
@@ -216,6 +233,10 @@ solta, funciona sozinho como post, e qualquer número dele é real e conferível
 
 **CHECKPOINT (o esboço):** texto completo **e ficha de direção de arte** aprovados antes do visual. Mostrar
 como esboço legível: uma linha por slide com função, texto exato, imagem (de onde vem e por qual rota) e layout.
+**Post da Horus (17/11/2026):** a tabela do esboço leva também, por slide, **qual slide da V4 ele copia** (código e
+número) e **que pessoa, marca ou objeto conhecido aparece** (rosto de campanha conferido na fonte, logo de IA, ícone de
+app). No post da Black Friday o texto foi aprovado no esboço, e as 6 rodadas vieram depois do render: faixa de baixo,
+Terry Crews e Anitta, robôs, a tela do follow-up, o nível de vidro das artes dele. Tudo isso dava pra decidir na tabela.
 Sem esse ok, nada de ChatGPT, HTML ou render. Guardar o esboço aprovado em `<post>/esboco.md`: é ele que guia as
 imagens, os slides e a conferência final (e o Agy, quando ele montar).
 
@@ -234,8 +255,8 @@ imagem (§5 do mesmo arquivo).
   paleta"), sem texto, sem número, nas cores da marca.
 - **Cliente:** imagem vem do Marcelo (ele gera e traz) ou do Chrome dele com o ok dele.
 - **Nunca IA:** gráfico com número (número é desenhado em código a partir da fonte), print de
-  ferramenta ou de conversa (print é print de verdade), rosto, o produto ou o lugar que o cliente
-  vende. Elementos já aprovados ficam em `identidade/social/elementos/` e se reaproveitam.
+  ferramenta ou de conversa (print é print de verdade), rosto de cliente, o produto ou o lugar que o cliente
+  vende. **Post da Horus (13/11):** pessoa, inclusive famosa, gerada no ChatGPT vale, no jeito da V4. Elementos já aprovados ficam em `identidade/social/elementos/` e se reaproveitam.
 
 ### Consistência entre slides (a trava irmã da trava de CSS)
 
@@ -319,7 +340,7 @@ Reportar com número e pendência, nunca "está pronto":
 ## Passo 8: Legenda (sempre, em `legenda.md`)
 
 Primeiros 125 caracteres funcionam sozinhos e repetem o gancho com a palavra que a pessoa
-buscaria; contexto curto; o valor; **um** CTA que cita o conteúdo; **até 5 hashtags**
+buscaria; contexto curto; o valor; **um** CTA que cita o conteúdo; **até 5 hashtags** (Horus: nenhuma, e a legenda segue o §5 do manual V4)
 específicas no fim (limite do Instagram desde dez/2025). Carrossel aceita legenda curta; teto
 2.200 caracteres. Sem link, sem travessão, sem isca ("comenta SIM").
 
@@ -330,9 +351,10 @@ marketing/conteudo/<pasta>/            Horus: marketing/conteudo/midia/<semana>/
   carrossel.html   legenda.md   img/ (imagens e elementos)
   instagram/slide-NN.png + .jpg   previa.json (miniaturas)
 ```
-- **Horus:** gravar em `social_posts` (marca `horus`, status `revisao`, pasta, slides, prévia,
-  legenda, data) pra aparecer na tela Semana do Hounder; o Marcelo aprova e a rotina `publicar`
-  do Farejador posta. Nunca marcar `aprovado` sem o Marcelo.
+- **Horus:** o Marcelo aprova a folha no chat; só então rodar `node ferramentas/social/bin/agendar-post.mjs <pasta> "<título>"
+  AAAA-MM-DDTHH:MM` (hora da Bahia; hospeda, confere cada URL e grava). Ele grava em `social_posts` (marca `horus`, status `aprovado`,
+  `agendado_para`, pasta, slides hospedados pelo `hospedar()`, prévia, legenda). A rotina `publicar` do Farejador posta
+  na hora marcada. Nunca marcar `aprovado` sem o ok dele.
 - **Cliente:** entregar a pasta e a folha de prévia; publicação conforme o combinado com ele.
 - Mandar a folha de prévia pro Marcelo (`SendUserFile`).
 
@@ -354,8 +376,8 @@ que funcionou fica de 7 a 10 posts antes de trocar.
 - Todo número com fonte conferível no slide; exemplo marcado "exemplo"; nada inventado
 - Slide 1 é promessa com ponta solta; melhor ponto cedo; nunca encher slide
 - Piso de 34px no corpo, nada de leitura abaixo de 24px
-- Imagem de IA só em ilustração e elemento; nunca gráfico com número, print, rosto ou o que o cliente vende
+- Imagem de IA só em ilustração, elemento e (post da Horus, 13/11) pessoa; nunca gráfico com número, print, rosto de cliente ou o que o cliente vende
 - Renderizar e olhar o slide 1 antes do lote; folha da série antes de mostrar
 - Checklist + detector antes de dizer que está pronto
-- Até 5 hashtags; legenda sem link e sem travessão
+- Até 5 hashtags (Horus: nenhuma); legenda sem link e sem travessão
 - Correção do Marcelo vira linha em `_memoria/conteudo/90-antipadroes.md` com o porquê

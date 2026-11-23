@@ -13,13 +13,13 @@ Para os posts **da Horus**, o catálogo de linguagens do §4 sai e vale **um sis
 em `referencias/2026-11-13-v4company.md`. Em resumo:
 - capa-manchete com palavra-choque gigante condensada e tarja azul;
 - caso real em capítulos, um fato com número e fonte por slide;
-- botão-ponte azul no pé de todo slide;
+- sem botão-ponte no pé (Marcelo, 17/11/2026: "A faixa em baixo sai de todos");
 - "O que isso muda no seu negócio" no penúltimo;
 - CTA do link da bio no último.
 
 Os fundos se alternam (claro, azul chapado, escuro, foto) e cada slide leva prova visual e uma anotação feita à mão. A
-moldura é fixa e o mundo muda com o caso de cada post. **Cor da Horus, nunca o vermelho deles. Pessoa real nunca feita
-por IA.** Cliente continua com o `marca.md` dele e com este arquivo a partir do §1.
+moldura é fixa e o mundo muda com o caso de cada post. **Cor da Horus, nunca o vermelho deles. Pessoa (inclusive famosa) feita
+no ChatGPT vale, decisão do Marcelo em 13/11; o texto só traz fato conferido e nunca põe fala inventada na boca de ninguém.** Cliente continua com o `marca.md` dele e com este arquivo a partir do §1.
 
 ## 1. Moldura fixa, mundo variável
 
@@ -84,7 +84,8 @@ posts seguidos.
 | **Enciclopédia** (um autor ou item por slide, texto denso) | conteúdo pra salvar e debater | @psi.entre.mentes (3.132 curtidas, 74 comentários) | denso só quando o público quer estudar |
 
 Fica fora da casa: **frame de filme ou desenho** (Aranhaverso na Barini, direito autoral de terceiro) e
-**isca "comenta PALAVRA"** (gerou os 1.050 comentários do Gerson; a casa não tem bot de DM).
+**isca "comenta PALAVRA"** (gerou os 1.050 comentários do Gerson; a casa não tem bot de DM). Desde 13/11 está proposta
+de novo, com entrega concreta e resposta à mão no Direct (motor de comentário da V4); decisão pendente do Marcelo.
 
 ## 5. Texto por slide (o que foi medido nas referências)
 
