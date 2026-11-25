@@ -182,6 +182,24 @@ de mostrar, procurando foto repetida.** Reels sem gravar: foto num quadro 4:5 co
 nenhuma foto é ampliada além do que aguenta (`clientes/_prototipos/debora-reis/instagram/posts/2026-11-semana-gratis/`).
 → *Origem: Marcelo, 18/11/2026.*
 
+**Foto que não se entende de relance não entra em post de salvar.** Na série "Estantes" da Débora, o Marcelo só reconheceu
+estante no slide das prateleiras de CD. A marcenaria vista de lado e o gato em cima de um móvel pedem que a pessoa olhe um
+tempo até entender. Num post de salvar, quem rola o feed não para para decifrar. Muda: **na série por ambiente, cada foto
+mostra o ambiente de frente e por inteiro; bicho, detalhe e ângulo de lado vão para outro molde.** Se o acervo não tem 3
+projetos com o ambiente claro, a série espera.
+→ *Origem: Marcelo, 23/11/2026.*
+
+**Frase do cliente que só se entende com a pergunta ao lado.** "Não. Porque eu nunca projetei a mesma casa duas vezes"
+dependia de lembrar a capa. Ele pediu "Eu nunca enjoo, porque eu nunca projetei...". Muda: **cada slide se lê sozinho; a
+resposta repete o verbo da pergunta.** Fortificar a fala do cliente pode (integridade), mudar o sentido não.
+→ *Origem: Marcelo, 23/11/2026.*
+
+**Do ChatGPT vem o desenho, não a tipografia.** Ele mandou passar os moldes pelo ChatGPT para deixar bonitos e montar por
+cima, mas depois pediu "deixe as fontes como estavam antes". Muda: **da imagem do ChatGPT se aproveitam a composição, as
+faixas e a hierarquia; fonte, tamanho e peso continuam os da marca do cliente.** As fotos são sempre as reais: o ChatGPT
+redesenha as fotos quando refaz a imagem.
+→ *Origem: Marcelo, 23/11/2026, moldes da Débora.*
+
 **Post sem gente e sem marca que o público conhece.** Na v2 do post da Black Friday, a capa era uma etiqueta e o slide 6 uma
 cliente genérica. Ele pediu o Terry Crews (rosto da Shopee), a Anitta (rosto da Black Friday do Mercado Livre), robôs com
 as marcas do Claude, do ChatGPT e do Gemini e o sistema da Horus mandando a mensagem: "Gosto de poder usar coisas, pessoas

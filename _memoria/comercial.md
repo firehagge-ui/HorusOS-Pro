@@ -249,6 +249,14 @@ reunião. Régua:
   preço se apresenta lado a lado, em reais: quanto ele paga, quanto sai do bolso do cliente, quantos atendimentos
   empatam, quanto a Horus recebe**; uma decisão por pergunta quando ele não pediu o pacote.
 - O que funcionou: a conta da cadeira (atendimentos a mais por dia) fez a escolha da opção A sair em uma resposta.
+- **23/11/2026 · reunião sozinho e o pedido que a casa nunca fez.** O Marcelo vai fazer as reuniões sem o Antônio e
+  disse que fica inseguro. Muda:
+  - **Toda reunião marcada ganha, antes, a folha de uma página:** quem é, três perguntas, o que oferecer, o preço já
+    decidido por ele e o que dizer se o cliente pedir algo que a casa não faz. Depois da reunião, ele conta em três
+    linhas como foi, e a lição entra aqui.
+  - **Pedido que a casa nunca entregou não se responde com "não faço".** A resposta honesta e ousada é "pra cliente eu
+    ainda não fiz; faço o primeiro, com preço de estreia". Nunca dizer que já fez. O preço de estreia é decisão dele,
+    caso a caso. Origem: Wagner Antunes (23/11) pediu rede social e ouviu "post eu não faço".
 
 ## Mostrar antes de vender: as demos (Marcelo, 13/10/2026)
 

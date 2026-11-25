@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Molde pergunta de cliente · Você não enjoa?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600&family=La+Belle+Aurore&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,401,500,501,700,701&display=swap">
+<style>
+  /* Molde "pergunta de cliente" (gancho da @domaarquitetura): a pergunta em letra de mão na capa,
+     a resposta dela em poucos slides, foto de projeto ao fundo, pedido de comentário. Texto do post DZ0TJl3Rkch. */
+  :root { --cal:#F4E9DC; --tinta:#2A211B; --marrom:#8E5A33; --vermelho:#9E3326; --claro:#FBF5EE; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ccc; font-family:"Archivo",Arial,sans-serif; color:var(--tinta); }
+  .slide { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--cal); margin:0 0 40px; }
+  img.foto { position:absolute; display:block; object-fit:cover; }
+  .cheia { inset:0; width:100%; height:100%; }
+  .veu { position:absolute; inset:0; background:linear-gradient(180deg, rgba(28,20,13,.70) 0%, rgba(28,20,13,.25) 55%, rgba(28,20,13,0) 75%); }
+  .capa .txt { position:absolute; left:88px; right:88px; top:120px; color:var(--claro); }
+  .capa .antes { font-size:30px; letter-spacing:.14em; text-transform:uppercase; }
+  .capa .mao { font-family:"La Belle Aurore",cursive; font-size:150px; line-height:1.05; margin-top:30px; }
+  .resp { position:absolute; inset:0; padding:0 96px; display:flex; flex-direction:column; justify-content:center; }
+  .resp h2 { font-family:"Boska",Georgia,serif; font-weight:500; font-size:130px; line-height:1.02; color:var(--vermelho); }
+  .resp p { font-family:"Boska",Georgia,serif; font-weight:500; font-size:72px; line-height:1.12; margin-top:44px; }
+  .resp p em { font-style:italic; color:var(--marrom); }
+  .alto { top:0; left:0; width:1080px; height:860px; }
+  .faixa { position:absolute; left:0; right:0; top:860px; bottom:0; padding:70px 96px 0; }
+  .faixa p { font-size:40px; line-height:1.4; }
+  .cta { background:var(--vermelho); color:var(--claro); }
+  .cta .meio { position:absolute; left:96px; right:96px; top:0; bottom:300px; display:flex; flex-direction:column; justify-content:center; }
+  .cta h2 { font-family:"Boska",Georgia,serif; font-weight:500; font-size:84px; line-height:1.1; }
+  .cta .ass { position:absolute; left:96px; right:96px; bottom:110px; border-top:1.5px solid rgba(251,245,238,.45); padding-top:40px; }
+  .cta .ass b { display:block; font-family:"Boska",Georgia,serif; font-weight:500; font-size:54px; }
+  .cta .ass span { display:block; margin-top:14px; font-size:24px; letter-spacing:.1em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+
+<section class="slide capa">
+  <img class="foto cheia" src="img/sala-vermelha.jpg" alt="" style="object-position:55% 50%">
+  <div class="veu"></div>
+  <div class="txt">
+    <p class="antes">A pergunta que sempre me fazem</p>
+    <p class="mao">Você não enjoa?</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="resp">
+    <h2>Eu nunca enjoo.</h2>
+    <p>Porque eu nunca projetei <em>a mesma casa duas vezes.</em></p>
+  </div>
+</section>
+
+<section class="slide">
+  <img class="foto alto" src="img/aconchego.jpg" alt="" style="object-position:50% 45%">
+  <div class="faixa">
+    <p>Quando me formei, em 2004, eu imaginava que minha profissão seria feita de projetos. Com o tempo descobri que ela é feita de encontros.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <img class="foto alto" src="img/debora.jpg" alt="" style="object-position:50% 30%">
+  <div class="faixa">
+    <p>Depois de mais de duas décadas, continuo desenhando casas. Mas, principalmente, continuo aprendendo sobre pessoas.</p>
+  </div>
+</section>
+
+<section class="slide cta">
+  <div class="meio"><h2>E você, o que sempre quis perguntar a uma arquiteta? Conta aqui.</h2></div>
+  <div class="ass"><b>Débora Reis</b><span>Arquiteta de interiores · CAU [FALTA] · Salvador</span></div>
+</section>
+
+</body>
+</html>

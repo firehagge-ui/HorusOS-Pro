@@ -26,6 +26,20 @@ decisão de teste em vigor (`40-testes.md`) > doutrina antiga (`_conhecimento/ne
 3. Lead nomeado: puxe a ficha (`mcp__hound-dog__hd_empresa`). Leia o `whatsapp_ultimas` e o último rascunho antes de
    escrever. Se houver pasta do cliente, o `CLAUDE.md` de lá vence o genérico.
 
+## 1b. O jeito de responder lead desde 23/11/2026 (vem antes dos modos)
+
+Marcelo, 23/11: "fico inseguro de mandar algo e não for a melhor resposta... acabo demorando muito pra responder" e "eu
+pedir uma mensagem pra você várias vezes" (Wagner Antunes, 23/11: seis versões, e a que saiu era quase a dele).
+
+1. **Ele escreve primeiro**, do jeito dele, ou grava áudio, em até 1 hora depois que o lead falou.
+2. **Eu olho uma vez e aponto no máximo três coisas:** fato errado, risco (compliance, preço fora do combinado,
+   promessa) e oportunidade que ficou na mesa. Nada a apontar: respondo "manda".
+3. **Versão inteira minha só se ele pedir.** Pediu: uma mensagem só, já na voz dele (`exemplos.md`), sem variações.
+4. Nesse modo, sem quadro da pesquisa e sem nota de 50, a não ser que ele peça. Hounder continua: a versão enviada vai
+   pra ficha.
+5. **Áudio com quem já respondeu vale** e é o que ele quer treinar. A regra 12 da pesquisa ("sem áudio") é da primeira
+   mensagem fria.
+
 ## 2. Escolha o modo
 
 | Modo | Quando | Abra |

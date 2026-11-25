@@ -21,10 +21,11 @@ agendado no Hounder → o Farejador publica pela API → as imagens saem do repo
 | `20-direcao-de-arte.md` | Moldura fixa e mundo variável, a imagem que mostra a ideia, catálogo de linguagens, ficha de direção de arte (23/10) |
 | `25-imagem-no-chatgpt.md` | Plano antes, projeto com Fontes, slide âncora, lista de preservação, limites (23/10) |
 | `30-quem-faz-o-que.md` | O fluxo, Claude × Mídia × Agy × Codex, rotas de imagem, vídeo no Google Flow, o teste do Agy (29/10) |
+| `40-biblioteca-de-modelos.md` | Modelos de carrossel por nicho, reaproveitáveis (23/11): o que é um modelo, como nasce de cada post aprovado, a aba Modelos no Estúdio do Hounder e quando ela entra |
 | `90-antipadroes.md` | Cada correção do Marcelo, com o porquê. Cresce a cada reprovação |
 | `91-o-que-veio-do-opensquad.md` | O que veio do opensquad e o que foi recusado (03/08) |
 | `99-checklist.md` | A porta antes de entregar: vetos e rubrica |
-| `referencias/` | Estudos de contas reais com folhas e números (`2026-10-23-estudo.md`) |
+| `referencias/` | Estudos de contas reais com folhas e números (`2026-10-23-estudo.md`), o manual da V4 (13/11) e o **nível de arte dos posts da Horus** (`2026-11-23-pinterest-nivel-de-arte.md`: pôster com metáfora, capas P1 a P6, sistema "Azul no escuro") |
 
 ## 2. Skills
 
@@ -43,6 +44,7 @@ agendado no Hounder → o Farejador publica pela API → as imagens saem do repo
 | `referencias/perfis.md` | Os perfis de referência dele (e os de apoio achados em 23/10) |
 | `referencias/2026-10-10-valerio.md`, `2026-10-10-brun0gpt.md`, `2026-10-15-brunofraga/` | Estudos de perfil |
 | `modelo-v4/carrossel.html` | O molde V4 dos carrosséis da Horus desde 13/11 (14 templates); `carrossel-referencia.html` é o de antes |
+| `chatgpt-projeto-horus.md` | As instruções do projeto "Horus Instagram" no ChatGPT, com os seis painéis de 23/11 nas Fontes |
 | `elementos/` | Elementos visuais aprovados, reaproveitáveis |
 | `auditoria-2026-09-27.md` | A auditoria inicial do perfil |
 
@@ -77,3 +79,9 @@ agendado no Hounder → o Farejador publica pela API → as imagens saem do repo
 `feedback_pauta-antes-do-post`, `feedback_post-nunca-repete-visual`, `feedback_instagram-sempre-playwright`,
 `reference_instagram-fotos-embed`, `reference_chatgpt-imagem-pelo-chrome`, `project_agente-social`,
 `project_conteudo-horus-outubro`, `project_agy-agente`, `reference_google-flow`.
+
+## 8. Vender post para cliente (preço e escopo)
+
+Antes de orçar post, carrossel ou Reels para cliente, ler `_conhecimento/network/social-media-carrossel-e-ia.md`
+(23/11/2026): como a rede empacota (setup de 6 a 9 posts vem antes do mensal), as faixas de preço, o escopo em contrato e
+onde a casa diverge. Desde 24/11 a casa não vende post mensal; volta só com o tempo por post medido.

@@ -108,3 +108,24 @@ ProfessionalService na home. A ficha foi arrumada em 10/11 (§2).
 - **Fora:** página por bairro sem projeto ("arquiteta na Pituba" vazia). O Google trata como página de porta e
   rebaixa o site inteiro. Bairro entra pela página do projeto que ela fez lá.
 - **Reaproveitar:** cada carrossel educativo vira uma página de dúvida no site e a publicação da semana na ficha.
+
+## 8. Medição de 24/11 (Desempenho da ficha, lido no Chrome do Marcelo)
+
+| Número | 10/11 (marco zero) | 24/11 |
+|---|---|---|
+| Interações (jun a nov) | 244 | **277** |
+| Pedidos de rota | não aberto na época | **274** |
+| Cliques no site | 0 (a ficha não tinha site) | **3**, todos em novembro |
+| Chamadas | 0 | **0** |
+| Cliques no chat do WhatsApp | 0 | **0** |
+| Avaliações | 4 em 10/11, 13 em 11/11 | **13, nota 5,0** |
+
+- **O que o número diz:** quase toda interação é pedido de rota (274 de 277). Hipótese, não fato: boa parte é gente indo ao
+  coworking da Rua Aracaju, 34, que três outros escritórios usam. Interação não é cliente. Nas mensagens a ela, não citar
+  "277 interações".
+- **O que mexeu depois de 10/11:** o site entrou na ficha e já teve 3 cliques. As avaliações pararam em 13 desde 11/11.
+- **Busca do nome (Chrome do Marcelo, 24/11):** o site é o primeiro resultado da web, com o título novo. Em 12/11 era o 6º
+  (Firecrawl, outro método). Facebook, LinkedIn, @arquideborareis e o Wix antigo ainda aparecem na primeira página.
+- **Não aberto:** visualizações e termos de busca (a tela do Desempenho de hoje só mostra interações). Para comparar com o
+  392 do marco zero, achar de onde ele veio na próxima medição (10/12).
+- **Decisão pendente do Marcelo:** perguntar à Débora se ela recebe cliente no endereço (tarefa no Hounder, prazo 27/11).

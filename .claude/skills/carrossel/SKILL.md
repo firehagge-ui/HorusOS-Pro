@@ -130,6 +130,13 @@ Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Ori
   Onde as linhas abaixo brigarem com isso, vale a V4. **Manual completo (35 carrosséis, 6 capas, 11 tipos de miolo,
   botão-ponte deles, que a Horus não usa, legenda, rodízio): `_memoria/conteudo/referencias/2026-11-13-v4company.md`.** No esboço, escrever
   "capa = Cx, miolo = ..." e conferir que não repete o post anterior.
+- 🔴 **Desde 23/11/2026, o nível de arte dos seis painéis do Pinterest** (Marcelo: "quero que tenha esse nível de arte,
+  esse nível de beleza"): a reportagem da V4 fica, a arte vira pôster com metáfora. Um objeto que mostra a ideia sem
+  legenda, título em três camadas com uma palavra em serif itálico, o objeto tocando o título, luz de cinema azul. O
+  esboço escreve **"capa = P_ sobre C_"**, a metáfora da capa e qual jeito de tocar o título (objeto na frente, texto no
+  objeto, palavra que sangra, palavra-fantasma). Capa inteira no ChatGPT, dentro do projeto "Horus Instagram"; miolo
+  híbrido. Manual: `_memoria/conteudo/referencias/2026-11-23-pinterest-nivel-de-arte.md`; prompt:
+  `_memoria/conteudo/25-imagem-no-chatgpt.md` ("Capa-pôster"). Decisões ainda abertas no §9 do manual.
 - 1080 × 1440, a partir do **molde V4** (`identidade/social/modelo-v4/carrossel.html`: capas C1, C2, C4, miolo M1 a M11
   e o CTA). Os formatos de antes de 13/11 (antes/depois de fala, print de tweet, cartões) ficam pra cliente.
 - Capa com ilustração do ChatGPT pelo Chrome, sempre na mesma conversa pra manter o estilo (balão, estrela, etiqueta).

@@ -47,6 +47,23 @@ crônica absorve R$ 4.000 a 15.000+; negócio local pequeno fecha entre R$ 600 e
    quem cancela, corta respeito). O que a casa aproveita é a parte boa, **indicação como contrapartida
    escrita** (já é a "condição de primeiro caso"), sem o relógio de "só hoje".
 
+## 23/11/2026 · profissional de ticket alto que quer parceiro contínuo (oráculo do ChatGPT)
+
+O caso foi o do Wagner Antunes, arquiteto. Confiança: **BAIXA a MÉDIA**, porque é uma resposta do ChatGPT e não um
+relato da rede.
+- **O que confirmou:** setup + mensalidade, três pacotes com o do meio recomendado, e a verba de anúncio paga pelo
+  cliente direto à plataforma.
+- **As faixas para arquiteto:**
+  - Essencial: setup de R$ 2.500 a 3.000 e mensalidade de R$ 350 a 500.
+  - Captação: setup de R$ 3.500 a 5.000 e mensalidade de R$ 1.000 a 1.500, por 6 meses.
+  - Completo: setup de R$ 6.000 a 8.000 e mensalidade de R$ 2.000 a 2.500.
+- **Contrato:** escopo da mensalidade escrito ("não vira funcionário faz-tudo"), 2 rodadas de ajuste no setup, aviso
+  de 30 dias e assinatura pelo Gov.br, D4Sign ou ZapSign.
+- **O que a casa não usou:** as mensagens prontas, que são longas, elogiosas e com promessa ("sei exatamente como
+  resolver"), e o mínimo de 6 meses sem case.
+
+Como ficou para o Wagner: `clientes/_prototipos/wagner-antunes/PROPOSTA.md`.
+
 ## O que muda para a Horus
 
 - O **Site + Google a R$ 1.500** fica no **piso** da faixa da rede (R$ 1.500 a 2.650). Cabe subir.

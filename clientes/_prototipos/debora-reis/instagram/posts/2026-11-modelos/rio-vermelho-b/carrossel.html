@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rio Vermelho, modelo B · Débora Reis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,401,500,501,700,701&display=swap">
+<style>
+  /* Modelo B do Marcelo (23/11): capa com a foto inteira e o título em caixa alta por cima,
+     miolo com a faixa clara embaixo, frase com o detalhe do aparador, fecho em terracota. */
+  :root { --cal:#F6E6D6; --tinta:#2B2420; --laranja:#C8743F; --terra:#7E3E1D; --cal-cta:#F6E6D6; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ccc; font-family:"Archivo",Arial,sans-serif; color:var(--tinta); }
+  .slide { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--cal); margin:0 0 40px; }
+  img.foto { position:absolute; display:block; object-fit:cover; }
+  .tr { display:block; width:96px; height:5px; background:var(--laranja); }
+
+  /* capa */
+  .capa img.foto { inset:0; width:100%; height:100%; }
+  .capa .veu { position:absolute; inset:0; background:linear-gradient(90deg, rgba(38,28,18,.80) 0%, rgba(38,28,18,.55) 42%, rgba(38,28,18,0) 70%); }
+  .capa .txt { position:absolute; left:88px; top:110px; width:640px; color:#FBF3EA; }
+  .capa h1 { font-family:"Boska",Georgia,serif; font-weight:700; font-size:104px; line-height:1; text-transform:uppercase; letter-spacing:.005em; }
+  .capa .tr { margin:44px 0 40px; }
+  .capa .sub { font-size:38px; line-height:1.34; max-width:470px; }
+
+  /* miolo: foto em cima, faixa clara embaixo com título em serifa caixa alta */
+  .miolo img.foto { top:0; left:0; width:1080px; height:880px; }
+  .faixa { position:absolute; left:0; right:0; top:880px; bottom:0; background:var(--cal); padding:76px 96px 0; }
+  .faixa h2 { font-family:"Boska",Georgia,serif; font-weight:700; font-size:80px; line-height:1; text-transform:uppercase; }
+  .faixa .tr { margin:30px 0 34px; }
+  .faixa p { font-size:38px; line-height:1.38; max-width:880px; }
+
+  /* frase com o detalhe embaixo */
+  .frase .topo { position:absolute; left:0; right:0; top:0; height:790px; background:var(--cal); padding:110px 96px 0; border-bottom-right-radius:64px; z-index:1; }
+  .frase blockquote { font-family:"Boska",Georgia,serif; font-weight:700; font-size:100px; line-height:1.02; }
+  .frase .tr { margin:44px 0 40px; }
+  .frase p { font-size:38px; line-height:1.4; max-width:800px; }
+  .frase img.foto { left:0; bottom:0; width:1080px; height:620px; }
+
+  /* CTA */
+  .cta { background:var(--terra); color:var(--cal-cta); }
+  .cta .meio { position:absolute; left:96px; right:96px; top:0; bottom:360px; display:flex; flex-direction:column; justify-content:center; }
+  .cta h2 { font-family:"Boska",Georgia,serif; font-weight:700; font-size:96px; line-height:1.06; }
+  .cta .nome { position:absolute; left:96px; right:96px; bottom:120px; border-top:1.5px solid rgba(246,230,214,.5); padding-top:44px; }
+  .cta .nome b { display:block; font-family:"Boska",Georgia,serif; font-weight:500; font-size:56px; }
+  .cta .nome span { display:block; margin-top:18px; font-size:25px; letter-spacing:.1em; text-transform:uppercase; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa -->
+<section class="slide capa">
+  <img class="foto" src="img/capa.jpg" alt="">
+  <div class="veu"></div>
+  <div class="txt">
+    <h1>Piso, cor, marcenaria e luz</h1>
+    <span class="tr"></span>
+    <p class="sub">O que mudou neste apartamento no Rio Vermelho</p>
+  </div>
+</section>
+
+<!-- 2 · piso e cor -->
+<section class="slide miolo">
+  <img class="foto" src="img/piso-cor.jpg" alt="">
+  <div class="faixa">
+    <h2>Piso e cor</h2>
+    <span class="tr"></span>
+    <p>Trocamos o piso existente e as cores do apartamento.</p>
+  </div>
+</section>
+
+<!-- 3 · marcenaria -->
+<section class="slide miolo">
+  <img class="foto" src="img/marcenaria.jpg" alt="">
+  <div class="faixa">
+    <h2>Marcenaria</h2>
+    <span class="tr"></span>
+    <p>Fizemos uma marcenaria personalizada para atender às necessidades das moradoras.</p>
+  </div>
+</section>
+
+<!-- 4 · luz -->
+<section class="slide miolo">
+  <img class="foto" src="img/luz.jpg" alt="">
+  <div class="faixa">
+    <h2>Luz</h2>
+    <span class="tr"></span>
+    <p>A iluminação também foi toda nova. Lâmpadas com temperatura de cor mais baixa criam uma atmosfera mais intimista e valorizam os itens de decoração.</p>
+  </div>
+</section>
+
+<!-- 5 · a frase forte -->
+<section class="slide frase">
+  <div class="topo">
+    <blockquote>Personalidade não precisa pedir licença.</blockquote>
+    <span class="tr"></span>
+    <p>O vermelho aparece, mas o conjunto continua elegante.</p>
+  </div>
+  <img class="foto" src="img/detalhe.jpg" alt="">
+</section>
+
+<!-- 6 · CTA -->
+<section class="slide cta">
+  <div class="meio">
+    <h2>Salva este post pra quando for reformar a sua casa.</h2>
+  </div>
+  <div class="nome">
+    <b>Débora Reis</b>
+    <span>Arquiteta de interiores · Rio Vermelho, Salvador<br>CAU [FALTA: número do CAU]</span>
+  </div>
+</section>
+
+</body>
+</html>

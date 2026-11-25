@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Molde série por ambiente · Estantes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,401,500,501,700,701&display=swap">
+<style>
+  /* Molde "série por ambiente" (jeito da @laisgalvaoarq): título fino em caixa alta sobre a foto,
+     uma foto por slide com o nome do projeto, frase dela, pedido de salvar. Exemplo com as fotos que já temos. */
+  :root { --cal:#F4E9DC; --tinta:#2A211B; --marrom:#8E5A33; --linha:#9A6C47; --cta:#5F3D22; --cta-2:#442915; --claro:#FBF5EE; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ccc; font-family:"Archivo",Arial,sans-serif; color:var(--tinta); }
+  .slide { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--cal); margin:0 0 40px; }
+  img.foto { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; }
+  .veu-topo { position:absolute; left:0; right:0; top:0; height:400px; background:rgba(95,61,34,.94); }
+  .veu-pe { position:absolute; left:0; right:0; bottom:0; height:380px; background:linear-gradient(0deg, rgba(40,26,15,.80), rgba(40,26,15,0)); }
+  .capa .veu-pe { height:150px; background:rgba(95,61,34,.94); }
+  .capa .titulo { position:absolute; left:0; right:0; top:96px; text-align:center; color:var(--claro); }
+  .capa h1 { font-family:"Boska",Georgia,serif; font-weight:500; font-size:128px; line-height:1; letter-spacing:.18em; text-transform:uppercase; }
+  .capa .fio { display:none; }
+  .capa .sub { margin-top:34px; font-size:28px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; }
+  .pe { position:absolute; left:0; right:0; bottom:56px; text-align:center; color:var(--claro); font-size:24px; letter-spacing:.16em; text-transform:uppercase; }
+  .nome { position:absolute; left:72px; right:72px; bottom:72px; color:var(--claro); }
+  .nome .n { font-family:"Boska",Georgia,serif; font-weight:500; font-size:60px; line-height:1.05; }
+  .nome .l { margin-top:16px; font-size:24px; letter-spacing:.16em; text-transform:uppercase; }
+  .frase { position:absolute; inset:0; padding:0 96px; display:flex; flex-direction:column; justify-content:center; }
+  .frase p.r { font-size:24px; letter-spacing:.22em; text-transform:uppercase; color:var(--marrom); font-weight:600; }
+  .frase .fio2 { width:80px; height:3px; background:var(--linha); margin:34px 0 52px; }
+  .frase blockquote { font-family:"Boska",Georgia,serif; font-weight:500; font-size:84px; line-height:1.1; }
+  .frase blockquote em { font-style:italic; color:var(--marrom); }
+  .cta { background:linear-gradient(150deg, var(--cta), var(--cta-2)); color:#F3E6D6; }
+  .cta .meio { position:absolute; left:96px; right:96px; top:0; bottom:300px; display:flex; flex-direction:column; justify-content:center; }
+  .cta h2 { font-family:"Boska",Georgia,serif; font-weight:500; font-size:88px; line-height:1.1; }
+  .cta h2 em { font-style:italic; font-weight:700; }
+  .cta .ass { position:absolute; left:96px; right:96px; bottom:110px; border-top:1.5px solid rgba(243,230,214,.45); padding-top:40px; }
+  .cta .ass b { display:block; font-family:"Boska",Georgia,serif; font-weight:500; font-size:54px; }
+  .cta .ass span { display:block; margin-top:14px; font-size:24px; letter-spacing:.1em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+
+<section class="slide capa">
+  <img class="foto" src="img/livros.jpg" alt="">
+  <div class="veu-topo"></div>
+  <div class="titulo">
+    <h1>Estantes</h1>
+    <div class="fio"></div>
+    <p class="sub">Post pra salvar</p>
+  </div>
+  <div class="veu-pe"></div>
+  <p class="pe">por Débora Reis Arquitetura</p>
+</section>
+
+<section class="slide">
+  <div class="frase">
+    <p class="r">Estantes</p>
+    <div class="fio2"></div>
+    <blockquote>Uma estante bem planejada não organiza apenas objetos. <em>Ela valoriza histórias.</em></blockquote>
+  </div>
+</section>
+
+<section class="slide">
+  <img class="foto" src="img/alma-brasileira.jpg" alt="" style="object-position:50% 40%">
+  <div class="veu-pe"></div>
+  <div class="nome"><p class="n">Vinil, CDs e livros</p><p class="l">Apartamento Graça</p></div>
+</section>
+
+<section class="slide">
+  <img class="foto" src="img/artesanato.jpg" alt="" style="object-position:50% 30%">
+  <div class="veu-pe"></div>
+  <div class="nome"><p class="n">Prateleiras para as peças feitas à mão</p><p class="l">Apartamento Graça</p></div>
+</section>
+
+<section class="slide">
+  <img class="foto" src="img/azul-madeira.jpg" alt="">
+  <div class="veu-pe"></div>
+  <div class="nome"><p class="n">Azul e madeira</p><p class="l">Apartamento Graça</p></div>
+</section>
+
+<section class="slide cta">
+  <div class="meio"><h2>Salva pra quando for <em>planejar a sua estante.</em></h2></div>
+  <div class="ass"><b>Débora Reis</b><span>Arquiteta de interiores · CAU [FALTA] · Salvador</span></div>
+</section>
+
+</body>
+</html>

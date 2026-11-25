@@ -21,6 +21,13 @@ Os fundos se alternam (claro, azul chapado, escuro, foto) e cada slide leva prov
 moldura é fixa e o mundo muda com o caso de cada post. **Cor da Horus, nunca o vermelho deles. Pessoa (inclusive famosa) feita
 no ChatGPT vale, decisão do Marcelo em 13/11; o texto só traz fato conferido e nunca põe fala inventada na boca de ninguém.** Cliente continua com o `marca.md` dele e com este arquivo a partir do §1.
 
+**Desde 23/11/2026, a arte sobe de nível** (Marcelo, com seis painéis do Pinterest: "quero que tenha esse nível de
+arte, esse nível de beleza"). A estrutura de reportagem da V4 fica; a imagem deixa de ser adesivo ao lado do texto e
+vira **pôster com metáfora**: um objeto que mostra a ideia sem legenda, título em três camadas (chamada, palavra-herói,
+complemento) com uma palavra em serif itálico, o objeto tocando o título, luz de cinema numa cor só. Capas P1 a P6, miolo
+Ma a Mf, o sistema proposto e as decisões pendentes: `referencias/2026-11-23-pinterest-nivel-de-arte.md`. Geração:
+`25-imagem-no-chatgpt.md`, seção "Capa-pôster".
+
 ## 1. Moldura fixa, mundo variável
 
 A consistência mora na **moldura**: o que está igual em todo slide de todo post (assinatura no alto

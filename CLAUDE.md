@@ -310,6 +310,11 @@ dossiê passa pelo catálogo de soluções (`_gestao/catalogo/`, começar pela "
 anota, na pasta do cliente e na ficha do Hounder, quais sistemas do nicho encaixam ali, como hipótese.
 "Ainda não temos" não é filtro: vendeu, a gente constrói. IA de atendimento que se vende ao cliente
 responde sozinha; aprovar mensagem por mensagem é só o jeito da nossa prospecção.
+**Antes do cardápio, o negócio (Marcelo, 23/11/2026: "a gente acaba ficando preso a soluções genéricas").** O estudo
+começa por como aquele negócio ganha dinheiro e onde perde, e traz 2 ou 3 soluções que já funcionaram em outro nicho ou
+país, cada uma com de onde veio (caso do oráculo, concorrente, reportagem). Exemplo dele: o grupo de WhatsApp que um
+membro da rede vendeu pra uma joalheria. Só depois entra o que a casa já vende. Site e Google não são a resposta
+padrão: entram quando o caso pede. Solução validada, nunca maluca; a integridade continua (nada de dizer que já fizemos).
 
 ## Trabalho de carrossel e post: leitura obrigatória
 
@@ -325,7 +330,8 @@ Antes da primeira linha de copy:
 4. `_memoria/integridade.md` — dado que falta vira `[FALTA: ...]`
 5. `_memoria/conteudo/20-direcao-de-arte.md` — 🔴 **post da Horus desde 13/11/2026: 100% @v4company** (§0 e
    `referencias/2026-11-13-v4company.md`: caso real em capítulos, capa-manchete, sem a faixa do botão-ponte (17/11); azul da Horus; pessoa feita no
-   ChatGPT vale, sem fala inventada). Cliente: **nunca o visual do post anterior**, imagem que mostra a ideia, fala
+   ChatGPT vale, sem fala inventada). **Desde 23/11 a arte é pôster com metáfora** (objeto que mostra a ideia e toca o
+   título, luz de cinema azul; `referencias/2026-11-23-pinterest-nivel-de-arte.md`). Cliente: **nunca o visual do post anterior**, imagem que mostra a ideia, fala
    direta; olhar um carrossel de referência (pelo Playwright) e seguir a organização dele antes de montar. Imagem no
    ChatGPT: `25-imagem-no-chatgpt.md` (plano completo antes, conversa no projeto da marca). Origem: reprovação do
    post do cliente que volta, 20/10/2026.
@@ -564,8 +570,9 @@ produzir PARA um cliente, ler os dois; a marca das peças é a do cliente, não 
   da campanha da própria Horus (projeto Tráfego no Hounder).
 - **#13 · Débora Reis** (arquiteta de interiores, Barra/Salvador) · **fechou de boca em 04/11/2026**, e o contrato ainda não
   foi assinado. Tudo em `clientes/_prototipos/debora-reis/` (comece pelo topo do `CLAUDE.md` de lá).
-  - **O acordo:** site e Google sem custo; 10% do valor total de cada projeto que vier pelo site, pagos no início;
-    Instagram com 8 posts por mês por R$ 350.
+  - **O acordo:** site e Google sem custo; 10% dos honorários do primeiro projeto de cada cliente que vier pelo site, por
+    12 meses. O Instagram (8 posts por R$ 350) **parou antes de começar em 24/11** (o Antônio não pode continuar, e o
+    trabalho não se pagava). Ela ganhou os 3 posts prontos.
   - **Domínio:** deborareisarquitetura.com.br, no CPF dela. Site de produção na Netlify, gerado por `publicar-dominio.cjs`.
   - **11/11:** Google arrumado em 10/11 (estratégia em `seo/`). A rodada 1 de conversão do site (`AUDITORIA-CONVERSAO-2026-11.md`)
     espera o ok do Marcelo.

@@ -5,7 +5,7 @@
 
 Uma pergunta que sempre me fazem: você não enjoa?
 
-A resposta é não. Eu nunca projetei a mesma casa duas vezes. Me formei em 2004 e achava que a minha profissão seria feita de projetos. Descobri que ela é feita de encontros. Os estilos mudam, cada casa conta uma história, e eu também não sou a mesma profissional que era em 2004.
+Eu nunca enjoo, porque eu nunca projetei a mesma casa duas vezes. Me formei em 2004 e achava que a minha profissão seria feita de projetos. Descobri que ela é feita de encontros. Os estilos mudam, cada casa conta uma história, e eu também não sou a mesma profissional que era em 2004.
 
 E você, qual é a história da sua casa?
 

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Graça, modelo do Marcelo · Débora Reis</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@400,401,500,501,700,701&display=swap">
+<style>
+  /* Modelo da Graça do Marcelo (23/11): serifa com itálico em terracota, faixa clara sob a foto,
+     cartão branco sobre o nicho azul, onda azul na frase, fecho marrom. Sem ícones e sem logo. */
+  :root { --cal:#F2E7DA; --tinta:#2A211B; --terra:#8A4426; --linha:#9A6C47; --azul:#1C496B; --cta:#7A4A29; --cta-2:#5B3217; --cal-cta:#F4E8DA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ccc; font-family:"Archivo",Arial,sans-serif; color:var(--tinta); }
+  .slide { width:1080px; height:1350px; position:relative; overflow:hidden; background:var(--cal); margin:0 0 40px; }
+  img.foto { position:absolute; display:block; object-fit:cover; }
+  em.t { font-family:"Boska",Georgia,serif; font-style:italic; font-weight:500; color:var(--terra); }
+  .tr { display:block; width:80px; height:4px; background:var(--linha); }
+
+  /* capa */
+  .capa .topo { position:absolute; top:0; left:0; right:0; height:500px; padding:150px 96px 0; }
+  .capa h1 { font-family:"Boska",Georgia,serif; font-weight:500; font-size:104px; line-height:1.02; letter-spacing:-.01em; }
+  .capa h1 em { font-style:italic; color:var(--terra); }
+  .capa .tr { margin-top:40px; }
+  .capa img.foto { top:500px; left:0; width:1080px; height:850px; }
+  .etq { position:absolute; left:56px; bottom:56px; background:#FBF7F1; border-radius:999px; padding:18px 32px;
+         font-size:24px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+
+  /* miolo: foto em cima, faixa clara embaixo */
+  .miolo img.foto { top:0; left:0; width:1080px; height:940px; }
+  .faixa { position:absolute; left:0; right:0; top:940px; bottom:0; padding:64px 96px 0; background:var(--cal); }
+  .faixa .rot { font-size:24px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--terra); margin-bottom:24px; }
+  .faixa p { font-size:36px; line-height:1.4; }
+  .faixa p em.t { font-size:40px; }
+
+  /* cartão sobre o nicho */
+  .cheia { inset:0; width:100%; height:100%; }
+  .cartao { position:absolute; left:52px; right:60px; bottom:60px; background:#FBF7F1; border-radius:28px; padding:48px 56px; box-shadow:0 12px 40px rgba(20,14,8,.22); }
+  .cartao p { font-size:38px; line-height:1.38; }
+
+  /* frase */
+  .frase { position:absolute; inset:0; padding:0 96px; display:flex; flex-direction:column; justify-content:center; }
+  .frase blockquote { font-family:"Boska",Georgia,serif; font-weight:500; font-size:88px; line-height:1.08; }
+  .frase blockquote em { font-style:italic; color:var(--terra); }
+  .frase .tr { margin-top:64px; }
+  .onda { position:absolute; right:0; bottom:0; width:640px; height:320px; }
+  .pe { position:absolute; left:96px; right:96px; bottom:64px; display:flex; justify-content:space-between;
+        font-size:23px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+  .pe span:last-child { color:#FBF7F1; }
+
+  /* CTA */
+  .cta { background:linear-gradient(160deg, var(--cta) 0%, var(--cta-2) 100%); color:var(--cal-cta); }
+  .cta .meio { position:absolute; left:96px; right:96px; top:250px; }
+  .cta h2 { font-family:"Boska",Georgia,serif; font-weight:500; font-size:88px; line-height:1.1; }
+  .cta h2 em { font-style:italic; }
+  .cta .meio p { margin-top:56px; font-size:38px; line-height:1.42; max-width:640px; }
+  .cta .nome { position:absolute; left:96px; right:96px; bottom:110px; border-top:1.5px solid rgba(244,232,218,.45); padding-top:44px; }
+  .cta .nome b { display:block; font-family:"Boska",Georgia,serif; font-weight:500; font-size:62px; }
+  .cta .nome span { display:block; margin-top:14px; font-size:24px; letter-spacing:.14em; text-transform:uppercase; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<!-- 1 · capa -->
+<section class="slide capa">
+  <div class="topo">
+    <h1>Uma casa com livros <em>tem alma.</em></h1>
+    <span class="tr"></span>
+  </div>
+  <img class="foto" src="img/livros.jpg" alt="" style="object-position:50% 45%">
+  <span class="etq">Apartamento Graça · Salvador</span>
+</section>
+
+<!-- 2 · cenário -->
+<section class="slide miolo">
+  <img class="foto" src="img/alma-brasileira.jpg" alt="" style="object-position:50% 35%">
+  <div class="faixa">
+    <p class="rot">Apartamento Graça</p>
+    <p>Há quem goste de vinil, de CDs, de livros. As moradoras deste apartamento guardam tudo isso. Uma estante bem planejada não organiza apenas objetos. Ela <em class="t">valoriza histórias.</em></p>
+  </div>
+</section>
+
+<!-- 3 · o que a casa carrega -->
+<section class="slide miolo">
+  <img class="foto" src="img/artesanato.jpg" alt="" style="object-position:50% 30%">
+  <div class="faixa">
+    <p>A riqueza desse apartamento está no que ele carrega: o <em class="t">artesanato brasileiro,</em> as peças feitas à mão, as formas imperfeitas, a madeira, a cerâmica.</p>
+  </div>
+</section>
+
+<!-- 4 · azul e madeira -->
+<section class="slide">
+  <img class="foto cheia" src="img/azul-madeira.jpg" alt="">
+  <div class="cartao">
+    <p>Azul e madeira. Frio e quente. Uma combinação que poderia ser previsível, mas aqui ganhou outra conversa.</p>
+  </div>
+</section>
+
+<!-- 5 · a frase forte -->
+<section class="slide">
+  <svg class="onda" viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M520 0 C420 60 380 150 250 190 C150 222 70 250 0 300 L520 300 Z" fill="#1C496B"/>
+  </svg>
+  <div class="frase">
+    <blockquote>O luxo de um interior está nisso: <em>não parecer que foi comprado inteiro de uma vez.</em></blockquote>
+    <span class="tr"></span>
+  </div>
+  <div class="pe"><span>Débora Reis Arquitetura</span><span>Graça · Salvador</span></div>
+</section>
+
+<!-- 6 · CTA -->
+<section class="slide cta">
+  <div class="meio">
+    <h2>Cada casa tem a sua <em>própria história.</em></h2>
+    <p>Manda este post pra alguém que guarda livro, CD e vinil.</p>
+  </div>
+  <div class="nome">
+    <b>Débora Reis</b>
+    <span>Arquiteta de interiores<br>CAU [FALTA: número do CAU] · Salvador</span>
+  </div>
+</section>
+
+</body>
+</html>

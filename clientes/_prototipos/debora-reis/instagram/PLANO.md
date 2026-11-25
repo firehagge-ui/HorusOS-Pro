@@ -1,5 +1,54 @@
 # Instagram da Débora: como começa (07/11/2026)
 
+## ⛔ 24/11/2026: O INSTAGRAM MENSAL PAROU (decisão do Marcelo)
+
+"Trabalho alto para pouco dinheiro" e "Antônio não vai poder continuar nisso". O Conselho concordou (72%,
+`_conselho/logs/2026-11-24-debora-reis-parar-instagram.md`). Ela recebe os 3 posts prontos de presente e o motivo de
+frente. Site, Google e os 10% seguem. Tudo abaixo virou histórico; os moldes e a análise dos Reels ficam para outro
+cliente de arquitetura.
+
+## (HISTÓRICO) O plano de 23/11/2026, noite
+
+**Status:** plano A (8 posts por R$ 350) decidido em 23/11. Na mesma noite o Marcelo voltou a duvidar ("às vezes acho que
+seria menos dor de cabeça dizer que não seria possível"). Ele revê em 24/11, tarefa 4c4922a0. Nada se manda sobre o
+Instagram mensal antes disso.
+**24/11: o Conselho recomenda parar** o Instagram mensal antes do primeiro Pix (confiança 72%,
+`_conselho/logs/2026-11-24-debora-reis-parar-instagram.md`). O motivo decisivo: cliente que chega pelo Instagram está
+fora dos 10% (cláusula 3.3), então o Instagram não alimenta a alavanca do site. Mensagens "Se parar" (A, B, C) na aba
+Mensagens. Se o Marcelo confirmar, o resto deste bloco vira histórico.
+
+**Os 4 moldes** (exemplos em `posts/2026-11-modelos/`; folha `posts/2026-11-modelos/moldes/os-4-moldes.jpg`):
+
+| Molde | No mês | Como é | Regra que veio das correções |
+|---|---|---|---|
+| Projeto | 2 | Modelo A do Marcelo (`rio-vermelho-a`): capa com a frase e foto, 3 slides de "o que mudou" com cartão claro, a frase forte, o pedido | Cada slide mostra uma parte diferente do apartamento |
+| Série por ambiente | 2 | `moldes/serie-estantes`: faixa marrom com o nome do ambiente, frase dela, uma foto por slide com o nome do projeto, "salva" | Foto de frente e por inteiro, que se entende de relance. **Precisa de 3 projetos com o ambiente claro: hoje só a Graça tem estantes assim, então a série espera o acervo** (o exemplo usa só a Graça e repetiria o post dela) |
+| Pergunta de cliente | 2 | `moldes/pergunta-enjoa`: a pergunta em letra de mão na capa, a resposta dela em 3 ou 4 slides, o pedido de comentário | A resposta se lê sozinha e repete o verbo da pergunta ("Eu nunca enjoo") |
+| Vídeo curto | 1 ou 2 | Trecho de celular dela andando por um projeto entregue, sem rosto e sem fala, com uma frase e música (Tati, Ana Letícia: `ANALISE-REELS-2026-11-23.md`). Sem trecho dela, vídeo de fotos ("Você não enjoa?") | Nenhum dos 7 Reels campeões provou alcance com vídeo só de fotos reais. É reserva, não aposta principal |
+
+Fontes e cores: as do site dela (Boska, Archivo, La Belle Aurore; cal, madeira, vermelho). Do ChatGPT se aproveita só a
+composição. Nunca o mesmo molde duas vezes seguidas no feed; sem ícone e sem logo; CAU no pé (`[FALTA]` até ela mandar).
+
+**O fluxo do mês:** dia 10 ela manda uma pergunta de cliente (áudio) e o que gravou ou fotografou → dia 12 a pauta de 8
+linhas, o Marcelo aprova → o Claude monta tudo → dia 15 o Marcelo e o Antônio aprovam a folha → dia 16 ela aprova o mês
+inteiro, com uma rodada de ajuste → agendado para o mês seguinte. Teto de 3 h do Marcelo por mês; passou 2 meses
+seguidos, cai para 4 posts.
+
+**O limite com ela** (no resumo do contrato v3, Hounder): carrossel e vídeo curto com as fotos e os trechos dela; uma
+aprovação por mês com uma rodada de ajuste; ideia nova troca um dos 8 ou é orçada à parte.
+
+**O material:** gastam foto nova só os 2 de projeto (uns 10 fotos por mês). Pergunta, história e vídeo de celular não
+gastam. O acervo dela decide se dura 1 mês ou 6: é o pedido das fotos v7 (com o áudio das perguntas e o CAU).
+
+**Os posts prontos (a semana grátis):** Graça no modelo novo (`posts/2026-11-modelos/graca/`), Reels "Você não enjoa?"
+(13 s, frase trocada para "Eu nunca enjoo" em 23/11) e Rio Vermelho no modelo A. O modelo B fica guardado.
+
+**Mensagens, na ordem** (aba Mensagens da ficha): resposta ao Wagner → "Os 3 primeiros posts" v3 com os anexos →
+depois da decisão de 24/11: proposta dos 8 posts v5, pedido das fotos v7 e resumo do contrato v3. Se a decisão for
+"para", a mensagem dos posts muda antes de sair.
+
+**Falta:** o CAU dela, o acesso ao Instagram dela pelo Meta Business Suite (para agendar e medir) e o acervo.
+
 > Combinado na reunião de 04/11: 8 posts por mês por R$ 350, e a primeira semana por conta da Horus
 > (a reestruturação do perfil e 1 post). Linha editorial e regras de conteúdo em `../estrategia-aquisicao-2026-11.md` §7.
 > O §7 ainda fala em 5 posts; o combinado confirmado pelo Antônio em 06/11 é 8.
@@ -157,3 +206,27 @@ horas reais e os números na mesa. Antes, só sobe se ela pedir algo a mais, or�
 **Se o Antônio disser que não dá (18/11):** o Marcelo combina com ele e conta a ela a verdade, que o Antônio não vai
 conseguir fazer os carrosséis. Isso é fato, não desculpa. Junto, oferece o plano B: o perfil arrumado e o molde pronto
 pra ela postar.
+
+## 23/11/2026: o material não pode acabar (pergunta do Marcelo)
+
+O Marcelo perguntou se o modelo "posts dos projetos" acaba logo. Acaba se cada post gastar foto nova. A conta do mês:
+- **Gastam foto nova:** só os 3 posts de apartamento, de 12 a 18 fotos por mês. É mais ou menos um projeto fotografado
+  pelo Roberto por mês.
+- **Não gastam foto nova:** os 2 Reels (montados com fotos já usadas, em outro formato, como o "Você não enjoa?"),
+  as 2 perguntas de cliente (a matéria-prima é a resposta dela, e a foto é fundo) e o post da história dela.
+- **Por isso o pedido das fotos (v7) leva também o áudio das perguntas.** Um áudio de 10 minutos com 4 ou 5 perguntas
+  rende 2 meses de "pergunta de cliente".
+- **Rotina mensal que segura o estoque:** junto com os números do dia 10, pedir a ela uma pergunta nova de cliente e
+  qualquer foto de obra ou de visita do mês. Repetir projeto depois de uns meses, com outro recorte, é normal: as
+  referências dela fazem isso.
+- **Se o acervo for pequeno:** antes e depois com foto de obra, "sem projeto / com projeto" (mecânica da
+  @girassolarquitetura_, com foto dela) e a planta ou o 3D marcado como projeto. Nunca imagem de IA.
+
+## 23/11/2026, noite: "é muito trabalho, vale a pena?" (Marcelo)
+
+Decisão pendente, tarefa no Hounder (prazo 25/11). Recomendação: **lote mensal** de 8 posts em 4 moldes fixos (projeto,
+série por ambiente, pergunta de cliente, Reels só com fotos), feitos de uma vez, uma folha pro Marcelo e o Antônio, uma
+pra ela. Teto de 3 h do Marcelo por mês; passou 2 meses seguidos, cai pra 4 posts. O que pesa a favor: o estudo e os
+moldes já estão feitos, ela é o case e a porta de indicação (o Wagner chegou em 23/11) e o processo vira produto pra
+outros arquitetos. Alternativas: 4 posts por mês, ou parar o Instagram e ficar com site, Google e os 10%.
+Até decidir: sai só a resposta ao Wagner e "Os 3 primeiros posts". O plano dos 8 e o resumo do contrato esperam.

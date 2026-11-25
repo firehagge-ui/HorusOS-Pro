@@ -1,5 +1,22 @@
 # Débora Reis Arquitetura: esboço (lead, interiores, Barra/Salvador)
 
+> ⛔ **24/11/2026: o Instagram mensal parou antes de começar** (decisão do Marcelo: "trabalho alto para pouco dinheiro",
+> "Antônio não vai poder continuar nisso"; Conselho de 24/11 a favor). Ficam o site, o Google e os 10% por 12 meses.
+> Mensagens na aba Mensagens: 1 resposta ao Wagner, 2 os 3 posts de presente, 3 o motivo, 4 o resto continua; depois o
+> combinado por escrito (6 a 9, sem Instagram). Falta tirar a cláusula 4 do contrato (tarefa no Hounder).
+
+> 🟢 **23/11/2026: ela indicou o Wagner, colega arquiteto (23/11, 20:14), e o Instagram fica no plano A** (8 posts por
+> R$ 350, "Sim" do Marcelo). Os carrosséis foram refeitos nos 3 modelos que o Marcelo trouxe do ChatGPT, com as fotos
+> reais e o texto dela, sem ícones e sem logo, em `instagram/posts/2026-11-modelos/` (Rio Vermelho A e B, Graça). Do
+> modelo B ficou de fora o texto que o ChatGPT reescreveu ("base mais acolhedora e integrada"): vale a legenda dela.
+> Mensagens para 24/11 na aba Mensagens: resposta ao Wagner, "Os 3 primeiros posts" v2 e, depois que ela reagir, o
+> pedido das fotos e do CAU (v6). O resumo do contrato vem em seguida. Tarefa 48d65e38.
+> **23/11, noite (atualiza o bloco acima):** o Marcelo voltou a duvidar do Instagram ("menos dor de cabeça dizer que não
+> seria possível") e decide em 24/11 (tarefa 4c4922a0). O plano em vigor, os 4 moldes, o fluxo do mês e a ordem das
+> mensagens estão no topo do `instagram/PLANO.md`. Versões vigentes: posts v3, proposta dos 8 posts v5, fotos v7, resumo
+> do contrato v3 (com o limite do que entra). O Reels foi refeito com "Eu nunca enjoo". Análise dos 7 Reels campeões em
+> `instagram/ANALISE-REELS-2026-11-23.md`.
+
 > 🟢 **18/11/2026, noite: os 2 posts da semana grátis estão montados** (esboço aprovado pelo Marcelo): carrossel "A casa
 > com alma brasileira" (Graça, 6 slides, 3 capas) e Reels "Você não enjoa?" (13 s, só fotos), em
 > `instagram/posts/2026-11-semana-gratis/`. Enviados ao Antônio às 21:54 para opinião e tempo de revisão. Antes de subir:

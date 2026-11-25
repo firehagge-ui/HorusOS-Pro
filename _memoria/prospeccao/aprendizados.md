@@ -5,6 +5,19 @@
 > Fonte de dados: `node ferramentas/hound-dog/scripts/aprender.mjs` (edições do Marcelo no Disparos,
 > variante escolhida, quem respondeu). Padrão que aparece duas vezes vira regra na doutrina.
 
+## 23/11 · Wagner Antunes · seis versões para uma resposta
+
+- **A mensagem que saiu era quase a dele.** Ele mandou "Que bom que está voltando Wagner! Dei uma olhada no site..." e
+  as minhas versões vieram antes e depois disso, com fórmula ("pra evitar que", "Posso te mostrar") encaixada. A demora
+  custa mais que a imperfeição: a regra 9 da pesquisa manda o corpo em até 1 hora. É a quarta vez que o texto dele ganha
+  do meu (Michele 03/11, Débora 09/11, Mônica 17/11). Muda: **ele escreve primeiro, eu aponto no máximo três coisas, e
+  versão minha só se ele pedir** (`.claude/skills/prospeccao/SKILL.md` §1b).
+- **O "não faço" virou condição.** Depois do "Post de rede social eu não faço", ele respondeu: "Tenho interesse, mas quero
+  deixar essa parte nas mãos do mesmo profissional que venha cuidar da minha divulgação/captação como um todo". Quem busca
+  um parceiro contínuo compra o pacote inteiro ou procura outro. Eu propus pôr os posts no pacote, e ele cortou: "Não
+  quero montar esses posts, já falei". Muda: **post de rede social pra cliente a Horus não faz** (decisão dele, 23/11).
+  Diga o não uma vez, de forma clara, e venda o resto. Quem faz das redes uma condição não é cliente nosso.
+
 ## 17/11 · Dra. Mônica, Vida e Beleza e Prático · o formato que ele aprovou
 
 - **"Amei" na abertura que diz quem é e o que faz, e o corpo reescrito por ele, mais curto.** Abertura: "Bom dia, [nome]!
