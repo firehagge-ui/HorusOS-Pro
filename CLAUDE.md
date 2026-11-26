@@ -20,7 +20,8 @@ A `marca.md` do cliente vence a direção visual de qualquer ferramenta.
   o serviço de CRM + WhatsApp, por exemplo, ainda não foi entregue a ninguém. Casos-limite em `_memoria/integridade.md`.
 - **Compliance trava a entrega.** Cliente regulado segue a régua do conselho dele, em `_conselho/cargos/compliance.md` e no
   dossiê: sem promessa de resultado, superlativo, antes e depois ou depoimento onde o conselho proíbe. Peça clínica não
-  sai sem a revisão do profissional responsável, e cliente regulado tira a autonomia de qualquer função.
+  sai sem a revisão do profissional responsável, e cliente regulado tira a autonomia de qualquer função. O hook `guarda`
+  varre os termos vetados antes de todo deploy de cliente regulado.
 - **Contato.** Nunca presumir dígito de telefone ou WhatsApp. Perguntar.
 - **IA nunca no objeto que o cliente vende** (o carro da oficina, o rosto do profissional de saúde, o projeto da
   arquiteta, a flor), porque destrói a credibilidade. IA só em elemento abstrato, como fundo e textura.
@@ -28,7 +29,8 @@ A `marca.md` do cliente vence a direção visual de qualquer ferramenta.
   mensagem desnecessária ao cliente.
 - **Duas frentes que se sobrepõem** (mesmo horário, mesmo serviço, mesma lista de pedidos): perguntar uma vez se são a
   mesma antes de montar duas.
-- **Apagar só o que foi pedido.** Na dúvida sobre o escopo, perguntar. Arquivo fora do Git (`_gestao/`) não tem volta.
+- **Apagar só o que foi pedido.** Na dúvida sobre o escopo, perguntar. Arquivo fora do Git (`_gestao/`) não tem volta, e o
+  hook `guarda` só deixa apagar lá com o ok do Marcelo.
 - **Decisão no calor não se executa na mesma noite.** Quando o Marcelo decide abalado ("não vou dizer mais nada",
   "descontinua"), gravar com as palavras dele e uma data de revisão no dia seguinte. Nada irreversível antes disso: não
   apagar foto, não tirar do ar, não mover para Perdido.

@@ -12,6 +12,17 @@
             "statusMessage": "Checking UI changes"
           }
         ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/hooks/conferir-deploy.mjs\" ] || node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/conferir-deploy.mjs\"",
+            "timeout": 90,
+            "statusMessage": "Conferindo o deploy"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -19,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/hooks/porta-mensagem.mjs\" ] || node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/porta-mensagem.mjs\"",
+            "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/hooks/portas.mjs\" ] || node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/portas.mjs\"",
             "timeout": 5
           }
         ]
@@ -33,6 +44,18 @@
             "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" ] || \"${CLAUDE_PROJECT_DIR}/.claude/skills/impeccable/scripts/impeccable\" hook",
             "timeout": 30,
             "statusMessage": "Design deep pass"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guarda.mjs\" ] || node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guarda.mjs\"",
+            "timeout": 15
           }
         ]
       }

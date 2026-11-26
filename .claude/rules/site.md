@@ -43,10 +43,9 @@ foto do lugar ou do produto e frase na boca do profissional vêm do cliente ou v
 o link pro lead continua sendo decisão dele. Na sessão na nuvem não há credencial da Vercel: `vercel login` gera um link de
 autorização para o Marcelo, a credencial vale só naquela sessão, e token nunca se pede no chat (15/10/2026). E antes de deixar um `[FALTA]` na página, procurar o dado no Hounder e nas
 fontes do próprio cliente (ficha do Google, site antigo, Instagram).
-🔴 **Todo deploy (Netlify, Vercel, zip):** zip só por `python zipfile` com barra normal, nunca `Compress-Archive` (grava
-`assets\arquivo` e a Netlify não cria a pasta). Depois do deploy, conferir **cada** arquivo que o HTML publicado chama
-(CSS, JS, imagem, fonte) em HTTP 200 antes de dizer "feito"; home em 200 não prova nada. Origem: Grão da Serra, 03/11/2026,
-4h40 sem CSS e sem imagem depois de um deploy feito só pra pôr o arquivo do Search Console.
+**Deploy.** Zip só por `python zipfile`, com barra normal: o hook `guarda` bloqueia o `Compress-Archive`. Depois do deploy, o
+hook `conferir-deploy` testa cada arquivo que a página publicada chama e devolve o resultado; "feito" só com todos em 200.
+Deploy de cliente regulado passa pela varredura de termos vetados do conselho dele antes de sair.
 
 Antes de **entregar**, rodar checklist, varredura de antipadrões e o detector:
 ```
