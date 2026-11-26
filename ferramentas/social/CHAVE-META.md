@@ -4,8 +4,8 @@
 > 27/09/2026. Não precisa de Página do Facebook. Leva uns 15 minutos. Você faz os passos 1 a 5;
 > daí em diante é comigo.
 >
-> O guia antigo, `marketing/automacao-meta-setup.md`, usa o outro caminho (login do Facebook,
-> com Página vinculada). Ele continua valendo para a `/aprovar-post`, mas o agente social usa este.
+> Este é o único caminho em uso. O guia antigo (login do Facebook com Página vinculada) e os scripts
+> da raiz saíram em 25/11/2026; estão no histórico do Git.
 
 ## Antes de começar
 
