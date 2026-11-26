@@ -4,6 +4,7 @@ paths:
   - "clientes/**/instagram/**"
   - "identidade/social/**"
   - "_memoria/conteudo/**"
+  - "referencias/conteudo/**"
   - "_biblioteca/carrosseis/**"
 ---
 # Regras de post, carrossel, imagem e vídeo (carregam ao abrir um arquivo destas pastas)
@@ -20,13 +21,12 @@ Antes da primeira linha de copy:
 2. `_memoria/conteudo/10-legibilidade.md` — pisos de fonte/contraste/densidade (corpo ≥ 34px, nada de leitura < 24px; renderiza a 1080px, lido num celular de 390px)
 3. `_memoria/conteudo/90-antipadroes.md` — o que denuncia carrossel feito por IA
 4. `_memoria/integridade.md` — dado que falta vira `[FALTA: ...]`
-5. `_memoria/conteudo/20-direcao-de-arte.md` — 🔴 **post da Horus desde 13/11/2026: 100% @v4company** (§0 e
+5. `_memoria/conteudo/20-direcao-de-arte.md` — **post da Horus desde 13/11/2026: 100% @v4company** (§0 e
    `referencias/conteudo/2026-11-13-v4company.md`: caso real em capítulos, capa-manchete, sem a faixa do botão-ponte (17/11); azul da Horus; pessoa feita no
    ChatGPT vale, sem fala inventada). **Desde 23/11 a arte é pôster com metáfora** (objeto que mostra a ideia e toca o
    título, luz de cinema azul; `referencias/conteudo/2026-11-23-pinterest-nivel-de-arte.md`). Cliente: **nunca o visual do post anterior**, imagem que mostra a ideia, fala
    direta; olhar um carrossel de referência (pelo Playwright) e seguir a organização dele antes de montar. Imagem no
-   ChatGPT: `25-imagem-no-chatgpt.md` (plano completo antes, conversa no projeto da marca). Origem: reprovação do
-   post do cliente que volta, 20/10/2026.
+   ChatGPT: `25-imagem-no-chatgpt.md` (plano completo antes, conversa no projeto da marca).
 6. `_memoria/conteudo/30-quem-faz-o-que.md` — quem faz cada etapa (desde 13/11 a pesquisa é a `/pauta`, no chat; Claude faz o
    esboço e confere, Agy em teste), rotas de imagem e vídeo. **Mapa de tudo que é Instagram:** `_memoria/conteudo/README.md`.
 
@@ -42,8 +42,8 @@ porquê**, mesma regra do site.
   teste). Quando usar cada uma: `_memoria/conteudo/30-quem-faz-o-que.md` §3.
 - **Vídeo curto = Google Flow** (modelos Veo do Google; o Marcelo tem acesso), pra Reels: mesmas travas da imagem.
 - Para animação/3D no site, o caminho é **WebGL/canvas/SVG na mão**.
-- ⚠️ **IA nunca no objeto que o cliente vende** (carro/dyno de oficina, rosto de profissional
-  de saúde) — destrói credibilidade. IA só em elemento abstrato (fundo, textura). Em cliente
+- **IA fica fora do objeto que o cliente vende** (carro e dinamômetro de oficina, rosto de profissional
+  de saúde): destrói a credibilidade. IA só em elemento abstrato (fundo, textura). Em cliente
   regulado, a imagem passa pelo compliance.
 - Higgsfield foi **abandonado** em 07/09/2026 (histórico em `_memoria/manual-horus.md`). Não
   reinstalar, não recomendar.

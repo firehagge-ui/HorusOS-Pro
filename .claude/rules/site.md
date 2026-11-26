@@ -8,6 +8,7 @@ paths:
   - "templates/sites/**"
   - "_memoria/design/**"
   - "referencias/sites/**"
+  - "referencias/inspiracoes/**"
 ---
 # Regras de site e de peça visual (carregam ao abrir um arquivo destas pastas)
 
