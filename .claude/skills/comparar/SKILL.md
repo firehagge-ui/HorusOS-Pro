@@ -1,6 +1,6 @@
 ---
 name: comparar
-description: Compara a perspectiva de duas ou mais mentes (Hormozi, Cole Gordon, Jeremy Miner, Jeremy Haynes, G4, Full Sales System, The Scalable Company, Pedro Sobral, Chris Voss, Robert Cialdini, Neil Rackham/SPIN, Rob Fitzpatrick/Mom Test) sobre a mesma pergunta, mostrando onde convergem e onde brigam, sem sintetizar. Use quando o Marcelo disser "/comparar", "/compare", "o que cada um diria", "quero ver os dois pontos de vista".
+description: Compara a perspectiva de duas ou mais mentes (Hormozi, Cole Gordon, Jeremy Miner, Jeremy Haynes, G4, Full Sales System, The Scalable Company, Pedro Sobral, Chris Voss, Robert Cialdini, Neil Rackham/SPIN, Rob Fitzpatrick/Mom Test) sobre a mesma pergunta, mostrando onde convergem e onde brigam, sem sintetizar. Use quando o Marcelo disser "/comparar", "o que cada um diria", "quero ver os dois pontos de vista".
 ---
 
 # Comparar

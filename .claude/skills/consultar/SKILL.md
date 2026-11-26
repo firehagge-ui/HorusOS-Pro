@@ -1,6 +1,6 @@
 ---
 name: consultar
-description: Consulta uma mente específica (Hormozi, Cole Gordon, Jeremy Miner, Jeremy Haynes, G4 Educação, Full Sales System, The Scalable Company, Pedro Sobral, Chris Voss, Robert Cialdini, Neil Rackham/SPIN, Rob Fitzpatrick/Mom Test) ou um cargo da agência sobre uma pergunta, aplicando a doutrina dele com citação rastreável. Use quando o Marcelo disser "/consultar", "/ask", "o que o Hormozi diria sobre isso", "como o Voss responderia essa objeção", "monta a R1 no SPIN", "pergunta pro gestor de tráfego", ou quiser a lente de um especialista sem rodar o Conselho inteiro. Use também, sem esperar o pedido, quando a tarefa for objeção, negociação, pauta de reunião ou oferta e a mente certa tiver a resposta.
+description: Consulta uma mente específica (Hormozi, Cole Gordon, Jeremy Miner, Jeremy Haynes, G4 Educação, Full Sales System, The Scalable Company, Pedro Sobral, Chris Voss, Robert Cialdini, Neil Rackham/SPIN, Rob Fitzpatrick/Mom Test) ou um cargo da agência sobre uma pergunta, aplicando a doutrina dele com citação rastreável. Use quando o Marcelo disser "/consultar", "o que o Hormozi diria sobre isso", "como o Voss responderia essa objeção", "monta a R1 no SPIN", "pergunta pro gestor de tráfego", ou quiser a lente de um especialista sem rodar o Conselho inteiro. Use também, sem esperar o pedido, quando a tarefa for objeção, negociação, pauta de reunião ou oferta e a mente certa tiver a resposta.
 ---
 
 # Consultar

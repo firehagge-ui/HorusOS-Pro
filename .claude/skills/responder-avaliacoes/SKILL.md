@@ -14,8 +14,13 @@ description: >
 
 ## Dependências
 
-- **Tom de voz:** `_memoria/preferencias.md`
-- **Contexto do negócio:** `_memoria/empresa.md`
+- **De quem é o trabalho:** cliente → `clientes/<nome>/` (`CLAUDE.md`, `briefing.md`, `marca.md`) e a ficha no
+  Hounder (`hd_empresa`); a própria Horus → `_memoria/empresa.md` e `_memoria/estrategia.md`. Parta do que já existe
+  na pasta do cliente antes de recomeçar.
+- **Tom:** a `marca.md` do cliente; para a Horus, `_memoria/preferencias.md`.
+- **Saída:** `clientes/<nome>/avaliacoes/` (histórico opcional).
+- **Cliente de saúde (CFO, CFP, CFM):** não confirme que a pessoa é paciente nem cite tratamento. Sigilo e a régua do
+  conselho (`_conselho/cargos/compliance.md`) vencem o agradecimento caloroso.
 
 ---
 

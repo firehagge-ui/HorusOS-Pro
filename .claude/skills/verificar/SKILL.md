@@ -7,7 +7,7 @@ description: Verificação obrigatória antes de declarar qualquer trabalho pron
 
 Portado de `verification-before-completion` (mega-brain).
 
-> **Declarar trabalho completo sem verificar não é eficiência, é desonestidade.**
+> Pronto é o que tem evidência. Sem a checagem, o certo é dizer o que falta conferir.
 
 ## A lei
 
@@ -29,7 +29,7 @@ Antes de declarar qualquer status ou expressar satisfação:
    - Sim → declarar, com a evidência
 5. **Só então** afirmar
 
-Pular passo é mentir, não é economizar tempo.
+Checagem que não rodou é pendência, e pendência dita é trabalho profissional.
 
 ## O que cada afirmação exige aqui
 
@@ -54,9 +54,7 @@ Antes de dizer que um site está pronto, rodar:
 npx --yes impeccable@4.8.2 detect "clientes/<nome>/site"
 ```
 
-O `node .claude/skills/impeccable/scripts/detect.mjs` local deu "limpo" num arquivo sabidamente
-ruim em 09/09 e de novo em 14/10/2026: só vale depois de validado contra um arquivo ruim
-(ver `_memoria/design/90-antipadroes.md`).
+Use sempre o `npx`: o detector local antigo não existe mais.
 
 É um programa, não uma leitura. Roda tenha o Claude lido `_memoria/design/` ou
 não, e é por isso que ele existe: a memória de design depende de o modelo lembrar

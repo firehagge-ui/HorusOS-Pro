@@ -333,9 +333,7 @@ modelo completo** para aprovar o padrão. O mês só se produz depois desse ok.
 
 1. `_memoria/conteudo/99-checklist.md`: vetos primeiro (qualquer um reprova), rubrica depois
    (média ≥ 7, nenhum critério < 4, "para o scroll" ≤ 3 reprova sozinho).
-2. **Detector:** `npx --yes impeccable@4.8.2 detect "<pasta>/carrossel.html"`. O detector local
-   (`.claude/skills/impeccable/scripts/detect.mjs`) já deu "limpo" em arquivo sabidamente ruim; só vale depois de
-   validado contra um arquivo ruim (`CLAUDE.md`, seção de site).
+2. **Detector:** `npx --yes impeccable@4.8.2 detect "<pasta>/carrossel.html"`. 
    Saída 0 limpo, 2 achou. Achado real se corrige; o que for intencional se explica ao Marcelo,
    nunca se silencia sem o ok dele.
 3. Compliance do cliente trava mesmo com tudo nota 10.

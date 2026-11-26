@@ -1,6 +1,6 @@
 ---
 name: criar-site
-description: Orquestra a criação de um site ou landing page do zero, do pré-voo de pesquisa até a verificação final. Força a etapa de referência ANTES do HTML: estuda 3 a 5 concorrentes reais do segmento, consolida o padrão, monta o plano, faz o passe duplo e só então libera o código. Use quando o Marcelo disser "criar site", "gerar site", "novo site", "faz o site do cliente X", "vamos começar o site", "/criar-site", "/gerar-site", ou sempre que uma peça de site/landing page for começar do zero.
+description: Orquestra a criação de um site ou landing page do zero, do pré-voo de pesquisa até a verificação final. Força a etapa de referência ANTES do HTML: estuda 3 a 5 concorrentes reais do segmento, consolida o padrão, monta o plano, faz o passe duplo e só então libera o código. Use quando o Marcelo disser "criar site", "gerar site", "novo site", "faz o site do cliente X", "vamos começar o site", "/criar-site", ou sempre que uma peça de site/landing page for começar do zero.
 ---
 
 # Criar site
@@ -22,7 +22,10 @@ manda de verdade.
 - **Não** usar pra ajuste pontual num site que já existe (aí é edição direta, ou
   a `/impeccable` com `references/auditar-site-existente.md` se for repaginar). Essa aqui é pra quando não há HTML ainda.
 
-## O fluxo, em ordem. Não pular fase.
+## O fluxo, em ordem
+
+A ordem existe porque pesquisa antes do HTML é o que tira o site da cara de template. Siga a ordem e pule uma fase só
+com motivo, dito em uma linha. Um esboço para reunião em 24h, por exemplo, faz o pré-voo curto e estuda 2 referências.
 
 ### Fase 0 — Pré-voo de contexto
 
@@ -36,8 +39,8 @@ Ler, antes de qualquer coisa:
    bloco de compliance dele no `CLAUDE.md`. O compliance **trava** a entrega e
    vence qualquer sugestão de copy mais vendedora.
 
-Se `briefing.md` ou `marca.md` não existirem ainda, parar e rodar `/novo-projeto`
-primeiro. Sem dossiê do cliente não há site.
+Se `briefing.md` ou `marca.md` não existirem, monte o mínimo com o que já se sabe (Hounder, ficha do Google,
+Instagram, site antigo), marque `[FALTA]` no que faltar e siga. Cliente novo: a `/novo-projeto` cria a pasta.
 
 ### Fase 1 — Pesquisa e referência (a etapa que essa skill garante)
 
@@ -120,12 +123,7 @@ Escrever o HTML/CSS. Regras vivas durante o build:
 Não declarar pronto sem conferir (regra da `/verificar` e do `CLAUDE.md`).
 
 1. Rodar `_memoria/design/99-checklist.md` e a varredura de antipadrões.
-2. Rodar o detector:
-   ```
-   node .claude/skills/impeccable/scripts/detect.mjs "clientes/<nome>/site"
-   ```
-   Ou, se a skill não estiver nesse clone:
-   `npx --yes impeccable@4.8.2 detect "clientes/<nome>/site"`.
+2. Rodar o detector: `npx --yes impeccable@4.8.2 detect "clientes/<nome>/site"` (saída 0 limpo, 2 achou).
    Saída `0` é limpo, `2` achou coisa. Regra de acessibilidade se corrige, dispensa
    exige `--reason`.
 3. Se o comando não rodou nesta mensagem, o item é **não verificado**, nunca ok.

@@ -3,9 +3,9 @@ name: midia
 description: >
   Conversa com o 📣 Mídia, o agente de social media da Horus (cargo do Conselho que opera o
   Instagram). Mostra o que ele planejou, o que está agendado e como foram as rotinas; manda
-  planejar a semana agora; pede ajuste num post; muda horário; pausa e retoma. Use quando o
-  Marcelo disser "/midia", "Mídia", "como está o Instagram", "o que vai ao ar", "planeja a
-  semana", "refaz o post X", "pausa o agente".
+  pede ajuste num post agendado; muda horário; pausa e retoma. Desde 13/11 o post nasce no chat (/pauta e
+  /carrossel); o Mídia publica o aprovado e cuida da caixa. Use quando o Marcelo disser "/midia", "Mídia", "como está o
+  Instagram", "o que vai ao ar", "refaz o post X", "pausa o agente".
 ---
 
 # /midia — falar com o 📣 Mídia

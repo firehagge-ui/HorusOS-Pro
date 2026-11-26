@@ -72,7 +72,12 @@ Esse projeto herda automaticamente o tom de voz, marca e contexto do negócio de
 [Vazio — preencher com regras que valem só pra esse projeto, conforme for descobrindo]
 ```
 
-### Passo 5 — Resumo
+### Passo 5 — Hounder
+
+Cliente ou lead novo entra no Hounder com a pasta: `hd_salvar_empresa` com `pasta_repo` (ex.: `clientes/<nome>`). É por
+esse campo que o `MENSAGENS.md` cai na pasta certa.
+
+### Passo 6 — Resumo
 
 Responder pro usuário:
 
