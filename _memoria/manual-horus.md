@@ -51,30 +51,24 @@ aconteceu nas primeiras tentativas do Grão da Serra).
 
 ---
 
-## Ferramentas de estilo (meta-skills)
+## Ferramentas de design
 
-O mapa completo está em `identidade/catalogo-estilos.md`. As meta-skills sempre disponíveis:
+A doutrina da casa vence qualquer ferramenta: `_memoria/design/` e a `marca.md` do cliente. O mapa de estilos está em
+`identidade/catalogo-estilos.md`. Ferramentas em uso:
 
-- **ui-ux-pro-max** (plugin) — banco pesquisável de estilos/paletas/fontes/UX. Descobrir
-  paleta/fonte quando a marca do cliente é vaga.
-- **taste-skill** (`design-taste-frontend`) — anti-template para site/landing/portfólio.
-- **shadcn** — CLI de componentes React/Tailwind. Só se o cliente for construir site/CRM em
-  React; não serve pra carrossel (HTML → imagem).
-- **design-dna** (28/08/2026) — extrai/define/aplica identidade de uma referência (tokens,
-  estilo, efeitos).
-- **frontend-design** (Anthropic, 28/08/2026) — direção de design intencional, anti-template.
-- **scrollcraft** (28/08/2026) — landing scroll-driven premium; usar com `60-motion.md`.
-- **3d-grabber** — ⚠️ NÃO é skill, é extensão de Chrome (em `ferramentas/`). Captura assets
-  3D; carregar via `chrome://extensions` (modo dev). Não invocável pelo Claude.
+- **impeccable**: crítica, auditoria e detector de UI (`npx --yes impeccable@4.8.2 detect`), com 4 subagentes.
+- **kit-***: o acervo Cannonball (abaixo); a `kit-tipo` confere licença de fonte em todo site.
+- **ui-ux-pro-max** (skill do usuário, fora da lista do modelo): banco de paletas e fontes, pelo comando.
+- **3d-grabber**: extensão de Chrome em `ferramentas/`, não é skill. Carregar via `chrome://extensions` (modo dev).
 
-**Estilos de marca (~33 skills):** cada nome em `.claude/skills/<nome>/` é um guia de tokens
-de uma estética nomeada, agrupados por vibe no catálogo.
+As meta-skills de terceiros (taste-skill, frontend-design, design-dna, scrollcraft, shadcn) e os estilos de marca saíram
+entre 09/11 e 25/11/2026: o que tinham de útil já está em `_memoria/design/`.
 
 ---
 
 ## Cannonball / kit-* — instalação
 
-Dez skills `kit-*` do [cannonball](https://github.com/harebeats/cannonball) rodam o acervo
+Nove skills `kit-*` do [cannonball](https://github.com/harebeats/cannonball) rodam o acervo
 de peças reutilizáveis. Acervo (NOSSO) em `_biblioteca/acervo/`; motor de terceiro
 gitignorado em `_biblioteca/cannonball/`. Vinculado pelo ponteiro `~/.cannonball/aonde`
 (per-machine). Re-vincular num clone novo:

@@ -1,106 +1,53 @@
 # Horus OS
 
-> O sistema operacional da Hórus dentro do Claude Code.
+A operação da agência Horus dentro do Claude Code: o núcleo de regras e método, a memória do negócio, as skills que
+fazem site, conteúdo, Google, anúncio e prospecção, e o Hounder, o CRM que liga tudo ao WhatsApp e ao Instagram.
 
-O Horus OS é a operação da agência Hórus rodando dentro do Claude Code:
-memória própria do negócio, identidade visual aplicada em tudo que o
-sistema gera, um sistema de design que aprende a cada correção, e as
-skills que fazem site, conteúdo, SEO, ads e operação rodarem.
+## Onde está cada coisa
 
-Construído sobre o template **MazyOS** ([mazzeoia.com.br](https://mazzeoia.com.br)),
-adaptado e renomeado. Este repositório é a instância da Hórus, não um
-template para redistribuir.
+| Pasta | O que guarda |
+|---|---|
+| `CLAUDE.md` | O núcleo: constituição, método, escrita, operação e mapa. Carrega em toda conversa |
+| `AGENTS.md` | O mesmo núcleo para o Codex e o Agy, gerado por `npm run agentes` |
+| `.claude/` | Skills (índice e revisão em `skills/README.md`), regras por pasta (`rules/`), hooks de segurança (`hooks/`), subagentes e configuração |
+| `.agents/skills/` | Espelho das skills para o Codex e o Agy, gerado |
+| `_memoria/` | Doutrina e contexto da casa: empresa, preferências, estratégia, integridade, design, conteúdo, tráfego, prospecção e os aprendizados |
+| `_conhecimento/network/` | O oráculo do network (privado) |
+| `_conselho/` | Cargos, mentes e os registros das sessões do Conselho |
+| `_biblioteca/` | Acervo reutilizável: peças, motion, Cannonball e Squads |
+| `_gestao/` | Interno e sensível (plano, contratos, catálogo). Fora do Git |
+| `clientes/` | Uma pasta por cliente; `_leads/` e `_prototipos/` para quem ainda não fechou |
+| `marketing/` | Conteúdo da própria Horus (posts, fixados, notas) |
+| `identidade/` | A marca da Horus: brandbook, logo, papelaria e o molde do Instagram |
+| `referencias/` | Tudo o que é estudo de fora: `sites/`, `conteudo/` e `inspiracoes/` |
+| `produtos/` | O que a Horus vende ou demonstra: o painel do cliente e o CRM hospedável |
+| `ferramentas/` | Ferramentas internas: Hounder e Farejador, social, maps, MCP de prospecção, Agy, ponte Spark |
+| `site/` e `portfolio/` | O site institucional e os sites conceituais |
+| `templates/` e `equipe/` | Moldes reutilizáveis e as funções da equipe |
+| `saidas/` e `dados/` | O que as skills geram e o que chega para processar. Fora do Git |
 
-Bora voar.
+## Segurança em código
 
----
+Os hooks de `.claude/hooks/` rodam sozinhos:
+- **`guarda`:** bloqueia zip errado de deploy, apagar em `_gestao/` sem o ok do Marcelo e push forçado no `main`, e varre
+  os termos vetados antes do deploy de cliente regulado.
+- **`conferir-deploy`:** testa cada arquivo da página publicada.
+- **`portas`:** lembra a `/diagnosticar` na decisão aberta e a `/prospeccao` na mensagem.
 
-## Rodando numa máquina nova
+Fora do Claude Code, use `node ferramentas/agentes/checar.mjs compliance <cliente>` ou `deploy <url>`.
 
-Já está instalado e adaptado. Numa máquina nova, é só clonar o repositório
-e abrir:
+## Máquina nova
 
-```
-git clone https://github.com/firehagge-ui/HorusOS-Pro.git
-cd HorusOS-Pro
-code .
-```
+Clone, rode `npm install` e abra o `claude` na pasta. Recrie à mão o que fica fora do Git:
+- `.mcp.json` (chave do Firecrawl);
+- `.claude/settings.local.json`;
+- `_gestao/`.
 
-Na janela do VS Code: terminal integrado → `claude` → `/abrir`. O `/abrir`
-carrega a memória do negócio e você já começa a trabalhar.
+Para as dependências de terceiros (impeccable, Cannonball, Pronto), o `.gitignore` traz o comando de cada uma.
 
-> ⚠️ Não rodar `/instalar` num clone deste repositório: ele é a entrevista
-> de setup inicial e sobrescreveria a memória já preenchida. O `/instalar`
-> só serve para instalar o sistema do zero num negócio novo.
+## Comandos
 
-Falta um passo local em cada máquina nova: o `.mcp.json` (chave do Firecrawl)
-fica **fora do git** e precisa ser recriado à mão. Ver o `.gitignore` e a seção
-"Firecrawl" do `CLAUDE.md`. Não há chave de geração de imagem: imagem se gera
-manualmente pelo ChatGPT e vídeo pelo Gemini (ver "Geração de mídia" no `CLAUDE.md`).
-
----
-
-## O sistema
-
-**Núcleo** — o jeito de operar o dia a dia
-`/abrir` carrega o contexto antes de cada sessão de trabalho · `/salvar`
-faz commit + push no GitHub · `/atualizar` varre o projeto e mantém a
-memória coerente · `/novo-projeto` cria pasta isolada pra cada cliente ou
-iniciativa · `/mapear-rotinas` descobre o que você repete e transforma
-em skill personalizada.
-
-**Conteúdo e SEO** — vitrine pública da empresa
-`/carrossel` cria carrosséis 1080×1350 com identidade da marca (com ou
-sem foto IA) · `/publicar-tema` pega um tema e entrega artigo de blog +
-carrossel + 3 legendas amarradas · `/seo` roda fluxo completo de 8 passos
-(demanda, concorrência, GMB, on-page, conteúdo, ads, monitoramento, GEO)
-· `/responder-avaliacoes` escreve respostas humanas pras reviews do
-Google · `/aprovar-post` publica blog + Instagram + Facebook num comando.
-
-**Anúncios pagos** — onde o dinheiro entra
-`/anuncio-google` monta a campanha inteira em CSV pronto pra importar
-no Google Ads Editor · `/relatorio-ads` lê os exports de Google + Meta
-e devolve relatório semanal com alertas e recomendações.
-
-**Produção** — ferramentas do dia a dia
-`/analisar-dados` lê CSV/XLSX/PDF e gera resumo executivo ·
-`/email-profissional` rascunha email a partir de contexto livre.
-
-**Design e decisão** — o que sustenta a qualidade
-`/estudar-site` destrincha uma referência (URL ou imagem) num teardown que
-vira memória · `/verificar` confere antes de declarar qualquer coisa pronta
-· `/conselho`, `/debate`, `/consultar` e `/comparar` para decisão difícil.
-
----
-
-## A tese
-
-IA não é uma ferramenta que sua empresa usa. É o sistema operacional em
-que ela roda.
-
-A diferença não é velocidade. É capacidade nova — uma pessoa com IA
-constrói o que antes exigia time inteiro. Cada processo crítico que hoje
-roda em open loop (decide → executa → não mede → repete cego) vira
-closed loop dentro do Horus OS (decide → executa → captura → realimenta →
-ajusta sozinho).
-
-O sistema não substitui você. Vira parte da sua empresa.
-
----
-
-## Como o Horus OS pensa
-
-`_memoria/` é o cérebro. Tudo que importa do negócio mora aqui — quem é a
-empresa, como ela fala, o que tá em foco, e o que a agência já aprendeu
-sobre site (`_memoria/design/`) e conteúdo (`_memoria/conteudo/`). O Claude
-lê isso antes de cada resposta. Quanto melhor a memória, melhor o sistema.
-
-`identidade/` é o rosto da agência. `clientes/<nome>/marca.md` é o rosto de
-cada cliente, e vence em peça de cliente.
-
-`referencias/sites/` é o acervo de estudo: teardowns de sites reais que fazem a
-decisão de design sair de um caso concreto, não do viés médio do modelo.
-
----
-
-
+- `npm run agentes`: regenera o `AGENTS.md` e o espelho das skills depois de mexer no núcleo ou numa skill.
+- `npm run farejador`: liga o Farejador (dentro de `ferramentas/hound-dog/`).
+- `npm run conta-claude -- <Nome>`: conta Claude de um operador do Hounder.
+- `npm run scraper`: servidor local do Maps.
