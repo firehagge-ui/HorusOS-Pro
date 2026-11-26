@@ -46,21 +46,15 @@ A `marca.md` do cliente vence a direção visual de qualquer ferramenta.
 pasta dele.
 - Grão da Serra: a família não planta; compra o grão e beneficia. Proibido "nossa lavoura", "fazenda", "do pé à
   xícara". Sem alegação de saúde nem jargão de café especial.
-- Amparo Flores: WhatsApp (71) 9118-8740, com 8 dígitos; nunca presumir o nono. Roxo chapado, laranja e creme; foto
-  real, nunca banco; luto sóbrio e separado.
 - Aion Psicologia e Mayara Barros: CFP. Sem depoimento em nenhum formato; CRP visível; o site da Aion só abre ao público
   com o CRP da PJ e a responsável técnica. A Mayara não recebe carrossel por IA.
-- Leal Oral Clinic (CFO): a Clinicorp já é a agenda; integrar, nunca vender CRM por cima. A IA não fala nada clínico nem
-  preço de tratamento. O `@lealconsultorios` é homônimo, não é ele.
-- Sates Saúde (CFO): nada se constrói antes do aceite; parceria B2B sem comissão por paciente; quem compra é a família.
 - MB Barbearia: usa o Dom Agenda (agenda, página e retenção); não vender site, CRM nem robô.
-- Mullsanni Performance: gancho verdadeiro, nunca pretexto falsificável; nada de bot no número deles.
 - Paralela Film: processo de entrega antes de subir verba; anúncio só com película dentro da lei e sem percentual de
   calor sem ficha.
-- Washington: a plataforma reprova conteúdo sensual; posicionamento terapêutico, sem promessa.
 - Permita-se Fitness: evitar promessa de resultado físico.
 - Débora Reis (CAU): nada de "Horus" no material dela, e o Marcelo fala como pessoa; foto só dos projetos dela, nunca IA;
   a regra 5.2.2 do CAU pesa sobre os 10%.
+- Pasta arquivada que volta (`clientes/README.md`, "Arquivadas") traz as travas dela no `CLAUDE.md` da pasta.
 
 **O que precisa do ok do Marcelo:** gasto e verba; o que sai para fora (mensagem ou link para lead ou cliente, post,
 anúncio no ar); preço e escopo do cliente; gosto e estilo; o irreversível ou o que expõe dado. Nesses casos, chegue com a

@@ -41,7 +41,7 @@ diferente do que eu recomendei.
 | Conversas no PC | `node .claude/skills/atualizar/scripts/mensagens-do-marcelo.cjs --termo "<cliente>" --desde AAAA-MM-DD --contexto` | Cada correção, pergunta e elogio, com o que eu tinha dito logo antes |
 | Ficha no Hounder | `hd_empresa`: linha do tempo + `whatsapp_ultimas` | **O que ele de fato mandou**, para comparar com o rascunho que eu dei. É o sinal mais fácil de perder |
 | Dossiê do cliente | `clientes/<nome>/CLAUDE.md` e `PLANO.md` | As rodadas e as decisões registradas |
-| Versões guardadas | `versoes/antes-*` e `git log` / `git status` | Cada backup marca uma rodada de correção. Contar as rodadas mede o retrabalho |
+| Versões | `git log --format="%cs %s" -- clientes/<nome>/site` e `git status` | Cada commit de "antes" marca uma rodada de correção. Contar as rodadas mede o retrabalho |
 | Resultados reais | Hounder: `hd_mensagens` (enviadas, respondidas e sem resposta), negócios ganhos e perdidos com o motivo (`hd_empresa`), métricas de post (`hd_instagram_snapshot`), tarefas cumpridas (`hd_tarefas`) | **O que funcionou de fato.** Resultado medido vale mais que opinião: o acerto que se repete vira regra com o número junto, e o erro que custou resultado vem primeiro na lista |
 | Sessões na nuvem | Não ficam no PC. O que veio delas está no Hounder (notas "o que ficou só na pasta") e no dossiê | |
 

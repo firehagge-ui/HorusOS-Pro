@@ -127,6 +127,6 @@ Cada nome abaixo é uma skill em `.claude/skills/<nome>/`. São guias de tokens
 ## Cliente #1 — Dr. Giovanni Nascimento
 
 Implantodontia premium, Salvador. Vibe: **Premium & Elegante** →
-sugestões: `refined`, `editorial` ou `claude`. Confirmar em
-`clientes/dr-giovanni-nascimento/marca.md` antes de produzir. Compliance CFO
+sugestões: `refined`, `editorial` ou `claude`. Ex-cliente desde 27/08/2026 (pasta
+arquivada, `clientes/README.md`); fica como referência do segmento. Compliance CFO
 trava a entrega — ver CLAUDE.md.

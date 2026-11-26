@@ -1,4 +1,5 @@
 # Débora Reis Arquitetura: esboço (lead, interiores, Barra/Salvador)
+> 🗂️ **25/11/2026:** as cópias de `versoes/` saíram da pasta; o Git guarda cada uma (`git checkout a291f22 -- clientes/debora-reis/versoes/<pasta>`). Versão de antes de rodada nova é commit.
 
 > ⛔ **24/11/2026: o Instagram mensal parou antes de começar** (decisão do Marcelo: "trabalho alto para pouco dinheiro",
 > "Antônio não vai poder continuar nisso"; Conselho de 24/11 a favor). Ficam o site, o Google e os 10% por 12 meses.

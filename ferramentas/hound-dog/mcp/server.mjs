@@ -34,7 +34,7 @@ const CAMPOS_EMPRESA = {
   origem: z.string().optional().describe('prospeccao, indicacao, evento, presencial, instagram, inbound, spark, claude, network, manual'), origem_detalhe: z.string().optional(),
   gancho: z.string().optional().describe('Gancho verdadeiro para abordar'), dor: z.string().optional(), valor_estimado: z.number().optional(),
   proxima_acao: z.string().optional(), proxima_acao_em: z.string().optional().describe('ISO ou AAAA-MM-DD HH:mm'), tags: z.array(z.string()).optional(),
-  pasta_repo: z.string().optional().describe('ex.: clientes/amparo-flores'), resumo: z.string().optional(), arquivado: z.boolean().optional(),
+  pasta_repo: z.string().optional().describe('ex.: clientes/grao-da-serra'), resumo: z.string().optional(), arquivado: z.boolean().optional(),
 };
 
 servidor.registerTool('hd_resumo', {

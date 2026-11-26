@@ -7,7 +7,7 @@
 > `clientes/<nome>/marca.md` — é ela que as skills de site/carrossel/slide
 > devem ler ao produzir PARA um cliente.
 >
-> Ex.: marca do cliente #1 → `clientes/dr-giovanni-nascimento/marca.md`
+> Ex.: marca do Grão da Serra → `clientes/grao-da-serra/marca.md`
 
 **Fonte deste arquivo:** manual de marca e logo enviados pelo Marcelo em
 04/08/2026 (dois boards: logo horizontal e manual completo com paleta, tipografia,

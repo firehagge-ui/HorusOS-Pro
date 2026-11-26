@@ -8,16 +8,31 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const REGULADOS = {
-  'aion-psicologia': 'CFP', 'mayara-barros': 'CFP',
-  'leal-oral-clinic': 'CFO', 'sates-saude': 'CFO', 'dr-giovanni-nascimento': 'CFO',
-  'debora-reis': 'CAU',
-};
+// Quem é regulado sai da tabela de clientes/README.md (coluna Conselho): cliente novo entra sem mexer aqui.
+// Conselho sem lista de vetos abaixo passa sem varredura, e o `npm run organizacao` avisa a lacuna.
 const VETOS = {
   CFP: [/depoimentos?/i, /o que (dizem|falam) (os |nossos )?pacientes/i, /avalia[cç](ão|ões) de pacientes/i, /garant(ia|imos|ido)/i, /\bcura\b/i],
   CFO: [/antes e depois/i, /depoimentos?/i, /garant(ia|imos|ido)/i, /sem dor/i, /o melhor (dentista|consult[óo]rio|cl[íi]nica)/i, /promo[cç][ãa]o/i],
-  CAU: [/\bH[óo]rus\b/],
 };
+// Trava de uma pasta só: o acordo da Débora com o CAU (regra 5.2.2) tira a Horus do material dela.
+const VETOS_DA_PASTA = { 'debora-reis': [/\bH[óo]rus\b/] };
+export const CONSELHOS = /\b(CFP|CFO|CFM|CAU|CRBM|COFFITO|COFEN|CRN|OAB|CRECI)\b/;
+export const temVarredura = (cliente, conselho) => vetosDe(cliente, conselho).length > 0;
+
+export function regulados(raiz) {
+  const mapa = {};
+  try {
+    const t = fs.readFileSync(path.join(raiz, 'clientes', 'README.md'), 'utf8').split(/\n## Arquivadas/)[0];
+    for (const l of t.split(/\r?\n/)) {
+      const m = l.match(/^\|\s*`([^`]+?)\/?`\s*\|[^|]*\|\s*([^|]*?)\s*\|/);
+      const k = m && (m[2].match(CONSELHOS) || [])[1];
+      if (k) mapa[m[1]] = k;
+    }
+  } catch { /* sem a tabela, vale a lista mínima abaixo */ }
+  if (!Object.keys(mapa).length) Object.assign(mapa, { 'aion-psicologia': 'CFP', 'mayara-barros': 'CFP', 'debora-reis': 'CAU' });
+  return mapa;
+}
+function vetosDe(cliente, conselho) { return [...(VETOS[conselho] || []), ...(VETOS_DA_PASTA[cliente] || [])]; }
 
 const negar = (motivo) => {
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: motivo } }));
@@ -38,13 +53,12 @@ function textoDosHtml(dir, limite = 400) {
   return achados;
 }
 
-function varrer(raiz, cliente) {
-  const conselho = REGULADOS[cliente];
+function varrer(raiz, cliente, conselho) {
   const achados = [];
   for (const arq of textoDosHtml(path.join(raiz, 'clientes', cliente))) {
     let t; try { t = fs.readFileSync(arq, 'utf8'); } catch { continue; }
     const texto = t.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-    for (const re of VETOS[conselho]) {
+    for (const re of vetosDe(cliente, conselho)) {
       const m = texto.match(re);
       if (m) achados.push(`${path.relative(raiz, arq).replace(/\\/g, '/')}: "…${texto.slice(Math.max(0, m.index - 40), m.index + 50).trim()}…"`);
       if (achados.length >= 6) return { conselho, achados };
@@ -73,9 +87,10 @@ process.stdin.on('end', () => {
 
     const deploy = /(netlify(\.cmd)?\s+deploy|\bvercel\b|publicar-dominio|\bdeploy\b|surge\s)/i;
     if (deploy.test(cmd) && !/#\s*compliance-ok/i.test(cmd)) {
-      for (const cliente of Object.keys(REGULADOS)) {
-        if (!cmd.includes(`clientes/${cliente}`) && !cmd.includes(`clientes\\${cliente}`)) continue;
-        const { conselho, achados } = varrer(raiz, cliente);
+      const alvo = `${cmd} ${dados.cwd || ''}`.replace(/\\/g, '/');   // vale o caminho no comando ou a pasta de onde ele roda
+      for (const [cliente, conselho] of Object.entries(regulados(raiz))) {
+        if (!alvo.includes(`clientes/${cliente}`) || !temVarredura(cliente, conselho)) continue;
+        const { achados } = varrer(raiz, cliente, conselho);
         if (achados.length) negar(`Deploy de cliente regulado (${cliente}, ${conselho}) com termo que o conselho veta:\n- ${achados.join('\n- ')}\nCorrija o texto, ou, se o termo estiver certo no contexto (por exemplo, "não publicamos depoimentos"), mostre os trechos ao Marcelo e escreva "# compliance-ok" no comando.`);
       }
     }

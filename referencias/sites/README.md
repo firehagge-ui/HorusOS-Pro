@@ -116,7 +116,7 @@ existir. As listas estão em três arquivos sem extensão, e são o insumo pront
 | Lista | Onde está | Sites |
 |---|---|---|
 | Clínicas e psicologia | `Lista de Sites para Clinicas` (raiz) | 6 |
-| Odontologia | `clientes/dr-giovanni-nascimento/Referencias Site Dr Giovanni/Lista de Sites Dr Giovanni` | 8 |
+| Odontologia | lista de sites do Dr. Giovanni (pasta arquivada; `clientes/README.md`) | 8 |
 | Academia | `clientes/permita-se-fitness/Referencias Site Permita-se/Lista de Sites Permita-se` | 2 |
 
 

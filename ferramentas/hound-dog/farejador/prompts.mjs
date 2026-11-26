@@ -97,7 +97,7 @@ export function fichaResumida(e) {
     `Dor: ${fmt(e.dor)}`,
     `Próxima ação: ${fmt(e.proxima_acao)}${e.proxima_acao_em ? ` (até ${new Date(e.proxima_acao_em).toLocaleString('pt-BR', { timeZone: 'America/Bahia' })})` : ''}`,
     e.valor_estimado ? `Valor estimado: R$ ${e.valor_estimado}` : '',
-    e.pasta_repo ? `Pasta no repositório: ${e.pasta_repo} (leia se precisar de detalhe)` : '',
+    e.pasta_repo && fs.existsSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..', e.pasta_repo)) ? `Pasta no repositório: ${e.pasta_repo} (leia se precisar de detalhe)` : '',
     e.resumo ? `Resumo: ${e.resumo}` : '',
   ].filter(Boolean).join('\n');
 }
