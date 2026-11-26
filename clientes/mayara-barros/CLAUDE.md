@@ -189,6 +189,6 @@ fonte manuscrita + marca-texto, estilo "@thaliasmkt") é o visual genérico de p
 que a estratégia manda evitar — **não seguir**, alinhar com ela se necessário.
 
 Como a marca do cliente vence o catálogo (regra 1 do roteamento), **não** aplicar
-estilo do `identidade/catalogo-estilos.md` por cima. `taste-skill` e `ui-ux-pro-max`
+estilo do `_memoria/design/92-catalogo-de-estilos.md` por cima. `taste-skill` e `ui-ux-pro-max`
 valem só como ferramenta de refino, sem sobrescrever cor e fonte de `marca.md`.
 Validar as fontes contra `_memoria/design/90-antipadroes.md` antes de renderizar.

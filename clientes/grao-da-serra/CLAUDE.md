@@ -1761,7 +1761,7 @@ isso.** O que cabe é informar o cliente e recomendar a busca.
 **Grafia:** "Café Grão da Serra". Handle do Instagram é `@graodaserra__`, com
 **dois** underscores.
 
-**🔴 NÃO aplicar estilo do Tier 2 do `identidade/catalogo-estilos.md`** (decisão do
+**🔴 NÃO aplicar estilo do Tier 2 do `_memoria/design/92-catalogo-de-estilos.md`** (decisão do
 Marcelo, 30/07/2026: *"faça de acordo com o que o cliente quer, não vamos inventar,
 lembre-se dos tons naturais e paleta de cores"*).
 

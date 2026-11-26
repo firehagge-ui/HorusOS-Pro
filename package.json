@@ -8,7 +8,8 @@
     "conta-claude": "node ferramentas/hound-dog/scripts/conta-claude.mjs",
     "scraper": "node ferramentas/maps-local/servidor.mjs",
     "repeticao": "node ferramentas/hound-dog/scripts/ligar-repeticao.mjs && node ferramentas/hound-dog/scripts/testar-repetir.mjs",
-    "agentes": "node ferramentas/agentes/sincronizar.mjs"
+    "agentes": "node ferramentas/agentes/sincronizar.mjs",
+    "organizacao": "node ferramentas/manutencao/organizacao.mjs"
   },
   "repository": {
     "type": "git",

@@ -194,7 +194,7 @@ no topo do arquivo da pauta (o Mídia só trata como aprovada a pauta sem "ESPER
 ## Passo 1: Entender
 
 1. Marca e estilo: Horus parte do molde V4 (`identidade/social/modelo-v4/carrossel.html`) e do manual V4;
-   cliente com `marca.md` usa a dele; sem estilo definido, `identidade/catalogo-estilos.md`
+   cliente com `marca.md` usa a dele; sem estilo definido, `_memoria/design/92-catalogo-de-estilos.md`
    (sugerir 1 ou 2 e perguntar). Sempre UM estilo; a marca vence o estilo.
 2. **Formato narrativo** (um dos nove). Se dois servem, o que a marca menos usou nas últimas semanas.
 3. **Objetivo único** do post (`references/algoritmo.md`): enviar, salvar, comentar ou seguir.

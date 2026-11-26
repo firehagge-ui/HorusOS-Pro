@@ -42,7 +42,7 @@ do conselho antes do deploy de cliente regulado. O hook `conferir-deploy` testa 
 
 **Correção de design do Marcelo** vira linha em `_memoria/design/90-antipadroes.md` com o porquê, na hora.
 
-**Estilo.** A `marca.md` do cliente vence. Estilo nomeado pelo Marcelo se acha em `identidade/catalogo-estilos.md`
+**Estilo.** A `marca.md` do cliente vence. Estilo nomeado pelo Marcelo se acha em `_memoria/design/92-catalogo-de-estilos.md`
 (vocabulário de direções, não skills) e se traduz em tokens no plano. Ninguém definiu: sugira 1 ou 2 do segmento e
 pergunte. Um estilo por peça.
 

@@ -58,6 +58,16 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"${CLAUDE_PROJECT_DIR}/.claude/hooks/lugar.mjs\" ] || node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/lugar.mjs\"",
+            "timeout": 10
+          }
+        ]
       }
     ]
   },

@@ -85,6 +85,7 @@ fique visível.
 | `70-publicacao.md` | Colocar o site no ar: tirar o modo demo, limpar a pasta, `netlify.toml`/`robots`/`404`, publicar no Netlify, os erros 401/404 de estreia, e o `og:image` absoluto pós-domínio. Ler antes de publicar |
 | `90-antipadroes.md` | Catálogo dos "tells". Cresce a cada correção. Traz o mapa entre as regras do detector e as seções daqui |
 | `91-onde-estudar.md` | As fontes de estudo, e o que cada uma serve |
+| `92-catalogo-de-estilos.md` | Vocabulário de direções visuais por vibe (não são skills), para quando a marca do cliente deixa o estilo em aberto |
 | `99-checklist.md` | O que rodar antes de escrever a primeira linha e antes de entregar, incluindo a tabela de contraste medida da paleta terrosa |
 
 Tipografia, cor, layout e composição **ganharam arquivo próprio** em 14/08/2026

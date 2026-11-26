@@ -192,8 +192,8 @@ site pela `/criar-site`; Google do cliente pela `/seo`; post da Horus pela `/pau
   do Marcelo (Instagram logado), pesquisa profunda por subagentes (`deep-research`).
 - Equipe e funções: `equipe/`. Clientes: `clientes/README.md` e o dossiê de cada um. O texto antigo das regras, com
   as datas e os casos de origem, está no histórico do Git. Inventário completo: `_memoria/manual-horus.md`.
-- Criação de skill: checar o template em `templates/skills/`, perguntar se é do projeto ou universal, seguir a
-  skill-creator nativa.
+- Criação de skill: a régua de `.claude/skills/README.md` (é necessária? deixa julgar? deveria ser referência de um
+  fluxo ou código?), depois a skill-creator nativa.
 
 ## 6. Aprender sem acumular
 
@@ -206,3 +206,7 @@ do erro. Atualize a linha que já existe antes de criar outra: regra nova entra 
 nova segue a mesma régua: entra com o estado na lista definido em `.claude/settings.json` (ligada, só o nome ou só pelo
 comando) e uma linha em `.claude/skills/README.md`; fica ligada só a que tem uso ou regra que a chame.
 `/atualizar` faz a retrospectiva e a varredura.
+
+**Organização.** Arquivo novo nasce no lugar do mapa: o `README.md` da raiz diz o que vai em cada pasta, e o README de
+cada pasta diz o resto. Pasta nova na raiz entra primeiro no mapa, e o hook `lugar` barra o arquivo solto. Versão de antes
+é commit, nunca pasta de cópia; saída gerada vai para `saidas/`. A `/salvar` roda o `npm run organizacao` antes do commit.

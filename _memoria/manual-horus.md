@@ -53,7 +53,7 @@ aconteceu nas primeiras tentativas do Grão da Serra).
 ## Ferramentas de design
 
 A doutrina da casa vence qualquer ferramenta: `_memoria/design/` e a `marca.md` do cliente. O mapa de estilos está em
-`identidade/catalogo-estilos.md`. Ferramentas em uso:
+`_memoria/design/92-catalogo-de-estilos.md`. Ferramentas em uso:
 
 - **impeccable**: crítica, auditoria e detector de UI (`npx --yes impeccable@4.8.2 detect`), com 4 subagentes.
 - **kit-***: o acervo Cannonball (abaixo); a `kit-tipo` confere licença de fonte em todo site.

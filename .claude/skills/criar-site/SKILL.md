@@ -56,7 +56,7 @@ deles. Padrão ou antipadrão novo vira linha em `_memoria/design/` na hora.
 - Leia `_memoria/design/00-anatomia.md`, `90-antipadroes.md` e `99-checklist.md`. Com formulário, botão ou bot, também o
   `50-copy-de-interface.md`; com animação, o `60-motion.md`. Os fundamentos `10` a `40` são consulta.
 - **Estilo:** a `marca.md` do cliente vence. Sem marca e sem estilo nomeado, olhe o segmento em
-  `identidade/catalogo-estilos.md`, sugira 1 ou 2 e pergunte. Um estilo por peça.
+  `_memoria/design/92-catalogo-de-estilos.md`, sugira 1 ou 2 e pergunte. Um estilo por peça.
 - **Cor e tipo:** paleta por papel e contraste medido (`kit-cor` ajuda). Licença de fonte com o `kit-tipo`, sempre: site
   de marca paga por tipo.
 - **O plano:** cor, tipo, layout, elemento-assinatura, ordem das seções e o texto de cada uma (real, ou `[FALTA]`).

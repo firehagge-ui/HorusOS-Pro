@@ -29,6 +29,10 @@ Detectar com `git rev-parse --is-inside-work-tree`. Se falhar:
 
 ### Commits seguintes (já configurado)
 
+0. Rodar `npm run organizacao`. Erro (arquivo solto na raiz, lixo no Git, pasta de cliente fora da tabela, skill sem
+   linha no índice, link quebrado numa instrução, espelho do Codex fora de sincronia) se corrige antes do commit, ou se
+   diz ao Marcelo por que fica. Aviso se conta em uma linha.
+
 1. Rodar `git status`. Se não tiver mudanças, responder "Tá tudo sincronizado, sem mudança nova" e parar.
 
 2. Mostrar o `git status` curto pro usuário e perguntar:

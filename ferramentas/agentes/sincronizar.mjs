@@ -39,6 +39,28 @@ const copiar = (de, para) => {
     else fs.copyFileSync(a, b);
   }
 };
+const daFonte = () => fs.readdirSync(ORIGEM, { withFileTypes: true }).filter(e => e.isDirectory() && !FORA.has(e.name) && fs.existsSync(path.join(ORIGEM, e.name, 'SKILL.md'))).map(e => e.name);
+
+// --conferir: só diz se o AGENTS.md e o espelho batem com a fonte (o `npm run organizacao` usa). Não grava nada.
+if (process.argv.includes('--conferir')) {
+  const dif = [];
+  const sem = (t) => t.replace(/\r\n/g, '\n');
+  const agents = path.join(RAIZ, 'AGENTS.md');
+  if (!fs.existsSync(agents) || sem(fs.readFileSync(agents, 'utf8')) !== sem(PREAMBULO + fs.readFileSync(path.join(RAIZ, 'CLAUDE.md'), 'utf8'))) dif.push('AGENTS.md');
+  const andar = (de, para) => {
+    for (const e of fs.readdirSync(de, { withFileTypes: true })) {
+      if (e.name === 'node_modules' || e.name === '__pycache__') continue;
+      const a = path.join(de, e.name), b = path.join(para, e.name);
+      if (e.isDirectory()) andar(a, b);
+      else if (!fs.existsSync(b) || !fs.readFileSync(a).equals(fs.readFileSync(b))) dif.push(path.relative(RAIZ, b).replace(/\\/g, '/'));
+    }
+  };
+  const fonte = daFonte();
+  for (const s of fonte) andar(path.join(ORIGEM, s), path.join(DESTINO, s));
+  if (fs.existsSync(DESTINO)) for (const e of fs.readdirSync(DESTINO, { withFileTypes: true })) if (e.isDirectory() && !FORA.has(e.name) && !fonte.includes(e.name)) dif.push(`.agents/skills/${e.name} (saiu da fonte)`);
+  console.log(dif.length ? `Fora de sincronia (${dif.length}): ${dif.slice(0, 6).join(', ')}${dif.length > 6 ? ', ...' : ''}. Rode npm run agentes.` : 'Codex e Agy em sincronia com o núcleo e as skills.');
+  process.exit(dif.length ? 1 : 0);
+}
 
 // 1. AGENTS.md
 const nucleo = fs.readFileSync(path.join(RAIZ, 'CLAUDE.md'), 'utf8');
@@ -46,7 +68,7 @@ fs.writeFileSync(path.join(RAIZ, 'AGENTS.md'), PREAMBULO + nucleo);
 
 // 2. .agents/skills: tira o que não existe mais na fonte e recopia o resto
 fs.mkdirSync(DESTINO, { recursive: true });
-const fonte = fs.readdirSync(ORIGEM, { withFileTypes: true }).filter(e => e.isDirectory() && !FORA.has(e.name) && fs.existsSync(path.join(ORIGEM, e.name, 'SKILL.md'))).map(e => e.name);
+const fonte = daFonte();
 let removidas = 0;
 for (const e of fs.readdirSync(DESTINO, { withFileTypes: true })) {
   if (!e.isDirectory() || FORA.has(e.name)) continue;

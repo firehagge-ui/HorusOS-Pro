@@ -144,8 +144,10 @@ retrospectiva tocou.
 - memória automática: `MEMORY.md` e os arquivos dela, conferindo que cada arquivo ou ferramenta citada ainda existe.
 
 **Passos:**
-1. **Levantamento:** pastas em `clientes/`, skills em `.claude/skills/` e arquivos dos últimos 30 dias. A data de hoje
-   é a régua para prazo vencido.
+1. **Levantamento:** `npm run organizacao` primeiro. Ele confere as pastas da raiz contra o mapa do `README.md`, os
+   clientes contra a tabela, as skills contra o índice, os links das instruções e o lixo no Git; cada erro se corrige ou
+   vira pendência dita. É a conferência de estrutura da versão original do MazyOS, agora em código. Depois, os arquivos
+   dos últimos 30 dias. A data de hoje é a régua para prazo vencido.
 2. **Reconciliação:** clientes, serviços, ferramentas e foco batem com o workspace? O placar do detector tem um dono só
    (`_memoria/design/README.md`)?
 3. **Contradição:** o mesmo fato dito de dois jeitos (versão, placar, status, decisão). Marcar os dois pontos e dizer

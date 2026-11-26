@@ -457,7 +457,7 @@ torra, embalagem e do Nelson.
 
 **Paleta corporate por reflexo.** Azul claro + branco + cinza é o default do
 modelo quando ninguém definiu nada. Se a marca do cliente não define, o caminho é
-o `identidade/catalogo-estilos.md`, não o reflexo.
+o `_memoria/design/92-catalogo-de-estilos.md`, não o reflexo.
 
 **Frase quebrada em rótulo pequeno + título grande.** "QUEM TE SEGUE" em
 eyebrow minúsculo e "Já te conhece." no título: é **uma frase só** partida em dois
