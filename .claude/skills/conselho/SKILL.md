@@ -1,6 +1,6 @@
 ---
 name: conselho
-description: Sessão completa do Conselho sobre uma decisão difícil (constituição + debate entre cargos + Crítico Metodológico + Advogado do Diabo + Sintetizador). Use quando o Marcelo disser "/conselho", "chama o conselho", "passa isso pelo conselho", ou quando houver decisão de alto risco, irreversível, com divergência real ou que envolva compliance de cliente regulado.
+description: Porta única das lentes de decisão da Horus, em quatro modos. Sessão completa (constituição, debate entre cargos, Crítico Metodológico, Advogado do Diabo e Sintetizador): decisão de alto risco, irreversível, com divergência real ou com compliance de cliente regulado, ou quando o Marcelo disser "/conselho", "chama o conselho", "passa isso pelo conselho". Só o debate entre cargos (skill debate): "quero ver os dois lados", "prós e contras de verdade". Uma mente ou um cargo (skill consultar): "o que o Hormozi diria", "como o Voss responderia essa objeção", "monta a R1 no SPIN", e também sem pedido quando objeção, negociação, pauta de reunião ou oferta pedirem a lente de uma mente. Duas mentes lado a lado (skill comparar): "o que cada um diria". Decisão sobre o que fazer num cliente ou lead começa pela /diagnosticar; o Conselho entra quando ela pedir ou quando o Marcelo chamar.
 ---
 
 # O Conselho

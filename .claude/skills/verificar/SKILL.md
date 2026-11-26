@@ -138,6 +138,28 @@ antes de encerrar: **isso que aprendi vale para o próximo cliente?**
 Correção que fica só no chat volta como erro na próxima sessão. A `/atualizar` faz a
 varredura periódica dessa promoção; aqui é o gatilho no calor da entrega.
 
+## Portão de valor (diagnóstico, estratégia, proposta e recomendação)
+
+O detector e o checklist pegam defeito. Este portão confere se a resposta vale a decisão. Rode antes de entregar
+qualquer diagnóstico, estratégia, proposta ou recomendação.
+
+| Pergunta | Prova exigida | Não serve |
+|---|---|---|
+| Respondi o objetivo por trás do pedido? | A recomendação diz que problema do negócio ela resolve | "Fiz o que foi pedido" |
+| Questionei a premissa quando havia motivo? | A premissa conferida contra o dossiê, o Hounder ou a pesquisa | Aceitar o pedido sem olhar o contexto |
+| Comparei caminhos de verdade diferentes? | Dois ou três, um fora do que a casa já vende, com impacto, viabilidade e risco | Três versões da mesma ideia |
+| Pesquisei o que mudava a resposta? | Cada fato externo com fonte; o que não precisei pesquisar, com o porquê | Pesquisa que não muda nada, ou nenhuma quando o fato era decisivo |
+| Separei o que é do Marcelo? | Preço, escopo, gasto e envio marcados como decisão dele, com a recomendação pronta | Decidir por ele, ou devolver cardápio |
+| Disse o que falta saber? | O que falta e como descobrir | Esconder a incerteza |
+
+Reporte junto com a parte de defeito:
+
+```
+VALOR:
+✅ {pergunta} — evidência: {...}
+❌ {pergunta} — o que falta: {...}
+```
+
 ## Regra final
 
 Pendência declarada é trabalho profissional. Pendência escondida atrás de "está
