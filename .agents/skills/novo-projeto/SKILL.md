@@ -1,97 +1,56 @@
 ---
 name: novo-projeto
-description: >
-  Cria uma pasta de projeto nova com `CLAUDE.md` dedicado, depois de uma entrevista curta sobre
-  o projeto (cliente, objetivo, entregas previstas). Use quando o usuário disser "novo projeto",
-  "novo cliente", "/novo-projeto", "começar projeto pra X" ou pedir pra estruturar um trabalho novo.
+description: Abre cliente que fechou (contrato, entrada, acessos, a foto do antes, a pasta e o Hounder) ou a pasta de um lead ou projeto novo, no lugar certo do mapa. Use em "fechou", "novo cliente", "novo projeto", "abre a pasta do", "/novo-projeto".
 ---
 
-# /novo-projeto — Pasta de projeto novo com contexto dedicado
+# Novo projeto
 
-Quando o usuário começa um projeto novo (cliente, iniciativa, produto), cria uma pasta com `CLAUDE.md` próprio que herda contexto da raiz e adiciona o que é específico do projeto.
+**Objetivo:** o trabalho novo nasce no lugar certo, com o contexto que o próximo Claude precisa, e o Hounder bate com a
+pasta desde o primeiro dia. **Pronto quando:** a pasta existe com o `CLAUDE.md`, está na tabela de `clientes/README.md`
+(ou no README da pasta dela) e no Hounder com o `pasta_repo`.
 
-## Workflow
+## Onde nasce
 
-### Passo 1 — Entrevista (4 perguntas)
+| O que é | Onde |
+|---|---|
+| Cliente que fechou | `clientes/<nome>/` (lead que fecha sai de `_leads/` ou `_prototipos/` para cá) |
+| Lead em estudo | `clientes/_leads/<nome>/` |
+| Esboço para reunião com lead | `clientes/_prototipos/<nome>/` |
+| Ferramenta interna, produto, conteúdo da Horus | `ferramentas/<nome>/`, `produtos/<nome>/`, `marketing/` (o mapa do `README.md` da raiz) |
 
-1. "Qual o nome do projeto ou cliente?"
-2. "É um cliente novo, projeto interno ou iniciativa pessoal?"
-3. "Qual o objetivo principal? (uma frase)"
-4. "Que tipo de entrega vai ter? (ex: ads, site, conteúdo, automação, proposta — pode ser mais de uma)"
+Pasta nova na raiz do repositório não existe sem entrar antes no mapa do `README.md`: o hook `lugar` barra. Nome da
+pasta em minúsculas, com hífen e sem acento (`debora-reis`, `mb-barbearia`). Já existe pasta com esse nome: avise e
+pergunte se é para usar a mesma.
 
-### Passo 2 — Decidir local
+## A pasta
 
-Baseado na resposta 2:
+- `CLAUDE.md`: no topo, o estado em três linhas (o que é, onde está, o próximo passo) e as travas do cliente; depois,
+  "Onde está cada coisa". Herda tudo da raiz: não copie tom, regras nem contexto da agência.
+- `briefing.md`: o negócio, o objetivo, o público, a ação principal e o que foi combinado (escopo e preço decididos pelo
+  Marcelo). O que não se sabe vira `[FALTA]`.
+- `marca.md`: cor, fonte, logo e tom do cliente, com a fonte de cada um. Sem marca definida, diga isso no arquivo.
+- Subpasta só para entrega que existe (`site/`, `seo/`, `anuncios/`). Nada "para organizar depois".
+- A linha na tabela de `clientes/README.md`, com o conselho quando o setor é regulado: é dela que o hook `guarda` tira a
+  varredura de termos vetados.
 
-- **Cliente novo:** criar em `clientes/<Nome>/` (ou na pasta equivalente do perfil — ler `CLAUDE.md` da raiz pra confirmar a convenção)
-- **Projeto interno:** criar em `projetos/<nome>/` (criar `projetos/` se não existir)
-- **Iniciativa pessoal:** perguntar onde o usuário prefere
+## Cliente que fechou: o roteiro de entrada
 
-### Passo 3 — Estrutura básica
+Nasceu da tarefa do plano "Checklist de onboarding de cliente (contrato, entrada, acessos, foto do antes)".
 
-Criar a pasta com:
+- [ ] **Contrato:** `templates/contrato-padrao.md` com o escopo e o preço combinados. CPF, endereço e contrato assinado
+      ficam em `_gestao/`, fora do Git. O envio é do Marcelo.
+- [ ] **Entrada:** só conta quando cai na conta. Caiu: `hd_registrar_financeiro`. Combinada e não caída é pendência, com
+      data.
+- [ ] **Acessos:** perfil do Google, Instagram, domínio, hospedagem e o que o serviço pedir. Diga no dossiê quem tem cada
+      acesso; senha nunca vai para o repositório nem para o chat.
+- [ ] **A foto do antes** (o marco zero, para provar o resultado depois): posição no Maps e na busca, nota e número de
+      avaliações, seguidores, site atual e o que as IAs respondem sobre o negócio. Vai para `clientes/<nome>/marco-zero.md`,
+      com a data e os prints.
+- [ ] **Hounder:** relação cliente, estágio Ganho, o negócio com o valor, o `pasta_repo` e as primeiras tarefas com data,
+      incluindo a de medir em 30 dias.
+- [ ] **O primeiro passo da entrega:** site pela `/criar-site`, Google pela `/seo`, anúncio pelo manual de `_memoria/trafego/`.
 
-- `CLAUDE.md` do projeto (instruções herdadas + específicas)
-- `briefing.md` (com o que foi coletado na entrevista)
-- Subpastas conforme as entregas mencionadas (ex: se mencionou "ads e conteúdo", criar `ads/` e `conteudo/`)
+## Fechar
 
-### Passo 4 — Conteúdo do `CLAUDE.md` do projeto
-
-Template:
-
-```markdown
-# [Nome do projeto]
-
-> Projeto criado em [data]. Pasta dedicada — instruções aqui sobrescrevem as da raiz quando relevantes.
-
-## Sobre
-
-[Objetivo da resposta 3]
-
-## Tipo
-
-[Cliente novo / Projeto interno / Iniciativa pessoal]
-
-## Entregas previstas
-
-- [entrega 1 da resposta 4]
-- [entrega 2 da resposta 4]
-- ...
-
-## Onde salvar o que
-
-- Briefings e contexto: nessa pasta na raiz
-- Entregas: cada subpasta criada (ads/, conteudo/, site/, etc.)
-
-## Contexto que herda da raiz
-
-Esse projeto herda automaticamente o tom de voz, marca e contexto do negócio definidos em `_memoria/` e `identidade/` da raiz. Não duplicar essas informações aqui.
-
-## Específico desse projeto
-
-[Vazio — preencher com regras que valem só pra esse projeto, conforme for descobrindo]
-```
-
-### Passo 5 — Hounder
-
-Cliente ou lead novo entra no Hounder com a pasta: `hd_salvar_empresa` com `pasta_repo` (ex.: `clientes/<nome>`). É por
-esse campo que o `MENSAGENS.md` cai na pasta certa.
-
-### Passo 6 — Resumo
-
-Responder pro usuário:
-
-```
-Pasta criada: [caminho]
-✓ CLAUDE.md do projeto
-✓ briefing.md
-✓ Subpastas: [lista]
-
-Quando for trabalhar nesse projeto, abre o terminal já dentro da pasta — assim eu carrego o CLAUDE.md específico junto com o da raiz.
-```
-
-## Regras
-
-- Nome de pasta: usar o nome como o usuário falou, sem normalizar agressivamente (manter acentos, espaços viram hífen, mas o nome reconhecível)
-- Não criar subpastas que não foram pedidas ("pra organizar melhor"). Só o que foi mencionado nas entregas
-- Se o cliente/projeto já existe (pasta com mesmo nome), avisar e perguntar se é pra adicionar dentro ou criar com sufixo
+Diga o que foi criado, o que ficou `[FALTA]` e qual é o próximo passo. Lembre o Marcelo de abrir o terminal na raiz do
+`HorusOS`: o `CLAUDE.md` da pasta do cliente carrega quando o trabalho mexe nela.

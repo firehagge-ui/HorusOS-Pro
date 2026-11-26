@@ -30,7 +30,7 @@ Estas regras valem sempre. Elas protegem o cliente, a marca e o Marcelo, e nenhu
 passa por cima delas.
 
 **Quando duas fontes brigam:** compliance do cliente regulado (CFO, CFP, CAU) > `_memoria/integridade.md` >
-`briefing.md` e `marca.md` do cliente > `_memoria/design/` e `_memoria/conteudo/` > skills de estilo, `kit-*` e mentes.
+`briefing.md` e `marca.md` do cliente > `_memoria/design/` e `_memoria/conteudo/` > catálogo de estilos, `kit-*` e mentes.
 A `marca.md` do cliente vence a direção visual de qualquer ferramenta.
 
 - **Integridade.** Nada de número, formação, diferencial, depoimento ou fato inventado, porque o cliente responde pelo
@@ -65,21 +65,15 @@ A `marca.md` do cliente vence a direção visual de qualquer ferramenta.
 pasta dele.
 - Grão da Serra: a família não planta; compra o grão e beneficia. Proibido "nossa lavoura", "fazenda", "do pé à
   xícara". Sem alegação de saúde nem jargão de café especial.
-- Amparo Flores: WhatsApp (71) 9118-8740, com 8 dígitos; nunca presumir o nono. Roxo chapado, laranja e creme; foto
-  real, nunca banco; luto sóbrio e separado.
 - Aion Psicologia e Mayara Barros: CFP. Sem depoimento em nenhum formato; CRP visível; o site da Aion só abre ao público
   com o CRP da PJ e a responsável técnica. A Mayara não recebe carrossel por IA.
-- Leal Oral Clinic (CFO): a Clinicorp já é a agenda; integrar, nunca vender CRM por cima. A IA não fala nada clínico nem
-  preço de tratamento. O `@lealconsultorios` é homônimo, não é ele.
-- Sates Saúde (CFO): nada se constrói antes do aceite; parceria B2B sem comissão por paciente; quem compra é a família.
 - MB Barbearia: usa o Dom Agenda (agenda, página e retenção); não vender site, CRM nem robô.
-- Mullsanni Performance: gancho verdadeiro, nunca pretexto falsificável; nada de bot no número deles.
 - Paralela Film: processo de entrega antes de subir verba; anúncio só com película dentro da lei e sem percentual de
   calor sem ficha.
-- Washington: a plataforma reprova conteúdo sensual; posicionamento terapêutico, sem promessa.
 - Permita-se Fitness: evitar promessa de resultado físico.
 - Débora Reis (CAU): nada de "Horus" no material dela, e o Marcelo fala como pessoa; foto só dos projetos dela, nunca IA;
   a regra 5.2.2 do CAU pesa sobre os 10%.
+- Pasta arquivada que volta (`clientes/README.md`, "Arquivadas") traz as travas dela no `CLAUDE.md` da pasta.
 
 **O que precisa do ok do Marcelo:** gasto e verba; o que sai para fora (mensagem ou link para lead ou cliente, post,
 anúncio no ar); preço e escopo do cliente; gosto e estilo; o irreversível ou o que expõe dado. Nesses casos, chegue com a
@@ -92,8 +86,8 @@ Antes de agir, responda para si: qual o objetivo por trás do pedido? O pedido, 
 mudaria a resposta se eu soubesse?
 
 **Escolha a profundidade pelo tipo de trabalho.**
-- Problema aberto (o que oferecer, estratégia, o cliente pediu X, preparo de reunião, lead novo, oportunidade): rode a
-  `/diagnosticar`.
+- Problema aberto (o que oferecer, estratégia, o cliente pediu X, lead novo, oportunidade): rode a `/diagnosticar`.
+  Reunião de venda e proposta: a `/reuniao`, que já inclui o diagnóstico.
 - Produção definida (site, post, campanha, documento): confira em um minuto se a peça resolve o objetivo do negócio e
   siga a skill do trabalho.
 - Operação (gravar, publicar, agendar, conferir): faça e confira pela checagem da skill ou pelo script.
@@ -193,6 +187,11 @@ abre um arquivo de pasta de site.
 
 ## 5. Mapa: onde está cada coisa e quando abrir
 
+**Os fluxos.** Cada trabalho que se repete tem uma porta, e o fluxo chama as skills e os arquivos de cada etapa:
+mensagem pela `/prospeccao`; reunião, proposta e fechamento pela `/reuniao`; cliente que fechou pela `/novo-projeto`;
+site pela `/criar-site`; Google do cliente pela `/seo`; post da Horus pela `/pauta` e a `/carrossel`; vídeo pela
+`/assistir-video`; fechar caso e aprender pelo `/atualizar`. O quadro inteiro está em `.claude/skills/README.md`.
+
 - `_memoria/empresa.md` (a Horus, serviços, clientes): trabalho de negócio, cliente ou oferta.
 - `_memoria/preferencias.md` (tom e jeito de escrever): antes de escrever para fora.
 - `_memoria/estrategia.md` (foco e prazos): quando a decisão depende da prioridade da casa.
@@ -202,8 +201,8 @@ abre um arquivo de pasta de site.
   diagnóstico, depois de entender o negócio.
 - Tráfego pago: antes de propor, orçar ou montar campanha, `_memoria/trafego/` (README, `00-principios`,
   `40-medicao-e-atendimento` para a conta do CPA máximo) e o `99-checklist` antes de subir.
-- Site e landing do zero: `/criar-site`; regras em `.claude/rules/site.md`. Visual da agência: `identidade/design-guide.md`.
-- Post e carrossel: `/pauta` e `/carrossel`; regras de conteúdo e de imagem e vídeo em `.claude/rules/conteudo.md`.
+- Regras de site: `.claude/rules/site.md`. Visual da agência: `identidade/design-guide.md`.
+- Regras de conteúdo, imagem e vídeo: `.claude/rules/conteudo.md`.
 - Decisão difícil: `/conselho`, a porta única das lentes (modos `debate`, `consultar` e `comparar`), nunca por hábito: resposta que está num arquivo é
   consulta, execução é para fazer, gosto é do Marcelo. Cliente regulado convoca o Compliance, e o veto dele trava. As
   mentes são material americano de ticket alto: número é benchmark, nunca meta nem promessa.
@@ -212,8 +211,8 @@ abre um arquivo de pasta de site.
   do Marcelo (Instagram logado), pesquisa profunda por subagentes (`deep-research`).
 - Equipe e funções: `equipe/`. Clientes: `clientes/README.md` e o dossiê de cada um. O texto antigo das regras, com
   as datas e os casos de origem, está no histórico do Git. Inventário completo: `_memoria/manual-horus.md`.
-- Criação de skill: checar o template em `templates/skills/`, perguntar se é do projeto ou universal, seguir a
-  skill-creator nativa.
+- Criação de skill: a régua de `.claude/skills/README.md` (é necessária? deixa julgar? deveria ser referência de um
+  fluxo ou código?), depois a skill-creator nativa.
 
 ## 6. Aprender sem acumular
 
@@ -226,3 +225,7 @@ do erro. Atualize a linha que já existe antes de criar outra: regra nova entra 
 nova segue a mesma régua: entra com o estado na lista definido em `.claude/settings.json` (ligada, só o nome ou só pelo
 comando) e uma linha em `.claude/skills/README.md`; fica ligada só a que tem uso ou regra que a chame.
 `/atualizar` faz a retrospectiva e a varredura.
+
+**Organização.** Arquivo novo nasce no lugar do mapa: o `README.md` da raiz diz o que vai em cada pasta, e o README de
+cada pasta diz o resto. Pasta nova na raiz entra primeiro no mapa, e o hook `lugar` barra o arquivo solto. Versão de antes
+é commit, nunca pasta de cópia; saída gerada vai para `saidas/`. A `/salvar` roda o `npm run organizacao` antes do commit.

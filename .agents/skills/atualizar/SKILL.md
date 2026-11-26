@@ -41,7 +41,7 @@ diferente do que eu recomendei.
 | Conversas no PC | `node .claude/skills/atualizar/scripts/mensagens-do-marcelo.cjs --termo "<cliente>" --desde AAAA-MM-DD --contexto` | Cada correção, pergunta e elogio, com o que eu tinha dito logo antes |
 | Ficha no Hounder | `hd_empresa`: linha do tempo + `whatsapp_ultimas` | **O que ele de fato mandou**, para comparar com o rascunho que eu dei. É o sinal mais fácil de perder |
 | Dossiê do cliente | `clientes/<nome>/CLAUDE.md` e `PLANO.md` | As rodadas e as decisões registradas |
-| Versões guardadas | `versoes/antes-*` e `git log` / `git status` | Cada backup marca uma rodada de correção. Contar as rodadas mede o retrabalho |
+| Versões | `git log --format="%cs %s" -- clientes/<nome>/site` e `git status` | Cada commit de "antes" marca uma rodada de correção. Contar as rodadas mede o retrabalho |
 | Resultados reais | Hounder: `hd_mensagens` (enviadas, respondidas e sem resposta), negócios ganhos e perdidos com o motivo (`hd_empresa`), métricas de post (`hd_instagram_snapshot`), tarefas cumpridas (`hd_tarefas`) | **O que funcionou de fato.** Resultado medido vale mais que opinião: o acerto que se repete vira regra com o número junto, e o erro que custou resultado vem primeiro na lista |
 | Sessões na nuvem | Não ficam no PC. O que veio delas está no Hounder (notas "o que ficou só na pasta") e no dossiê | |
 
@@ -144,8 +144,10 @@ retrospectiva tocou.
 - memória automática: `MEMORY.md` e os arquivos dela, conferindo que cada arquivo ou ferramenta citada ainda existe.
 
 **Passos:**
-1. **Levantamento:** pastas em `clientes/`, skills em `.claude/skills/` e arquivos dos últimos 30 dias. A data de hoje
-   é a régua para prazo vencido.
+1. **Levantamento:** `npm run organizacao` primeiro. Ele confere as pastas da raiz contra o mapa do `README.md`, os
+   clientes contra a tabela, as skills contra o índice, os links das instruções e o lixo no Git; cada erro se corrige ou
+   vira pendência dita. É a conferência de estrutura da versão original do MazyOS, agora em código. Depois, os arquivos
+   dos últimos 30 dias. A data de hoje é a régua para prazo vencido.
 2. **Reconciliação:** clientes, serviços, ferramentas e foco batem com o workspace? O placar do detector tem um dono só
    (`_memoria/design/README.md`)?
 3. **Contradição:** o mesmo fato dito de dois jeitos (versão, placar, status, decisão). Marcar os dois pontos e dizer

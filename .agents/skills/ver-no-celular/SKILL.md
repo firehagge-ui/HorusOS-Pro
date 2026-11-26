@@ -22,7 +22,7 @@ ao ler o arquivo). Neste repositório é
 ### 1. Descubra o que servir
 
 A pasta do site (a que tem `index.html`). Se o Marcelo não disser qual, use a do
-trabalho atual da conversa (ex.: `clientes/mullsanni-performance/site`). Sirva a **pasta**,
+trabalho atual da conversa (ex.: `clientes/grao-da-serra/site`). Sirva a **pasta**,
 não o arquivo, para os assets relativos (`assets/…`) carregarem por HTTP.
 
 ### 2. Suba o servidor EM SEGUNDO PLANO
