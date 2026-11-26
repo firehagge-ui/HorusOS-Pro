@@ -1176,7 +1176,7 @@ erro em lugar nenhum. Regra: **se você criou uma regra mais específica para um
 repita essa especificidade em TODOS os breakpoints.** E medir: comparar
 `documentElement.scrollWidth` com `clientWidth` a 390px pega isso em um comando.
 
-## O `detect.mjs` empacotado pode ser um no-op silencioso (09/09/2026)
+## O `detect.mjs` empacotado pode ser um no-op silencioso (09/09/2026; o arquivo local saiu, vale o `npx`)
 
 `node .claude/skills/impeccable/scripts/detect.mjs <alvo>` retornou **exit 0 sem
 imprimir nada** — inclusive contra um arquivo de teste propositalmente péssimo (texto de

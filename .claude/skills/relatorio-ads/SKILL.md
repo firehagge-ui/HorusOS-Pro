@@ -57,7 +57,7 @@ Se faltar coluna crítica (Conversões / Resultados), avisar e seguir só com tr
 
 ### Passo 2 — Comparar com a semana anterior
 
-Buscar em `marketing/campanhas/relatorios/` o relatório anterior. Se existir, calcular variação semana vs semana:
+Buscar na pasta de saída o relatório anterior. Se existir, calcular variação semana vs semana:
 
 - Investimento total
 - Cliques / Impressões
@@ -130,7 +130,7 @@ Lista curta (3-5 itens) de ações concretas:
 ### Passo 7 — Salvar
 
 ```
-marketing/campanhas/relatorios/<YYYY-MM-DD>-relatorio.md
+<saída>/<AAAA-MM-DD>-relatorio.md
 ```
 
 Frontmatter com:
@@ -151,7 +151,7 @@ Esse frontmatter facilita comparações futuras com scripts e a leitura de longo
 
 Mostrar o resumo executivo direto no chat (Passos 3 + 5 + 6) e apontar pro arquivo completo:
 
-> "Relatório completo em `marketing/campanhas/relatorios/<data>-relatorio.md`. Quer que eu envie por email pro cliente?"
+> "Relatório completo em `<saída>/<data>-relatorio.md`. Quer a mensagem para o cliente?" (a mensagem passa pela `/prospeccao`)
 
 Se sim, a mensagem para o cliente passa pela `/prospeccao`, com o resumo executivo e o link ou anexo.
 

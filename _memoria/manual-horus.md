@@ -35,9 +35,8 @@ nada (trabalho em `_memoria/` e briefing é silencioso). Os slides de carrossel 
 testados e **não** dão falso positivo, apesar do piso de 34px.
 
 **Versões visualmente divergentes (não só reskin):** o 4.0 tem o torneio de conceitos —
-`node .claude/skills/impeccable/scripts/concept-seed.mjs --scope direction --mode
-<persuade|operate|read|experience>` de dentro da pasta do cliente (usa `process.cwd()` e
-exige `PRODUCT.md` ali). Sem rodar esse script, as versões convergem pro padrão (foi o que
+pedido pela própria skill `impeccable` (o script local `concept-seed.mjs` não vem na versão instalada; exige
+`PRODUCT.md` na pasta do cliente). Sem rodar esse script, as versões convergem pro padrão (foi o que
 aconteceu nas primeiras tentativas do Grão da Serra).
 
 **Comandos por risco:**

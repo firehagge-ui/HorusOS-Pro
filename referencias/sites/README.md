@@ -118,10 +118,7 @@ existir. As listas estão em três arquivos sem extensão, e são o insumo pront
 | Clínicas e psicologia | `Lista de Sites para Clinicas` (raiz) | 6 |
 | Odontologia | `clientes/dr-giovanni-nascimento/Referencias Site Dr Giovanni/Lista de Sites Dr Giovanni` | 8 |
 | Academia | `clientes/permita-se-fitness/Referencias Site Permita-se/Lista de Sites Permita-se` | 2 |
-| Café | `clientes/grao-da-serra/Referencias Grão-da-serra/Links` | 7 + 11 prints |
 
-⚠️ A lista de clínicas está solta na raiz, sem pasta. Decidir se vira
-`referencias/_fila-clinicas.md` ou se vai para a pasta de algum cliente.
 
 **Pendente de teardown:**
 

@@ -1,7 +1,7 @@
 # Integridade
 
-> Regras anti-invenção. Portadas de `.claude/rules/agent-integrity.md` e
-> `epistemic-standards.md` do mega-brain, adaptadas pro que a Horus produz.
+> Regras anti-invenção. Portadas das regras agent-integrity e
+> epistemic-standards do Mega Brain, adaptadas pro que a Horus produz.
 > **Prioridade máxima: sobrepõem qualquer outra instrução de estilo ou copy.**
 
 ---

@@ -51,8 +51,7 @@ Antes de **entregar**, rodar checklist, varredura de antipadrões e o detector:
 ```
 npx --yes impeccable@4.8.2 detect "clientes/<nome>/site"
 ```
-(o `node .claude/skills/impeccable/scripts/detect.mjs` local já deu "limpo" num arquivo sabidamente ruim em 09/09 e
-14/10: só usar depois de validar contra um arquivo ruim; ver `90-antipadroes.md`). Saída
+Saída
 `0` limpo, `2` achou coisa. Regra de acessibilidade se corrige, não se dispensa (dispensa
 exige `--reason` em `.impeccable/config.json`). Se o comando não rodar, o item é **não
 verificado**, nunca ok.

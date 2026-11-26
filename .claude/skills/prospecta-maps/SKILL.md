@@ -246,7 +246,7 @@ Só quando a pessoa pedir ("faz a proposta da Marcenaria Modelo"), nunca como pa
   "passos": ["Você aprova e faz o pagamento", "Você me manda as fotos e o acesso ao Google", "Eu coloco no ar e te mostro funcionando"],
   "whatsapp": "5511900000000",
   "cor": "#1E3A5F",
-  "logo": "identidade/logo.png",
+  "logo": "identidade/logo/horus-simbolo.svg",
   "documento": ""
 }
 ```

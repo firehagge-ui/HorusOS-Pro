@@ -39,11 +39,11 @@ Se o usuário não passou briefing, perguntar:
 5. **Objetivo:** ligações / WhatsApp / formulário / visita?
 6. **Site/landing page** existe? URL?
 
-Se já existe `marketing/seo/06-google-ads.md` (criado pelo `/seo`), usar como base — pular as perguntas que já foram respondidas lá.
+Se já existe o `06-google-ads.md` da `/seo` na pasta do cliente, usar como base — pular as perguntas que já foram respondidas lá.
 
 ### Passo 2 — Pesquisa de palavras-chave
 
-Se já existe `marketing/seo/01-pesquisa-demanda.md`, usar o top 10-20 de termos prioritários (intenção transacional + comercial).
+Se já existe o `01-pesquisa-demanda.md` da `/seo` na pasta do cliente, usar o top 10-20 de termos prioritários (intenção transacional + comercial).
 
 Se não existe, gerar:
 - 30-50 termos-semente baseados no briefing
@@ -124,7 +124,7 @@ Gerar arquivo `configuracoes.md` com:
 Estrutura de pastas final:
 
 ```
-marketing/campanhas/google-ads-<YYYY-MM-DD>/
+<saída>/google-ads-<AAAA-MM-DD>/
   campanhas.csv          ← linha por campanha
   grupos.csv             ← linha por grupo de anúncio
   keywords.csv           ← keywords + match type
@@ -145,7 +145,7 @@ marketing/campanhas/google-ads-<YYYY-MM-DD>/
 Mostrar pro usuário:
 
 ```
-✓ Campanha pronta: marketing/campanhas/google-ads-<YYYY-MM-DD>/
+✓ Campanha pronta: <saída>/google-ads-<AAAA-MM-DD>/
 
 Estrutura:
 - <N> campanhas
