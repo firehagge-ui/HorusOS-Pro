@@ -300,8 +300,8 @@ Estes scripts só ingerem **arquivo ou pasta**. Quando a fonte é o site atual d
 cliente, um print ou uma referência visual, não há caminho aqui — e é o caso mais
 comum em projeto real.
 
-A skill **design-dna** (`npx skills add zanwei/design-dna`) fecha isso: extrai de
-imagem ou URL um JSON em três dimensões — tokens mensuráveis, estilo qualitativo
+A `/estudar-site` fecha isso: estuda a imagem ou a URL e escreve o teardown. Se precisar de
+um JSON em três dimensões — tokens mensuráveis, estilo qualitativo
 e **efeitos visuais** (WebGL, partícula, shader, scroll). As duas primeiras mapeiam
 quase campo a campo no que um design system daqui já guarda; a terceira o acervo
 não tem, e vale acrescentar ao `item.json` em vez de descartar.

@@ -3,7 +3,7 @@ name: abrir
 description: >
   Abre uma sessão de trabalho carregando a memória do negócio (empresa, preferências, estratégia, identidade)
   e devolve um resumo curto pro usuário. Use quando o usuário disser "abrir",
-  "começar o dia", "/abrir" ou no primeiro turno de uma sessão depois do /instalar.
+  "começar o dia", "/abrir" ou no primeiro turno do dia.
 ---
 
 # /abrir — Abertura de sessão
@@ -18,9 +18,8 @@ Curto e direto. O objetivo é carregar contexto e devolver uma síntese de uma f
    - `_memoria/estrategia.md`
    - `identidade/design-guide.md` (só pra saber se está preenchido ou em branco)
 
-2. Se algum dos três primeiros estiver em branco (placeholder), responder:
-   > "Vi que `_memoria/<arquivo>.md` ainda não foi preenchido. Quer rodar `/instalar` agora?"
-   E parar.
+2. Se algum dos três primeiros estiver em branco (placeholder),
+   diga em uma linha qual arquivo falta preencher e siga com o que existe.
 
 3. Puxar as tarefas no Hounder (`mcp__hound-dog__hd_tarefas`, padrão = abertas). Separar
    **atrasadas** (prazo antes de hoje) e **de hoje**. É a cobrança combinada com o Marcelo
