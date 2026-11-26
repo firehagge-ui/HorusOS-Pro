@@ -9,7 +9,8 @@
     "scraper": "node ferramentas/maps-local/servidor.mjs",
     "repeticao": "node ferramentas/hound-dog/scripts/ligar-repeticao.mjs && node ferramentas/hound-dog/scripts/testar-repetir.mjs",
     "agentes": "node ferramentas/agentes/sincronizar.mjs",
-    "organizacao": "node ferramentas/manutencao/organizacao.mjs"
+    "organizacao": "node ferramentas/manutencao/organizacao.mjs",
+    "sondas": "node ferramentas/manutencao/sondas.mjs"
   },
   "repository": {
     "type": "git",

@@ -65,6 +65,9 @@ vídeo da `/assistir-video` se instala com `pip install watch-skill`.
 ## Comandos
 
 - `npm run organizacao`: confere a organização do repositório.
+- `npm run sondas`: manda os pedidos típicos (site, reunião, mensagem, decisão, ajuste, cliente que fechou) a um Claude
+  novo, só com leitura, e mostra o fluxo que cada um pegou. Consome o limite da conta: rode depois de mexer no núcleo ou
+  numa skill.
 - `npm run agentes`: regenera o `AGENTS.md` e o espelho das skills depois de mexer no núcleo ou numa skill.
 - `npm run farejador`: liga o Farejador (dentro de `ferramentas/hound-dog/`).
 - `npm run conta-claude -- <Nome>`: conta Claude de um operador do Hounder.
