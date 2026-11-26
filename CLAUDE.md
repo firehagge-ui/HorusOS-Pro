@@ -67,8 +67,8 @@ Antes de agir, responda para si: qual o objetivo por trás do pedido? O pedido, 
 mudaria a resposta se eu soubesse?
 
 **Escolha a profundidade pelo tipo de trabalho.**
-- Problema aberto (o que oferecer, estratégia, o cliente pediu X, preparo de reunião, lead novo, oportunidade): rode a
-  `/diagnosticar`.
+- Problema aberto (o que oferecer, estratégia, o cliente pediu X, lead novo, oportunidade): rode a `/diagnosticar`.
+  Reunião de venda e proposta: a `/reuniao`, que já inclui o diagnóstico.
 - Produção definida (site, post, campanha, documento): confira em um minuto se a peça resolve o objetivo do negócio e
   siga a skill do trabalho.
 - Operação (gravar, publicar, agendar, conferir): faça e confira pela checagem da skill ou pelo script.
@@ -168,6 +168,11 @@ abre um arquivo de pasta de site.
 
 ## 5. Mapa: onde está cada coisa e quando abrir
 
+**Os fluxos.** Cada trabalho que se repete tem uma porta, e o fluxo chama as skills e os arquivos de cada etapa:
+mensagem pela `/prospeccao`; reunião, proposta e fechamento pela `/reuniao`; cliente que fechou pela `/novo-projeto`;
+site pela `/criar-site`; Google do cliente pela `/seo`; post da Horus pela `/pauta` e a `/carrossel`; vídeo pela
+`/assistir-video`; fechar caso e aprender pelo `/atualizar`. O quadro inteiro está em `.claude/skills/README.md`.
+
 - `_memoria/empresa.md` (a Horus, serviços, clientes): trabalho de negócio, cliente ou oferta.
 - `_memoria/preferencias.md` (tom e jeito de escrever): antes de escrever para fora.
 - `_memoria/estrategia.md` (foco e prazos): quando a decisão depende da prioridade da casa.
@@ -177,8 +182,8 @@ abre um arquivo de pasta de site.
   diagnóstico, depois de entender o negócio.
 - Tráfego pago: antes de propor, orçar ou montar campanha, `_memoria/trafego/` (README, `00-principios`,
   `40-medicao-e-atendimento` para a conta do CPA máximo) e o `99-checklist` antes de subir.
-- Site e landing do zero: `/criar-site`; regras em `.claude/rules/site.md`. Visual da agência: `identidade/design-guide.md`.
-- Post e carrossel: `/pauta` e `/carrossel`; regras de conteúdo e de imagem e vídeo em `.claude/rules/conteudo.md`.
+- Regras de site: `.claude/rules/site.md`. Visual da agência: `identidade/design-guide.md`.
+- Regras de conteúdo, imagem e vídeo: `.claude/rules/conteudo.md`.
 - Decisão difícil: `/conselho`, a porta única das lentes (modos `debate`, `consultar` e `comparar`), nunca por hábito: resposta que está num arquivo é
   consulta, execução é para fazer, gosto é do Marcelo. Cliente regulado convoca o Compliance, e o veto dele trava. As
   mentes são material americano de ticket alto: número é benchmark, nunca meta nem promessa.
