@@ -30,6 +30,12 @@ plugins) desde abril/2025 — pode usar comercialmente sem licença.
 **Não vendorizados** (WebGL de fundo, pesados demais pra versionar): Vanta.js e
 Unicorn Studio entram por embed quando a peça pedir — ver `snippets/background-webgl.md`.
 
+**`scrollcraft/`** (desde 25/11/2026, era skill): o site em que a rolagem é a linha do tempo, com vídeo quadro a quadro
+sob a roda do mouse, seções presas, trilhos que andam de lado e título que se monta. Motor em `engine/`, método em
+`METODO.md`, conferência por print da própria rolagem em `scripts/shoot.mjs`. Só quando o plano pede uma experiência, e
+não um documento (marca de produto, lugar que se vende pela vista). O vídeo vem da filmagem do cliente ou do Google
+Flow; a geração pela kie.ai é paga e passa pelo ok do Marcelo. IA nunca no objeto que o cliente vende.
+
 ---
 
 ## Como incluir num site

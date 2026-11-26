@@ -11,7 +11,7 @@ Estas regras valem sempre. Elas protegem o cliente, a marca e o Marcelo, e nenhu
 passa por cima delas.
 
 **Quando duas fontes brigam:** compliance do cliente regulado (CFO, CFP, CAU) > `_memoria/integridade.md` >
-`briefing.md` e `marca.md` do cliente > `_memoria/design/` e `_memoria/conteudo/` > skills de estilo, `kit-*` e mentes.
+`briefing.md` e `marca.md` do cliente > `_memoria/design/` e `_memoria/conteudo/` > catálogo de estilos, `kit-*` e mentes.
 A `marca.md` do cliente vence a direção visual de qualquer ferramenta.
 
 - **Integridade.** Nada de número, formação, diferencial, depoimento ou fato inventado, porque o cliente responde pelo

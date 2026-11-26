@@ -64,7 +64,7 @@
   "skillOverrides": {
     "orca-computer-use": "name-only",
     "orchestration": "name-only",
-    "ui-ux-pro-max": "user-invocable-only",
+    "ui-ux-pro-max": "name-only",
     "abrir": "name-only",
     "anuncio-google": "name-only",
     "comparar": "name-only",

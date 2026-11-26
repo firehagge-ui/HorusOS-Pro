@@ -165,7 +165,7 @@ Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Ori
 | `references/ganchos-e-estruturas.md` | Passos 2 e 3: fórmulas de gancho, espinha dos slides, estruturas prontas, legenda, séries |
 | `references/gatilhos.md` | Passo 3: gatilho mental com trava ética |
 | `../prospeccao/references/fala-humana.md` | Passo 3: guia único de fala humana da casa, com a parte de post (desde 03/11/2026) |
-| `references/estudar-referencia.md` | Quando chegar link de post/reel ou a pauta pedir "o que está funcionando" |
+| `references/estudar-referencia.md` | Quando chegar link de post/reel ou a pauta pedir "o que está funcionando". Reel e vídeo: a `/assistir-video` tira os quadros e a fala antes |
 
 Mentes pra profundidade, sem rito: Cialdini (gatilho), Hormozi (oferta), Voss (frase de objeção)
 via `/consultar`. Personas de copy (Ogilvy, Schwartz, Halbert) na prateleira

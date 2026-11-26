@@ -1,62 +1,38 @@
 # Catálogo de estilos visuais
 
-> Mapa das skills de design do Horus OS. Serve pra o Claude (e pra você) saber
-> **qual skill puxar** ao produzir uma peça. Não é decoração — é o índice que
-> conecta um pedido ("cria no estilo editorial") à skill certa.
+> Vocabulário de direções visuais da casa, agrupado por vibe. **Os nomes não são skills** (as skills de estilo do molde
+> antigo saíram em agosto de 2026): cada um descreve um sotaque que você traduz em tokens (cor por papel, par de fontes,
+> raio, ritmo) no plano da etapa 2 da `/criar-site`.
 >
-> Regra de ouro: a identidade do CLIENTE (`clientes/<nome>/marca.md`) sempre
-> manda. O estilo daqui é só o "sotaque" visual — nunca sobrescreve cor, fonte
-> ou logo já definidos na marca do cliente. Estilo preenche o que a marca
-> deixou em aberto.
+> Regra de ouro: a identidade do cliente (`clientes/<nome>/marca.md`) sempre manda. O estilo daqui preenche só o que a
+> marca deixou em aberto, nunca sobrescreve cor, fonte ou logo já definidos.
 
 ---
 
-## Como o Claude escolhe um estilo
+## Como escolher
 
-1. **Cliente tem estilo definido em `marca.md`?** → usa esse. Fim.
-2. **O usuário nomeou um estilo?** (ex: "no estilo editorial", "mais brutalista")
-   → puxa a skill daquele estilo (Skill tool) e aplica os tokens.
-3. **Ninguém definiu?** → o Claude olha o segmento/vibe do cliente, escolhe UM
-   grupo abaixo, sugere 1-2 estilos e **pergunta antes** de produzir.
+1. **O cliente tem estilo na `marca.md`?** Use esse.
+2. **O Marcelo nomeou um estilo** ("no estilo editorial", "mais brutalista")? Ache o nome abaixo e traduza a vibe em
+   tokens no plano.
+3. **Ninguém definiu?** Olhe o segmento e a vibe do cliente, escolha um grupo, sugira 1 ou 2 estilos e pergunte antes
+   de produzir.
 
-Sempre **UM estilo por peça.** Nunca misturar dois. Se o estilo escolhido brigar
-com a `marca.md` do cliente, a marca vence.
+Um estilo por peça. Se ele brigar com a `marca.md`, a marca vence.
 
----
+## Ferramentas que ajudam a decidir
 
-## Tier 1 — Ferramentas de design (não são estilos)
-
-Essas são meta-skills. Aparecem sempre que fizer sentido, independente do estilo:
-
-| Skill | Pra quê |
+| Ferramenta | Pra quê |
 |---|---|
-| `ui-ux-pro-max` | Banco de dados pesquisável: 80+ estilos, paletas, pares de fonte, UX. Use pra **descobrir** paleta/fonte quando a marca do cliente for vaga. |
-| `taste-skill` | Anti-template. Use ao criar **site / landing page / portfólio** pra não sair com cara de IA genérica. |
-| `dataviz` | Gráficos e visualização de dados (relatórios de ads, dashboards). |
-| `shadcn` | Componentes React/Tailwind. **Só** se o cliente for construir site/CRM em React — não serve pra carrossel/post. |
-
----
-
-## Tier 1.5 — Extensões técnicas (pacote taste-skill, GitHub leonxlnx/taste-skill)
-
-Instaladas junto com o `taste-skill`. Não são "estilos de marca" (Tier 2) — são
-ferramentas/técnicas de execução. Usar com critério, sem quebrar a regra de UM
-estilo por peça nem a marca do cliente:
-
-| Skill | Pra quê |
-|---|---|
-| `brandkit` | Geração de imagem pra brand-kit/logo/identidade visual (boards, decks). |
-| `gpt-tasteskill` | Motor alternativo ao taste-skill: estrutura AIDA rígida + GSAP pesado (pin/scrub/stack). Landing pages mais "cinematográficas". |
-| `image-to-code-skill` | Gera a imagem de referência primeiro, analisa, só depois implementa o código a partir dela. |
-| `imagegen-frontend-web` / `imagegen-frontend-mobile` | Geram só imagens de referência (web ou app mobile) — não escrevem código. Uma imagem por seção/tela. |
-| `output-skill` | Força saída completa em tarefas grandes de código, sem truncar nem deixar placeholder. |
+| `ui-ux-pro-max` | Banco pesquisável de estilos, paletas e pares de fonte, para quando a marca do cliente é vaga |
+| `kit-cor` e `kit-tipo` | Paleta por papel com contraste medido; par de fontes com a licença conferida (sempre) |
+| `dataviz` | Gráfico e visualização de dados (relatório de anúncio, painel) |
+| `_biblioteca/motion/` | O arsenal de movimento, com a régua em `_memoria/design/60-motion.md` |
 
 ---
 
 ## Tier 2 — Estilos de marca (escolha UM)
 
-Cada nome abaixo é uma skill em `.claude/skills/<nome>/`. São guias de tokens
-(cores, fontes, regras). Agrupados por vibe:
+Cada nome é uma direção, não uma skill: traduza a vibe em tokens no plano. Agrupados por vibe:
 
 ### ⬛ Premium & Elegante
 *High-ticket, clínicas, advocacia, estética, arquitetura, joalheria, imóveis de luxo.*
