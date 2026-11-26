@@ -5,7 +5,7 @@
 > no repositório e vira contexto na próxima vez.
 >
 > Use a skill `/estudar-site <url>` para transformar uma URL em teardown dentro
-> de `referencias/`.
+> de `referencias/sites/`.
 
 ---
 

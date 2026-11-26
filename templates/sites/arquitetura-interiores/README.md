@@ -8,9 +8,9 @@
 ## Por que cada seção existe
 
 O porquê de cada parte, comparado com dez sites de arquitetura e interiores, está no diagnóstico
-`clientes/_prototipos/debora-reis/PROPOSITO-DAS-SECOES.md`. Os estudos estão em `referencias/` (Stanzza, Tecnoarreda,
+`clientes/debora-reis/PROPOSITO-DAS-SECOES.md`. Os estudos estão em `referencias/sites/` (Stanzza, Tecnoarreda,
 Telha Clarke, Pelizzari, Simone Katherine, Storey, Paula Müller, Natália Salla, Duda Senna, Normal is Boring) e em
-`referencias/arquitetura-awwwards-2026-10.md`. **Ler antes de preencher.**
+`referencias/sites/arquitetura-awwwards-2026-10.md`. **Ler antes de preencher.**
 
 ## O que vem pronto
 

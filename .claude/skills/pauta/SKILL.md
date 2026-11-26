@@ -7,7 +7,7 @@ description: Pesquisa de mercado e ideias de post da Horus, no jeito da @v4compa
 
 Desde 13/11/2026, o post da Horus é **manual**: o Marcelo chama esta skill no chat, escolhe uma das 3 ideias e segue na
 `/carrossel`. A rotina automática de quinta (Farejador) foi desligada a pedido dele. O modelo de conteúdo é **100%
-@v4company**, com estudo em `_memoria/conteudo/referencias/2026-11-13-v4company.md`: cada post conta um **caso real** em
+@v4company**, com estudo em `referencias/conteudo/2026-11-13-v4company.md`: cada post conta um **caso real** em
 capítulos e fecha com "o que isso muda no seu negócio".
 
 O fluxo veio do pesquisador do OpenSquad (`researcher/find-and-rank-news`): várias buscas, de 10 a 15 candidatos, nota
@@ -16,7 +16,7 @@ numa olhada.
 
 ## Ler antes (sem listar pro Marcelo)
 
-1. `_memoria/conteudo/referencias/2026-11-13-v4company.md`: §1 estrutura e §4 como a pauta muda
+1. `referencias/conteudo/2026-11-13-v4company.md`: §1 estrutura e §4 como a pauta muda
 2. `identidade/social/perfil.md`: público (dono de negócio local, Salvador e Brasil) e o que nunca vai ao ar
 3. `_memoria/conteudo/90-antipadroes.md`: temas que ele já recusou e por quê
 4. `_memoria/integridade.md`: número sem fonte aberta não entra

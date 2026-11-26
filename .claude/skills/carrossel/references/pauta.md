@@ -12,7 +12,7 @@ pesquisava sozinho toda quinta às 8h.)*
 
 🔴 **Desde 13/11/2026 (Marcelo: "inspirados 100% nesse instagram", @v4company):** a ideia é um **caso real da semana**
 (marca, plataforma, data do comércio, gente do mercado) contado em capítulos, com 3 a 5 números conferíveis e a lição
-pro dono pequeno. Estudo: `_memoria/conteudo/referencias/2026-11-13-v4company.md` §4.
+pro dono pequeno. Estudo: `referencias/conteudo/2026-11-13-v4company.md` §4.
 
 1. Notícia da semana sobre o que o dono usa: WhatsApp, Instagram, IA, Pix, consumo.
 2. Estudo brasileiro recente com dado (Sebrae, Opinion Box, Octadesk, Google/Ipsos),
@@ -21,8 +21,8 @@ pro dono pequeno. Estudo: `_memoria/conteudo/referencias/2026-11-13-v4company.md
 4. O que bombou nos perfis de referência, **inclusive os gringos** (ideia do Marcelo, 10/10:
    "nada se cria, tudo se transforma"): achar o post que fugiu da média, estudar e refazer no
    nosso jeito, pro dono daqui (ver `estudar-referencia.md`; primeiro estudo em
-   `identidade/social/referencias/2026-10-10-valerio.md`). **A lista de perfis do Marcelo está em
-   `identidade/social/referencias/perfis.md`: abrir ela toda vez que montar pauta.**
+   `referencias/conteudo/2026-10-10-valerio.md`). **A lista de perfis do Marcelo está em
+   `referencias/conteudo/perfis.md`: abrir ela toda vez que montar pauta.**
 5. Perguntas reais dos comentários, das DMs e das conversas de lead no Hounder, só o padrão,
    sem nome.
 6. Datas que mexem com comércio (Black Friday, Natal, verão).

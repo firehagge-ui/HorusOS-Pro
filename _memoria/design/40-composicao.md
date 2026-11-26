@@ -57,7 +57,7 @@ tipográfica do `10-tipografia.md` é essa trilha em texto.
 
 **Como se aplica aqui.** Perguntar, para cada tela: qual é a primeira fixação, e para
 onde ela manda o olho em seguida? A trinca de números das dez agências de IA
-(`referencias/agencias-ia-dez-sites.md`) funciona porque entra depois do título, como
+(`referencias/sites/agencias-ia-dez-sites.md`) funciona porque entra depois do título, como
 segunda parada, não competindo com ele. Se dois elementos empatam em contraste, um dos
 dois tem de ceder — senão não há percurso, há empate.
 
@@ -83,7 +83,7 @@ elemento pesado para o contrapeso e de volta. É por isso que uma arte 3D grande
 deslocada para um lado, equilibrada por um bloco de texto e uma trinca de números do
 outro, prende mais que a mesma arte centralizada com texto embaixo.
 
-**Como se aplica aqui.** As dez agências de IA (`referencias/agencias-ia-dez-sites.md`)
+**Como se aplica aqui.** As dez agências de IA (`referencias/sites/agencias-ia-dez-sites.md`)
 compõem assim de propósito: quase-preto, um acento saturado, arte 3D grande num lado,
 trinca de números como contrapeso — o denominador comum não é a simetria, é o
 desequilíbrio controlado. Não significa "torto por moda": significa dar a cada tela um

@@ -179,7 +179,7 @@ fotógrafo dela, a moldura do site (cores e fontes) e 3 capas para ela escolher.
 a folha da série pegou a mesma foto na capa e no slide 3, e o post caiu de 7 para 6 slides. Muda: **em post de cliente,
 a frase vem da legenda ou do site dele (com a fonte no esboço), a capa vai em 3 direções e a folha da série se olha antes
 de mostrar, procurando foto repetida.** Reels sem gravar: foto num quadro 4:5 com faixa de cal em cima e embaixo, assim
-nenhuma foto é ampliada além do que aguenta (`clientes/_prototipos/debora-reis/instagram/posts/2026-11-semana-gratis/`).
+nenhuma foto é ampliada além do que aguenta (`clientes/debora-reis/instagram/posts/2026-11-semana-gratis/`).
 → *Origem: Marcelo, 18/11/2026.*
 
 **Foto que não se entende de relance não entra em post de salvar.** Na série "Estantes" da Débora, o Marcelo só reconheceu
@@ -230,7 +230,7 @@ de saída, e logo sempre o nosso.** Família de "Mockup é especificação" (mem
 e o Marcelo não aprova. Consistência mora na moldura (assinatura, fontes, paleta); o mundo visual muda a
 cada post. Antes de montar, citar o post anterior da marca e dizer o que muda (`20-direcao-de-arte.md` §1 e §6).
 → *Origem: post do cliente que volta (20/10/2026), reprovado por estar "com o mesmo visual que o post Seu
-próximo cliente ainda não te segue". Folhas lado a lado em `referencias/2026-10-23/horus-*.png`.*
+próximo cliente ainda não te segue". Folhas lado a lado em `referencias/conteudo/2026-10-23/horus-*.png`.*
 
 **Slide sem nada visual, ou com imagem que só enfeita.** Título e parágrafo sobre fundo chapado, ou o mesmo
 símbolo da marca em toda capa. A imagem tem que mostrar a ideia: objeto, interface, diagrama, cena

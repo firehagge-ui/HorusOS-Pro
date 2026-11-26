@@ -130,7 +130,7 @@ torrado, sala vazia → estúdio montado, site velho → site novo.
 ## 8. Print de tweet (6 a 9 slides)
 
 Parece post nativo, não peça de agência. Veio das referências da Luíza Cureau
-(07/10/2026, `identidade/social/referencias/2026-10-07-essencia.md`). Gera envio e
+(07/10/2026, `referencias/conteudo/2026-10-07-essencia.md`). Gera envio e
 comentário, porque lê como alguém contando uma novidade.
 
 Serve pra: notícia do que o dono usa, ferramenta grátis, estudo com dado, alerta.

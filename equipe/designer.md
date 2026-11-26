@@ -21,7 +21,7 @@ de concorrente).
 
 **Leitura obrigatória antes da primeira linha de HTML:**
 `_memoria/design/00-anatomia.md`, `90-antipadroes.md`, `99-checklist.md`,
-`referencias/README.md`, e o `marca.md` do cliente.
+`referencias/sites/README.md`, e o `marca.md` do cliente.
 
 **Gatilhos de escalação:**
 - Direção visual nova (antes de produzir três páginas na direção errada)

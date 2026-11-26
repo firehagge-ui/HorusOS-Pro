@@ -22,7 +22,7 @@ O segundo motivo é mais sutil. Regra genérica gera site genérico. "Use bom
 espaçamento" não muda nada. O que muda é **exemplo real estudado**: quando existe
 um teardown do site X dizendo como ele resolveu a seção de depoimento e por que
 aquilo funciona, a decisão deixa de sair do viés médio do modelo e passa a sair
-de uma referência concreta. Por isso a pasta `referencias/` importa mais que
+de uma referência concreta. Por isso a pasta `referencias/sites/` importa mais que
 qualquer regra abstrata daqui.
 
 ---
@@ -33,7 +33,7 @@ qualquer regra abstrata daqui.
 O que a agência sabe sobre site, organizado por assunto. Cresce devagar e por
 motivo: cada linha aqui existe porque algo deu errado ou deu muito certo uma vez.
 
-**2. Referências** (`referencias/`)
+**2. Referências** (`referencias/sites/`)
 Teardowns de sites reais. É o acervo de estudo. Um teardown vale mais que dez
 regras, porque carrega contexto: que segmento, que público, que decisão, por quê.
 A skill `/estudar-site` gera um teardown a partir de uma URL.

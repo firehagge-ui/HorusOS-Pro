@@ -4,7 +4,7 @@
 > inteiro. ⚠️ O oráculo **não viu os arquivos da casa** (Pronto, recorrência, Conselho, Icarus): respondeu
 > só com a comunidade. Preço da Meta **conferido** em duas fontes independentes no mesmo dia.
 > **Confiança:** ALTA pra hospedagem, faixa de preço e contrato (bate com `recorrencia-e-pos-venda.md`,
-> `hospedagem-sistemas.md` e `ferramentas/pronto.md`) · MÉDIA pra custo de BSP (preço de fornecedor, muda) ·
+> `hospedagem-sistemas.md` e `produtos/crm-hospedavel/pronto.md`) · MÉDIA pra custo de BSP (preço de fornecedor, muda) ·
 > BAIXA pra margem (a conta dele inclui IA que a nossa oferta não usa e ignora hora de trabalho).
 > Referência de mercado, não meta nem promessa. Nada daqui vai pra peça de cliente.
 
@@ -20,7 +20,7 @@
   - **Retorno de orçamento** (Talina): etapas "orçamento enviado → aguardando → retorno 1 → ganho/perdido",
     contador de dias sem resposta, botão pra recepção assumir a conversa.
 - **Hospedagem:** VPS com **Coolify** pra carteira inteira (uma "Vercel própria"), não Vercel. Converge com
-  `ferramentas/pronto.md` (VPS de R$ 30 a 70 por mês, Coolify grátis). Vercel Hobby é não comercial.
+  `produtos/crm-hospedavel/pronto.md` (VPS de R$ 30 a 70 por mês, Coolify grátis). Vercel Hobby é não comercial.
 - **WhatsApp no número do cliente: Coexistence.** API oficial da Meta por um provedor (BSP) **sem o cliente
   perder o app do WhatsApp Business no celular**. Preços citados: 360dialog ~€ 50/mês, Stevo ~R$ 59 por
   instância (preço de fornecedor, conferir antes de orçar).
@@ -88,4 +88,4 @@ gasta algo como US$ 2 + US$ 6 em mensagens: não é o custo que pesa, é a hora 
 - Retorno de orçamento e lista de espera entram primeiro como **processo manual com modelos prontos** que o
   cliente executa, e viram automação depois do primeiro cliente (Conselho de 28/09).
 - Cross-ref: `recorrencia-e-pos-venda.md`, `hospedagem-sistemas.md`, `precificacao-sistemas-web.md`,
-  `ferramentas/pronto.md`, `_conselho/logs/2026-09-28-bioclin-equipe-de-marketing-e-outras-dores.md`.
+  `produtos/crm-hospedavel/pronto.md`, `_conselho/logs/2026-09-28-bioclin-equipe-de-marketing-e-outras-dores.md`.

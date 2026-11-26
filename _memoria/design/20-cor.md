@@ -86,10 +86,10 @@ paleta terrosa fecha com saúde e psicologia: quente, dessaturada, ela lê como
 acolhimento sem precisar escrever "acolhedor". A escolha de temperatura sai da
 **cena de uso** — quem lê, onde, com que luz —, não da categoria do negócio.
 
-**Como se aplica aqui.** É a paleta terrosa da **Valéria Movio** (`referencias/`),
+**Como se aplica aqui.** É a paleta terrosa da **Valéria Movio** (`referencias/sites/`),
 que fecha com Marcellus + Poppins e leva **score 7** — confirma o caminho cromático
 do segmento saúde, tirado de concorrente real, não de manual. O contraexemplo é o
-**Grão da Serra Mantiqueira** (`referencias/grao-da-serra-mantiqueira.md`, score 3):
+**Grão da Serra Mantiqueira** (`referencias/sites/grao-da-serra-mantiqueira.md`, score 3):
 um site de café com o azul `#337AB7`, o default do Bootstrap. Café é quente e
 terroso no mundo real; azul de framework é a cor errada pro segmento, e é sintoma de
 que **ninguém tomou decisão de cor** — veio no template e ficou.
@@ -113,7 +113,7 @@ aquela cor é a coisa a notar. É a mesma economia do elemento-assinatura do
 `00-anatomia.md`: uma ousadia, e todo o resto quieto em volta dela.
 
 **Como se aplica aqui.** É o denominador comum das **dez agências de IA**
-(`referencias/agencias-ia-dez-sites.md`), que o Marcelo escolheu pro site da própria
+(`referencias/sites/agencias-ia-dez-sites.md`), que o Marcelo escolheu pro site da própria
 Hórus: fundo quase-preto (entre `#000000` e `#0B0D12`), **um acento saturado só**
 usado com força (rosa na Vexuno, verde-limão na HelloUp), e o título gigante com **um
 pedaço no acento** — quase sempre a segunda linha inteira. O acento não se espalha

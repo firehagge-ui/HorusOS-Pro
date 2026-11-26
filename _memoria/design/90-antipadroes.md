@@ -76,7 +76,7 @@ lista de canais) e como fio vertical amarrando colunas. Errado é fio **entre
 seções**.
 → *Origem: akis.studio, 24/08/2026. Os três fios estruturais do site da Hórus (acima
 do rodapé, acima do hex dump, entre os painéis de serviço) saíram no mesmo dia. Ficha
-em `_biblioteca/inspiracoes/secao/cta-em-cartao-de-vidro.md`.*
+em `referencias/inspiracoes/secao/cta-em-cartao-de-vidro.md`.*
 
 **Vazio de um lado só.** Ar distribuído lê como respiro; ar acumulado numa borda lê
 como erro de largura. Uma lista travada em 760px dentro de um painel de 1232 deixa
@@ -281,7 +281,7 @@ saída é SVG **inline** com `<text>` e `textLength` + `lengthAdjust="spacing"`,
 trava o avanço mexendo só no espaço entre letras, nunca no desenho delas.
 → *Origem: lessestudio.com e akis.studio, 24/08/2026. No site da Hórus, o texto a 350
 de corpo media 1283 de 1200 unidades do viewBox e o **S** saía cortado. Ficha em
-`_biblioteca/inspiracoes/secao/assinatura-wordmark-no-pe.md`.*
+`referencias/inspiracoes/secao/assinatura-wordmark-no-pe.md`.*
 
 **Wordmark gigante chapado em cor forte.** O primo do anterior, e é erro de direção,
 não de técnica. O que faz o nome no pé parecer caro é ele ser **quase invisível**: o
@@ -363,7 +363,7 @@ igual. Escolher a cor pela promessa da marca e pela diferenciação, com a régu
 contraste, nunca pelo automático do setor. Não confundir com o vermelho de uma marca
 real: se a logo do cliente é vermelha, entra chapado e medido, como qualquer cor de marca.
 → *Origem: estudo Brabus + ABT + Manhart para o Mullsanni, 12/09/2026
-(`referencias/tuning-alemao-premium-tres-sites.md`). Reforça o antipadrão "vermelho-chumbo
+(`referencias/sites/tuning-alemao-premium-tres-sites.md`). Reforça o antipadrão "vermelho-chumbo
 genérico" já registrado no acervo de performance.*
 
 **Texto com gradiente.** Ênfase se faz com peso ou tamanho. Gradiente em letra
@@ -489,10 +489,10 @@ template. Na Stanzza o título é simples, termina em ponto, e a ênfase vem da 
 foto no outro. A sofisticação dos premiados vem do **contraste de escala**: a foto que ocupa a tela inteira ao lado da
 miniatura de 150px, o título grande sozinho numa coluna vazia. Sem o enorme e o minúsculo, a página lê como
 portfólio preenchido.
-→ *Origem: mesma correção (Débora, 13/10/2026); diagnóstico completo em `clientes/_prototipos/debora-reis/PLANO.md`, rodada 4.*
+→ *Origem: mesma correção (Débora, 13/10/2026); diagnóstico completo em `clientes/debora-reis/PLANO.md`, rodada 4.*
 
 **Fonte da referência copiada junto com a lógica.** Cormorant Garamond + Jost entraram no esboço da Débora porque a Loam House (Awwwards) usa Cormorant, e a Cormorant está na lista de fontes-reflexo da skill impeccable (com Fraunces, Playfair, Lora, Newsreader, DM Sans, Space Grotesk...). Da referência se tira a estrutura e o papel de cada fonte (serifa editorial com itálico + grotesca), não a fonte. Antes de escolher, conferir a lista em `.claude/skills/impeccable/reference/new-work.md` e a licença (`kit-tipo`).
-→ *Origem: Marcelo, 13/10/2026, "use a skill que tira elementos de IA e fontes". Virou Zodiak + Switzer (Fontshare, pela API deles), e o estudo dos premiados em `referencias/arquitetura-awwwards-2026-10.md`.*
+→ *Origem: Marcelo, 13/10/2026, "use a skill que tira elementos de IA e fontes". Virou Zodiak + Switzer (Fontshare, pela API deles), e o estudo dos premiados em `referencias/sites/arquitetura-awwwards-2026-10.md`.*
 
 **Faixa inteira de roxo escuro e marca em texto no lugar do logo: "cara de Wix 2014".** Na rodada 3 da Spaço Saúde, uma faixa
 vinho de ponta a ponta (avaliações) e a marca escrita em serifa no cabeçalho fizeram o Marcelo pedir "tire essa cor roxa feia" e
@@ -623,7 +623,7 @@ o inspetor. **Renomear antes de subir**, sempre, para algo descritivo e curto.
 E o problema de fundo continua: em cliente que vende origem ou artesanal, foto
 gerada contradiz o argumento da própria página.
 → *Origem: teardown da Fazenda São Gabriel, 30/07/2026
-(`referencias/fazenda-sao-gabriel-atacado.md`). Site que vende "origem verdadeira"
+(`referencias/sites/fazenda-sao-gabriel-atacado.md`). Site que vende "origem verdadeira"
 com foto de pousada inventada, e o nome do arquivo denunciando.*
 
 **Imagem gerada que contradiz o briefing do cliente.** O modelo preenche o contexto
@@ -1217,7 +1217,7 @@ Regra: **depois de montar, ler os metadados (`og:site_name`, `title`, autor) e c
 toda foto é do próprio cliente.** Vestígio de template no `<head>` é tão delator quanto
 Poppins no título. E quando o cliente não tem foto boa, a saída é placeholder marcado
 (`[FALTA: foto real da oficina]`), nunca banco de imagem passando por real.
-→ *Origem: teardown `referencias/performance-automotiva-cinco-sites.md`, 09/09/2026.*
+→ *Origem: teardown `referencias/sites/performance-automotiva-cinco-sites.md`, 09/09/2026.*
 
 ## Foto de produto que vira cenário inteiro (05/10/2026)
 
@@ -1295,7 +1295,7 @@ nome só aparecia com o mouse (no celular, some). Regras:
   é a repetição, mais do que a ordem, que dá a sensação de "emaranhado");
 - **foto de 1080 px (Instagram) não vai até a borda da tela:** num notebook de 1440 px ela é esticada 1,3 vez e
   amolece. Emoldurar com margem de papel até chegarem os originais do fotógrafo.
-→ *Origem: Débora Reis, 15/10/2026 (`clientes/_prototipos/debora-reis/PROPOSITO-DAS-SECOES.md`, seção 6).*
+→ *Origem: Débora Reis, 15/10/2026 (`clientes/debora-reis/PROPOSITO-DAS-SECOES.md`, seção 6).*
 
 ## Cabeçalho transparente com margem negativa fixa (15/10/2026)
 
@@ -1345,7 +1345,7 @@ outra borda.
 → *Origem: Débora Reis, 25/10/2026 ("a imagem do projeto está muito concentrada na direita", Marcelo).*
 
 **Foto dentro de forma geométrica (arco, círculo, quadro) como sistema.** Na revisita de 25/10, nenhum dos cerca de
-20 escritórios de arquitetura e interiores estudados (`referencias/arquitetura-awwwards-2026-10.md`) recorta a foto em
+20 escritórios de arquitetura e interiores estudados (`referencias/sites/arquitetura-awwwards-2026-10.md`) recorta a foto em
 forma geométrica; o arco aparece dentro da foto, na arquitetura. Moldura em arco é marca de template. Se o cliente
 pedir a forma, uma por tela e grande, e mostrar a alternativa reta lado a lado antes de decidir.
 → *Origem: Débora Reis, 22 a 25/10/2026 (ela sugeriu "cada figura geométrica em uma página, ou então tiraria"; o

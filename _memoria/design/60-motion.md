@@ -64,7 +64,7 @@ compliance logo abaixo.
 
 → *Origem: teardown do Robby Yeager (portfólio que "atualiza de 1996 pra 2026"),
 14/08/2026. Excelente no dono certo, desastre no cliente errado. Ver
-`referencias/robby-yeager.md`.*
+`referencias/sites/robby-yeager.md`.*
 
 ---
 
@@ -256,7 +256,7 @@ em volta da esfera e a linha curva dos "4 passos".
 
 ## Espaço de eventos com emoção (Casa Verona, rodada 3, 24/09/2026)
 
-Pedido do Marcelo com quatro referências de casamento (`referencias/eventos-emocao-quatro-sites.md`):
+Pedido do Marcelo com quatro referências de casamento (`referencias/sites/eventos-emocao-quatro-sites.md`):
 "gostei dos vídeos, do motion e dos efeitos; deixe tão decorado quanto". Cliente não regulado,
 então o arsenal entrou quase inteiro. O que funcionou e vale para o próximo:
 
@@ -282,7 +282,7 @@ então o arsenal entrou quase inteiro. O que funcionou e vale para o próximo:
 ## Rolagem fluida com Lenis no celular (Débora Reis, 07/11/2026)
 
 O Marcelo pediu "um efeito fluido quando a gente scrollar pelo site", olhando pelo celular. Com o Lenis só na roda do
-mouse, o celular não mudaria nada. Ficou assim, em `clientes/_prototipos/debora-reis/site/assets/fluido.js`, em todas as
+mouse, o celular não mudaria nada. Ficou assim, em `clientes/debora-reis/site/assets/fluido.js`, em todas as
 páginas:
 - `syncTouch: true`, `syncTouchLerp: 0.085`, `touchInertiaMultiplier: 30`, `lerp: 0.1` e `gestureOrientation: 'vertical'`.
 - A rolagem continua sendo a da janela. Sticky, ScrollTrigger (pelo `gsap.ticker`, com `lagSmoothing(0)`) e os efeitos

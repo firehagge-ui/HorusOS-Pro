@@ -11,14 +11,14 @@
 > Pedido: uma página por serviço, começando por criação de sites, vendendo o site como a frente de um sistema
 > conectado com IA (Instagram, contatos, painel do dono, posts gerados dentro, interface no jeito do macOS), com o
 > controle na mão do cliente. "O que tem na gringa e ainda não chegou no Brasil." Estudo em
-> `referencias/plataformas-conectadas-negocio-local-2026-11.md` (Owner, Weave, Podium, V4).
+> `referencias/sites/plataformas-conectadas-negocio-local-2026-11.md` (Owner, Weave, Podium, V4).
 
 ### O que existe hoje e o que não existe (a página só promete o que dá pra mostrar)
 
 | Peça | Existe? | Prova |
 |---|---|---|
 | Site rápido, no celular, com Google | ✅ | Débora, Grão da Serra, portfólio |
-| Contador próprio: visitas, páginas, origem, celular ou computador, cliques no WhatsApp, Instagram, telefone e Google, **sem cookie e sem dado pessoal** | ✅ | `clientes/_prototipos/debora-reis/site/assets/medida.js`, no ar desde 16/11 |
+| Contador próprio: visitas, páginas, origem, celular ou computador, cliques no WhatsApp, Instagram, telefone e Google, **sem cookie e sem dado pessoal** | ✅ | `clientes/debora-reis/site/assets/medida.js`, no ar desde 16/11 |
 | Painel com esses números | ✅ só pra nós | Hounder › Clientes › Painel. **O cliente ainda não vê** |
 | Painel que o dono abre no celular | ❌ | falta uma página só de leitura, por cliente |
 | Conversa do WhatsApp virando contato no sistema do cliente | ❌ | nenhum CRM + WhatsApp entregue (`servico-crm-whatsapp.md`) |
@@ -93,7 +93,7 @@ Fase 2 da `/criar-site` (leitura de `_memoria/design/` e build).
 ## 16/10/2026 (base anterior)
 
 > Base: ofertas aprovadas pelo Marcelo em 16/10 (`_gestao/ofertas-de-entrada.md`), estudo de agências
-> (`referencias/agencias-paginas-de-servico-2026-10.md`) e a pesquisa de busca local
+> (`referencias/sites/agencias-paginas-de-servico-2026-10.md`) e a pesquisa de busca local
 > (`_memoria/trafego/fontes/notas/google_local_2026.md`: palavra-chave no title e no H1 da página, uma página por
 > serviço, NAP igual ao perfil). Primeira página: **criação de sites**. Depois: Presença Google e Tráfego.
 

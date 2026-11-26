@@ -42,7 +42,7 @@ const DEBORA = {
         { titulo: 'Pedir a indexação das 8 páginas no Search Console', prazo: '13/11', quem: 'Marcelo', atrasada: true },
         { titulo: 'Avisar da renovação do domínio (repete a cada 12 meses)', prazo: '06/10/2027', quem: 'Marcelo' },
       ],
-      fonte: 'Dossiê em clientes/_prototipos/debora-reis/CLAUDE.md e tarefas do Hounder.' },
+      fonte: 'Dossiê em clientes/debora-reis/CLAUDE.md e tarefas do Hounder.' },
 
     /* ---------- Google ---------- */
     { id: 'google', tipo: 'etapa', estado: 'feito', x: X(2), y: 40, titulo: 'Google arrumado', linha: 'Categoria, descrição, site e chat no WhatsApp aprovados pelo Google.', data: '10/11',

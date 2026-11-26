@@ -1,7 +1,7 @@
 # Soleira, arquitetura de interiores (Salvador/BA)
 
 > Projeto conceitual de portfólio. Ver a regra de honestidade em `../README.md`.
-> Estudo que sustenta: `referencias/interiores-tres-sites.md` e `referencias/for-living.md`.
+> Estudo que sustenta: `referencias/sites/interiores-tres-sites.md` e `referencias/sites/for-living.md`.
 
 ## O negócio (ficção coerente)
 

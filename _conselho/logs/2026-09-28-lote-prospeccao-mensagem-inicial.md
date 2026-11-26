@@ -87,7 +87,7 @@ FASE 1: DEBATE ENTRE CARGOS
 > "Quem manda tudo isso é o Marcelo, no celular dele, e ele já tem dois envios não identificados na conta: Prático em 20/09 e Cintya hoje. Mandar mensagem nova por cima de uma que a gente não sabe o que foi é parecer duas pessoas falando."
 
 **Posição:** trava operacional em Cintya e Prático até o Marcelo dizer o que saiu. Máximo de 10 por dia pela regra do Farejador ^[CLAUDE.md:Hounder] "no máximo 10 por dia, 4 a 7 min entre um e outro". O lote pronto (Harmony, LevSaúde, Cavalcante, Bioclin, Alessandra, Cintya) cabe num dia só.
-**Evidência:** ^[saidas/prospeccao-2026-09-20/dossie-prospeccao-v2.html:Prático] "Isso precisa ser resolvido antes de qualquer abordagem, para não parecer que duas pessoas diferentes estão falando"
+**Evidência:** ^[_memoria/prospeccao/fontes/2026-09-20-prospeccao/dossie-prospeccao-v2.html:Prático] "Isso precisa ser resolvido antes de qualquer abordagem, para não parecer que duas pessoas diferentes estão falando"
 **Confiança:** 80%
 
 ---

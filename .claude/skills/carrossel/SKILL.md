@@ -56,7 +56,7 @@ PNG → checklist → legenda. Atualizada em 10/10/2026 juntando o que a casa j�
    `_memoria/conteudo/25-imagem-no-chatgpt.md`
 4c. `_memoria/conteudo/30-quem-faz-o-que.md`: o fluxo, quem entra em cada etapa, as rotas de imagem e vídeo
 5. **Peça da Horus:** `identidade/social/perfil.md` (público, pilares, voz, o que nunca vai ao ar)
-   e `identidade/social/referencias/2026-10-07-essencia.md` (a direção que o Marcelo quer)
+   e `referencias/conteudo/2026-10-07-essencia.md` (a direção que o Marcelo quer)
 6. **Peça de cliente:** `clientes/<nome>/briefing.md` e `marca.md`; compliance trava
 
 ## O padrão da casa (o que o Marcelo ensinou de 07 a 15/10/2026)
@@ -84,7 +84,7 @@ Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Ori
   com 5 links e botão de WhatsApp), o achado de um perfil que bombou refeito pro dono daqui.
 - O que ele não quer: tema de Google repetido, post sobre o método da Horus. "Comente PALAVRA" só com entrega concreta
   e resposta à mão no Direct (é o motor de comentário da V4; decisão pendente do Marcelo desde 13/11, até lá não usar).
-- **Fonte de ideia nova:** os perfis em `identidade/social/referencias/perfis.md` (aqui e na gringa). Antes de propor
+- **Fonte de ideia nova:** os perfis em `referencias/conteudo/perfis.md` (aqui e na gringa). Antes de propor
   pauta, olhar o que fugiu da média neles.
 
 **Escrita**
@@ -121,21 +121,21 @@ Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Ori
 **Visual (Horus)**
 - 🔴 **Desde 13/11/2026, 100% @v4company** (Marcelo): capa-manchete com palavra-choque condensada e tarja, caso real em
   capítulos com número e fonte, **sem a faixa do botão-ponte** (Marcelo, 17/11: "A faixa em baixo sai de todos"), "o que isso muda no seu negócio", CTA do link da bio.
-  Azul da Horus, nunca o vermelho deles; pessoa (inclusive famosa) gerada no ChatGPT vale (13/11), sem fala inventada. Estudo: `_memoria/conteudo/referencias/2026-11-13-v4company.md`.
+  Azul da Horus, nunca o vermelho deles; pessoa (inclusive famosa) gerada no ChatGPT vale (13/11), sem fala inventada. Estudo: `referencias/conteudo/2026-11-13-v4company.md`.
 - **Desde 17/11 (post da Black Friday, 6 rodadas):** copiar slide por slide da V4 real, com as fontes dela (IBM Plex Sans +
   League Gothic), partindo do post `marketing/conteudo/midia/2026-11-16/o-cliente-ja-sabe-o-seu-preco/carrossel.html`;
   gente, marca e objeto que o público conhece (rosto de campanha conferido na fonte, logo de IA, ícone do WhatsApp); título
   com famoso é a tese, nunca a oferta da marca; arte que ele manda do ChatGPT é especificação, menos o enfeite (arco de
   luz, sublinhado, ícone decorativo) e o logo inventado. Detalhe em `90-antipadroes.md` e no manual V4 §8.
   Onde as linhas abaixo brigarem com isso, vale a V4. **Manual completo (35 carrosséis, 6 capas, 11 tipos de miolo,
-  botão-ponte deles, que a Horus não usa, legenda, rodízio): `_memoria/conteudo/referencias/2026-11-13-v4company.md`.** No esboço, escrever
+  botão-ponte deles, que a Horus não usa, legenda, rodízio): `referencias/conteudo/2026-11-13-v4company.md`.** No esboço, escrever
   "capa = Cx, miolo = ..." e conferir que não repete o post anterior.
 - 🔴 **Desde 23/11/2026, o nível de arte dos seis painéis do Pinterest** (Marcelo: "quero que tenha esse nível de arte,
   esse nível de beleza"): a reportagem da V4 fica, a arte vira pôster com metáfora. Um objeto que mostra a ideia sem
   legenda, título em três camadas com uma palavra em serif itálico, o objeto tocando o título, luz de cinema azul. O
   esboço escreve **"capa = P_ sobre C_"**, a metáfora da capa e qual jeito de tocar o título (objeto na frente, texto no
   objeto, palavra que sangra, palavra-fantasma). Capa inteira no ChatGPT, dentro do projeto "Horus Instagram"; miolo
-  híbrido. Manual: `_memoria/conteudo/referencias/2026-11-23-pinterest-nivel-de-arte.md`; prompt:
+  híbrido. Manual: `referencias/conteudo/2026-11-23-pinterest-nivel-de-arte.md`; prompt:
   `_memoria/conteudo/25-imagem-no-chatgpt.md` ("Capa-pôster"). Decisões ainda abertas no §9 do manual.
 - 1080 × 1440, a partir do **molde V4** (`identidade/social/modelo-v4/carrossel.html`: capas C1, C2, C4, miolo M1 a M11
   e o CTA). Os formatos de antes de 13/11 (antes/depois de fala, print de tweet, cartões) ficam pra cliente.
@@ -208,7 +208,7 @@ que o tema seja outro. Instagram se vê pelo Playwright, com o Chrome logado del
 
 1. `node ferramentas/social/bin/referencias.mjs perfil <handle>`: 12 posts recentes, curtidas, outlier.
    `... post <codigo> <pasta>`: baixa os slides pelo embed e monta `folha.jpg`. Contas e posts já estudados:
-   `_memoria/conteudo/referencias/` e `identidade/social/referencias/perfis.md`.
+   `referencias/conteudo/` e `referencias/conteudo/perfis.md`.
 2. O acesso sem login corta depois de 1 ou 2 perfis (grade vazia). Aí: grade pelo Chrome logado do Marcelo,
    em ritmo de leitura, e o download continua pelo embed. Perfil que esconde curtida (@brun0gpt): ler a página
    do post pela sessão dele. Nunca curtir, seguir, comentar nem mandar DM; 429 = parar e esperar.

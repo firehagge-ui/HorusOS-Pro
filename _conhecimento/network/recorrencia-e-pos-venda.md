@@ -5,7 +5,7 @@
 > **Confiança: ALTA** para as pontes de recorrência e a régua de recompra (prática relatada
 > com resultado real) · **MÉDIA** para as faixas de preço. ⚠️ Referência, **não meta e não
 > promessa**. Nada aqui vai para peça de cliente. Cross-ref: `precificacao-sistemas-web.md`,
-> `_memoria/comercial.md` (oferta em fases), e o Pronto (`ferramentas/pronto.md`).
+> `_memoria/comercial.md` (oferta em fases), e o Pronto (`produtos/crm-hospedavel/pronto.md`).
 
 ---
 

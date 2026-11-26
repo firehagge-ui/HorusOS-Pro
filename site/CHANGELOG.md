@@ -1020,7 +1020,7 @@ O Marcelo mandou **nove sites de agência** (lessestudio, delucks, graffico, wib
 uxbert, amphora, vividmotion, estrela, xmethod) e pediu: estudar tudo, trazer o que
 serve, revisar o site com os agentes e gerar imagens de portfólio.
 
-**Estudo (3 agentes orquestrados):** 7 teardowns novos em `referencias/` (os outros 2
+**Estudo (3 agentes orquestrados):** 7 teardowns novos em `referencias/sites/` (os outros 2
 já existiam). Os padrões novos entraram em `_memoria/design/`: cardápio de entregas
 nomeadas + contador `/N` (00-anatomia), matriz comparativa que ataca categoria e não
 concorrente (00-anatomia), tríade Local/Setor/Serviços no portfólio, numeração de seção
@@ -1129,7 +1129,7 @@ ficou **órfão** (a faixa de palavras que o usava foi removida).
 
 Rodada de cabeçalho, chamada final e rodapé, com duas referências que o Marcelo
 mandou e que **viraram teardown antes de qualquer HTML**:
-`referencias/xmethod-web3.md` e `referencias/estrela-studio.md`.
+`referencias/sites/xmethod-web3.md` e `referencias/sites/estrela-studio.md`.
 
 - **Cabeçalho.** Deixou de ser faixa de ponta a ponta e virou painel de vidro
   flutuante, com aro que acende seguindo o ponteiro. Marca e links à esquerda, o

@@ -39,7 +39,7 @@ FASE 1: DEBATE ENTRE CARGOS
 
 **Posição:** manter o fato do Google como evidência de abertura e mover a oferta para o
 site em todos os leads onde não existe estrutura própria.
-**Evidências:** ^[saidas/prospeccao-2026-09-20/prospeccao-do-dia.html:padrão do lote]
+**Evidências:** ^[_memoria/prospeccao/fontes/2026-09-20-prospeccao/prospeccao-do-dia.html:padrão do lote]
 "oito das nove sem site próprio, cinco usando link de WhatsApp ou Instagram no campo site
 da ficha do Google" · ^[_memoria/comercial.md:Preço] "Fase 1 = site de autoridade + GMB,
 R$ 1.200 a 2.000"
@@ -57,7 +57,7 @@ parar de perder venda"
 
 **Posição:** regra geral do Estrategista aceita, com exceção declarada para quem já tem
 estrutura e está mal catalogado (Cardamomo, possivelmente MAR).
-**Evidências:** ^[saidas/prospeccao-2026-09-20/prospeccao-do-dia.html:ficha 05] "4,7 com
+**Evidências:** ^[_memoria/prospeccao/fontes/2026-09-20-prospeccao/prospeccao-do-dia.html:ficha 05] "4,7 com
 154 avaliações, categoria Confectionery store; Solange, Padoca e Cadivó como Coffee shop" ·
 ^[_conhecimento/network/abordagem-e-prospeccao.md:1] "abrir por rede social converte mal:
 'já tenho Instagram e pra mim basta'"

@@ -347,4 +347,4 @@ Muda:
   contratantes" (texto oficial conferido em 04/11). Com qualquer profissional de conselho, ler o código dele antes de
   aceitar percentual. Serviço de marketing com preço fixo não esbarra nessa regra.
 
-Plano do caso: `clientes/_prototipos/debora-reis/plano-captacao-90-dias.md`.
+Plano do caso: `clientes/debora-reis/plano-captacao-90-dias.md`.

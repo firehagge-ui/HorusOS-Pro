@@ -28,7 +28,7 @@ Eles usam Apify e a API do Gemini; aqui é tudo com o que já temos, sem chave n
   (`python -m whisper audio.wav --language pt --model small`).
 - **Quadros:** `ffmpeg -i reel.mp4 -vf fps=1,scale=360:-1,tile=6x5 quadros.jpg` pra ver o
   ritmo dos cortes e o texto na tela.
-- Guardar em `identidade/social/referencias/<data>/` (ou na pasta do cliente).
+- Guardar em `referencias/conteudo/<data>/` (ou na pasta do cliente).
 
 ## O que anotar de cada peça (o roteiro do analisador)
 
@@ -48,4 +48,4 @@ Eles usam Apify e a API do Gemini; aqui é tudo com o que já temos, sem chave n
 
 Num perfil, o post que foge da média: engajamento (curtidas + comentários, pelo embed ou pela
 tela) acima da média do perfil mais duas vezes o desvio. Esses são os que se estudam; o resto é
-ruído. Registrar o achado em `identidade/social/referencias/` e citar na pauta.
+ruído. Registrar o achado em `referencias/conteudo/` e citar na pauta.

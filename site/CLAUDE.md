@@ -1108,7 +1108,7 @@ Até essa data estava em branco.
 | Chamada final | Continua no **cartão de vidro**, mas agora **centralizada, sem eyebrow e sem subtítulo**: título e um botão, no formato do web3.xmethod.de. Era alinhada à esquerda | 25/08/2026, Marcelo |
 | Redes no rodapé | **Só o ícone**, sem o nome escrito ao lado. O rótulo vive no `aria-label` | 25/08/2026, Marcelo |
 | Icarus | Ganhou seção própria, declarada como **em desenvolvimento** | 05/08/2026 (noite), Marcelo |
-| Linguagem visual | Escura e cinematográfica, das dez referências. Estudo em `referencias/agencias-ia-dez-sites.md` | 05/08/2026, Marcelo |
+| Linguagem visual | Escura e cinematográfica, das dez referências. Estudo em `referencias/sites/agencias-ia-dez-sites.md` | 05/08/2026, Marcelo |
 | Arte do hero | Forma 3D abstrata em azul e dourado. **O falcão foi rejeitado** | 05/08/2026, Marcelo |
 | Elemento-assinatura | O trilho numerado da Máquina. Uma ousadia só na página | `PLANO.md` |
 | Formulário | Não existe, de propósito. Sem servidor, não finge que enviou | `50-copy-de-interface.md` |
@@ -1133,7 +1133,7 @@ O Marcelo mandou **nove sites de agência** (lessestudio, delucks, graffico, wib
 uxbert, amphora, vividmotion, estrela, xmethod) e pediu: estudar tudo, trazer o que
 serve, revisar o site com os agentes e gerar imagens de portfólio.
 
-**Estudo (3 agentes orquestrados):** 7 teardowns novos em `referencias/` (os outros 2
+**Estudo (3 agentes orquestrados):** 7 teardowns novos em `referencias/sites/` (os outros 2
 já existiam). Os padrões novos entraram em `_memoria/design/`: cardápio de entregas
 nomeadas + contador `/N` (00-anatomia), matriz comparativa que ataca categoria e não
 concorrente (00-anatomia), tríade Local/Setor/Serviços no portfólio, numeração de seção
@@ -1242,7 +1242,7 @@ ficou **órfão** (a faixa de palavras que o usava foi removida).
 
 Rodada de cabeçalho, chamada final e rodapé, com duas referências que o Marcelo
 mandou e que **viraram teardown antes de qualquer HTML**:
-`referencias/xmethod-web3.md` e `referencias/estrela-studio.md`.
+`referencias/sites/xmethod-web3.md` e `referencias/sites/estrela-studio.md`.
 
 - **Cabeçalho.** Deixou de ser faixa de ponta a ponta e virou painel de vidro
   flutuante, com aro que acende seguindo o ponteiro. Marca e links à esquerda, o

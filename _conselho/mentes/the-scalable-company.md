@@ -72,7 +72,7 @@ sabe dizer quais são, ainda não entende a operação.
 
 - **O cofre da Coca-Cola é o diagnóstico exato do Horus OS.** Tudo que só existe na
   cabeça do Marcelo é risco. Foi por isso que nasceram `_memoria/design/` e
-  `referencias/`. Esta mente dá o vocabulário e o critério de prioridade: tire
+  `referencias/sites/`. Esta mente dá o vocabulário e o critério de prioridade: tire
   primeiro o que quebraria a operação se sumisse
 - **Máximo 7 etapas** é régua direta pras skills: skill com 15 passos não é
   seguida, é ignorada

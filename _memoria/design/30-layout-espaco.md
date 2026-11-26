@@ -31,7 +31,7 @@ conteúdo demais e estrutura de menos.
 a escrever a família de cada seção — e é ali que se conta quantas repetem. Alternar
 fundo (claro, médio, claro, médio) ajuda o ritmo mas **não substitui** a família:
 três grades iguais com fundos diferentes ainda são a mesma seção três vezes, só que
-pintadas. A **qpsychology** (`referencias/README.md`) tem 6 serviços em grade de
+pintadas. A **qpsychology** (`referencias/sites/README.md`) tem 6 serviços em grade de
 cards e mesmo assim não cansa porque as outras seções fogem da grade: ela aparece
 **uma vez**, onde grade é a forma certa.
 

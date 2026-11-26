@@ -19,9 +19,9 @@ espera da decisão do Marcelo (apagar ou guardar). O resto deste arquivo é hist
 - **Comercial:** qualificado no Hound Dog, sem contato ainda. Plano de abordagem: mensagem
   curta pedindo licença para mostrar, e reunião marcada para a semana seguinte, com o
   protótipo pronto (conversa de 23/09). A tese é a **Variação A** do dossiê
-  (`saidas/prospeccao-2026-09-20/dossie-prospeccao-v2.html`, ficha 02).
+  (`_memoria/prospeccao/fontes/2026-09-20-prospeccao/dossie-prospeccao-v2.html`, ficha 02).
 - **Produção:** protótipo em `site/`, **rodada 3 (24/09/2026)**, pedido do Marcelo com 4
-  referências (`referencias/eventos-emocao-quatro-sites.md`): hero virou **a janela do logo**
+  referências (`referencias/sites/eventos-emocao-quatro-sites.md`): hero virou **a janela do logo**
   (arco de tijolo em traço, sacada de ferro, ciprestes balançando) com **3 fotos da casa
   passando dentro** e botão de pausa; título *"Momentos inesquecíveis numa vila italiana, na
   Pituba"*; faixa dos tipos de evento que anda com a rolagem; manifesto palavra a palavra;

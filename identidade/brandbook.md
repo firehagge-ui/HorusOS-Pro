@@ -400,11 +400,11 @@ tipografia geométrica leve.
 
 ### 9.2 As referências fundadoras (documentadas na casa)
 
-- `referencias/agencias-ia-dez-sites.md` — as dez referências de agência de IA que o
+- `referencias/sites/agencias-ia-dez-sites.md` — as dez referências de agência de IA que o
   Marcelo escolheu em 05/08, e que fixaram a linguagem escura com acento forte.
 - Cinco teardowns que calibraram a fase intermediária e seguem úteis como estudo de
   ritmo e cor: `lessestudio`, `xmethod-web3`, `wibify`, `amphora-it`, `matveyan`
-  (todos em `referencias/`).
+  (todos em `referencias/sites/`).
 
 ⚠️ Referência é **material de estudo de estrutura e raciocínio**, não de aparência
 para copiar. O que se reaproveita é a anatomia; o que não se reaproveita é o visual.

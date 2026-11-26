@@ -45,7 +45,7 @@ primeiro. Sem dossiê do cliente não há site.
 linha de HTML.** Concorrente do nicho ensina mais que galeria premiada, porque
 carrega a expectativa já formada daquele público.
 
-1. **Ver o que a casa já tem.** Abrir `referencias/README.md` e checar se já existe
+1. **Ver o que a casa já tem.** Abrir `referencias/sites/README.md` e checar se já existe
    teardown do segmento (psicologia, café, odonto, fitness já têm acervo). Teardown
    que já existe não se refaz, se reusa. Ver também a "Fila de estudo" no fim do
    README: pode já ter concorrente listado, só faltando o teardown.
@@ -53,7 +53,7 @@ carrega a expectativa já formada daquele público.
    concorrentes do segmento na praça do cliente. Priorizar quem tem a **mesma
    anatomia** do cliente (clínica com equipe estuda clínica com equipe, não solo).
 3. **Estudar cada um com `/estudar-site`.** URL ou imagem colada, tanto faz. Cada
-   um vira teardown em `referencias/`. Não olhar por cima e achar "bonito":
+   um vira teardown em `referencias/sites/`. Não olhar por cima e achar "bonito":
    destrinchar seguindo os 10 pontos da skill (estrutura, hero, "pra quem é",
    tipografia, cor, composição, imagem, copy, conversão, o que evita).
 4. **Temperar com 1 ou 2 referências de padrão premium**, das galerias curadas em

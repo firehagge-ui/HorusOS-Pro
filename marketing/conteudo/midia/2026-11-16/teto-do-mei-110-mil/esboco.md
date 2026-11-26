@@ -1,7 +1,7 @@
 # Esboço v2: O MEI vai poder faturar R$ 110 mil (ESPERANDO APROVAÇÃO)
 
 > Pauta de 17/11/2026, ideia 2. A v1 (18/11) está em `esboco-v1.md`: o texto é o mesmo, mudam a arte e a data.
-> Desde 23/11 a arte é **pôster com metáfora** (manual `_memoria/conteudo/referencias/2026-11-23-pinterest-nivel-de-arte.md`;
+> Desde 23/11 a arte é **pôster com metáfora** (manual `referencias/conteudo/2026-11-23-pinterest-nivel-de-arte.md`;
 > o Marcelo aprovou as 5 decisões do §9 com um "Legal"). É o primeiro post no sistema "Azul no escuro" e vira o primeiro
 > modelo da biblioteca (`_memoria/conteudo/40-biblioteca-de-modelos.md`). Nada de imagem nem HTML antes do ok.
 

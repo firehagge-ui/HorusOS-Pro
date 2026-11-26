@@ -124,7 +124,7 @@ sessão; confiança final < 50% não emite decisão (escala pro Marcelo); a sess
   de precificar site/sistema.** Material privado: extrair princípio, nunca colar frase/nome,
   nunca usar em peça de cliente. Regras no `README.md` da pasta.
 - `equipe/` — SOW de cada função, com tipo de executor e autonomia.
-- `referencias/` — teardowns de sites reais, da agência inteira (skill `/estudar-site`). Não
+- `referencias/sites/` — teardowns de sites reais, da agência inteira (skill `/estudar-site`). Não
   confundir com `clientes/<nome>/referencias-*/` (material daquele cliente só).
 - `_biblioteca/` — arsenal reutilizável em duas camadas: `motion/` (GSAP/Lenis/WebGL
   vendorizados + snippets, doutrina em `60-motion.md`) e `inspiracoes/` (fichas de padrão de
@@ -145,13 +145,13 @@ sessão; confiança final < 50% não emite decisão (escala pro Marcelo); a sess
   - `mcp-prospeccao/` — servidor MCP local (stdio via `.mcp.json`, desde 29/08/2026):
     `check_site`, `lookup_cnpj`. Audita o que o Gemini Spark traz. Ver o `README.md` da pasta.
   - `pronto-app/` — POC de CRM open-source (Next.js + Supabase, gitignorado); decisão
-    versionada em `ferramentas/pronto.md`.
+    versionada em `produtos/crm-hospedavel/pronto.md`.
   - `ponte-spark/` (desde 08/09/2026) — Gemini Spark → Google Sheets → **publicar na web como
     CSV** → Horus lê via Firecrawl. URLs em `ferramentas/ponte-spark/fontes.md`. Link
     compartilhado não serve, só "publicar na web".
 - `site/` — site institucional da própria Hórus (por isso mora na raiz). Tem `CLAUDE.md` e
   `PLANO.md` próprios: ler os dois antes de mexer. Estudo das dez referências em
-  `referencias/agencias-ia-dez-sites.md`.
+  `referencias/sites/agencias-ia-dez-sites.md`.
 - `clientes/<nome>/` — cada cliente: `briefing.md` + `marca.md` + entregas (+ `CLAUDE.md`).
 
 ⚠️ Subir sistema hospedado pra cliente vira serviço gerenciado com mensalidade — decisão de

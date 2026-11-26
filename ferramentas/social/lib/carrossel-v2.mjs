@@ -10,7 +10,7 @@
 // Por que existe: os carrosséis do Mídia saíam só texto (Marcelo, 21/10: "a pessoa olha, vê esse texto
 // todo, não fica com vontade de ver"). Aqui cada slide do miolo pode levar prova visual: imagem do
 // ChatGPT (pelo Chrome do Marcelo), par antes/depois, conversa de WhatsApp ou cartão de busca, desenhados
-// em código. Direção e regras: identidade/social/referencias/2026-10-07-essencia.md.
+// em código. Direção e regras: referencias/conteudo/2026-10-07-essencia.md.
 //
 // Entrada (um post):
 //   { serie: 'tweet' | 'escuro', rotulo?: 'PREÇO NO WHATSAPP', titulo, legenda,

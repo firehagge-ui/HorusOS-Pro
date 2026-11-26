@@ -13,7 +13,7 @@
 
 ## Estética de referência
 
-@luizacureau (`identidade/social/referencias/2026-10-07/Ddkp92NAC2W`, `DdAR0dugICW`): fundo branco, avatar, nome e @,
+@luizacureau (`referencias/conteudo/2026-10-07/Ddkp92NAC2W`, `DdAR0dugICW`): fundo branco, avatar, nome e @,
 texto grande em cima, e embaixo **dois cartões lado a lado** com canto arredondado. Um cartão é a imagem que dá o
 clima, o outro é a prova. Aqui: à esquerda a ilustração do ChatGPT, à direita a conversa de WhatsApp em HTML.
 Estrutura do @brunofragaoficial DfAEhJIkTuy: inversão na capa, virada no 2, um item por slide, pergunta no fim.

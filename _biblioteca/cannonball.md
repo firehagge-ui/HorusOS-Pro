@@ -31,7 +31,7 @@ precisão.
 | Skill | Função | Nosso equivalente |
 |---|---|---|
 | `kit-ingerir` | alimenta o acervo (arquivo, projeto, shadcn, MCP) | — |
-| `kit-buscar` | "o que eu já tenho pronto pra isso?" | parcial (`referencias/`, `inspiracoes/`) |
+| `kit-buscar` | "o que eu já tenho pronto pra isso?" | parcial (`referencias/sites/`, `inspiracoes/`) |
 | `kit-montar` | monta site combinando peças validadas | `/criar-site` |
 | `kit-curar` | acha duplicata, ficha ruim, lacuna | — |
 | `kit-cor` | paleta por papel + contraste | `_memoria/design/20-cor.md` (nosso vence) |

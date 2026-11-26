@@ -126,7 +126,7 @@ virou contradição com a preferência real do Marcelo (texto). O áudio deixou 
 
 > Origem: a revisão da prospecção de 20/09. A v1 escondia o serviço de propósito, o Gemini
 > Spark dizia o que fazia mas inventava fato. O framework junta o lastro da v1 com a clareza do
-> Gemini. Detalhe completo em `saidas/prospeccao-2026-09-20/dossie-prospeccao-v2.html` (Partes 2 e 3).
+> Gemini. Detalhe completo em `_memoria/prospeccao/fontes/2026-09-20-prospeccao/dossie-prospeccao-v2.html` (Partes 2 e 3).
 
 **Dois passos, sempre.** Abertura curta (só a saudação com o nome, quando existir), manda e
 espera a resposta. Só depois o corpo. Abrir com "oi" pelado de número desconhecido tem cara de

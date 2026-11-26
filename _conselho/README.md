@@ -91,7 +91,7 @@ decisão. As adaptações:
 | Original | Aqui |
 |---|---|
 | Cargos CRO/CFO/CMO/COO/CTO | Estrategista, Criação, Mídia, Financeiro, Operações, **Compliance** |
-| Fontes: DNA de especialista, dossiê, RAG | `_memoria/`, `clientes/<nome>/`, `_memoria/design/`, `referencias/` **mais as 7 mentes portadas em `mentes/`** |
+| Fontes: DNA de especialista, dossiê, RAG | `_memoria/`, `clientes/<nome>/`, `_memoria/design/`, `referencias/sites/` **mais as 7 mentes portadas em `mentes/`** |
 | Buckets B1/B2/B3 | Modos `agencia`, `cliente:<nome>`, `full` |
 | Hedge obrigatório acima de R$500K | Escala de risco BAIXO/MÉDIO/ALTO/CRÍTICO em horas e reversibilidade |
 | Sem camada regulatória | **Compliance com veto** (CFO, CFP, LGPD), cláusula pétrea |

@@ -33,7 +33,7 @@ FASE 0: FUNDAMENTO CONSTITUCIONAL
   - 7 dias de desistência.
   ^[_gestao/contratos/debora-reis-2026-11.md]
 - O percentual foi decisão do Marcelo em 04/11: "só na conversa, nunca por mensagem". A recomendação anterior era
-  tirar, pela regra 5.2.2 do CAU. ^[clientes/_prototipos/debora-reis/CLAUDE.md:ESTADO EM 05/11, histórico 04/11]
+  tirar, pela regra 5.2.2 do CAU. ^[clientes/debora-reis/CLAUDE.md:ESTADO EM 05/11, histórico 04/11]
 - O texto da 5.2.2: "impedido de oferecer vantagem ou incentivo material ou pecuniário a outrem, visando favorecer
   indicação de eventuais futuros contratantes". Conferido no site da transparência do CAU. ^[resumo da sessão de 05/11]
 - O Antônio disse a ela "5 posts por 350". O vídeo não foi esclarecido, e ela entendeu que estava dentro.

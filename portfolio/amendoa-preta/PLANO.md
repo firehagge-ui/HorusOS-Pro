@@ -1,7 +1,7 @@
 # Amêndoa Preta, doceria de encomenda (Salvador/BA)
 
 > Projeto conceitual de portfólio. Ver a regra de honestidade em `../README.md`.
-> Estudo que sustenta: `referencias/doceria-encomenda-tres-sites.md`.
+> Estudo que sustenta: `referencias/sites/doceria-encomenda-tres-sites.md`.
 
 ## O negócio (ficção coerente)
 

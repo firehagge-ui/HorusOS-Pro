@@ -239,7 +239,7 @@ o Marcelo aprova no Disparos → o Farejador envia. O Conselho só roda quando o
     celular ou computador). Sem cookie e sem dado pessoal: não grava IP nem navegador. O site chama a função
     `site_evento()` com a chave publicável (a única porta do anônimo; ignora site falso e tipo fora da lista, para acima
     de 600 eventos por minuto). O anônimo não lê nenhuma tabela (testado em 16/11).
-  - O script do site é `clientes/_prototipos/debora-reis/site/assets/medida.js`, ligado só no domínio pelo
+  - O script do site é `clientes/debora-reis/site/assets/medida.js`, ligado só no domínio pelo
     `publicar-dominio.cjs`. Não conta fora do domínio, em navegador automático (Playwright) nem no navegador de quem abriu o
     site pelo botão "Abrir o site sem contar" do Painel (o endereço leva `#n`, que o script grava e apaga da barra na
     hora; nada aparece na URL). Concluído no Funil fica verde (cartão e linha entre dois feitos), pedido de 16/11. Cliente novo: cadastrar a linha em `sites`, copiar o script trocando domínio e chave.

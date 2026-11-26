@@ -222,7 +222,7 @@ Modo: full
 Agência: SIM, 9 (`plano-de-negocio.md`, `comercial.md`, pesquisa de 09/10, `40-testes.md`, `aprendizados.md`,
   `90-cara-de-ia.md`, `apresentacao-de-preco-e-objecao.md`, `trafego-pago-cobranca-e-primeiro-cliente.md`,
   `abordagem-e-prospeccao.md`)
-Cliente: SIM, Débora (ficha, print, `clientes/_prototipos/debora-reis/`) e o resumo do Hounder (Grão, Amparo,
+Cliente: SIM, Débora (ficha, print, `clientes/debora-reis/`) e o resumo do Hounder (Grão, Amparo,
   Paralela, Leal)
 Mentes: alex-hormozi, the-scalable-company, jeremy-miner, robert-cialdini
 Dado real: SIM, mensagens da Débora de 09/10, financeiro e tarefas do Hounder em 09/10

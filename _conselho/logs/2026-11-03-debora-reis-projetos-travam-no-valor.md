@@ -11,7 +11,7 @@
   mais projetos (diagnóstico e alavancas: faixa de valor antes da visita, porta de entrada menor, apresentar ao vivo,
   mais leads pelo Google, questionário com pergunta de investimento) e como conduzir a reunião para isso virar resultado
   para ela e relação ou serviço pago para a Horus, sem dar conselho de preço por mensagem?
-- **Modo:** cliente:debora-reis (dossiê em `clientes/_prototipos/debora-reis/`, conversa do WhatsApp pelo Hounder).
+- **Modo:** cliente:debora-reis (dossiê em `clientes/debora-reis/`, conversa do WhatsApp pelo Hounder).
 - **Risco:** MÉDIO. O dinheiro em jogo é pequeno (ela não paga; permuta). Pesam três coisas: a relação, o caso que é
   "prova e porta" da Horus e a mensagem que sai para ela.
 - **Cargos convocados:** Estrategista, Mídia, Financeiro, Operações. Compliance dispensado: arquitetura não é setor
@@ -62,7 +62,7 @@ FASE 1: DEBATE ENTRE CARGOS
 
 **Evidências:**
 - ^[WhatsApp 30/10, 15h56] "ja tava inclusive trabalhando no risco", "cobrei p ele um preço abaixo do q cobro normalmente"
-- ^[clientes/_prototipos/debora-reis/VALOR-PERCEBIDO.md:A trava que muda o desenho: o CAU] honorários só "quando
+- ^[clientes/debora-reis/VALOR-PERCEBIDO.md:A trava que muda o desenho: o CAU] honorários só "quando
   solicitado a oferecer serviços"; "nada de página pública com preço"
 - ^[VALOR-PERCEBIDO.md:3. Formulário de pré-atendimento] "faixa de investimento previsto na obra", "filtra o cliente
   'sem noção' antes de ela gastar uma visita"
@@ -126,7 +126,7 @@ site no ar, no domínio dela, ligado à ficha. A reunião precisa sair com isso 
 conteúdo dela e configuração.
 
 **Evidências:**
-- ^[clientes/_prototipos/debora-reis/CLAUDE.md:O PLANO COM ELA (16/10)] "Ela não é caixa", "Investimento máximo: ~3 h. O
+- ^[clientes/debora-reis/CLAUDE.md:O PLANO COM ELA (16/10)] "Ela não é caixa", "Investimento máximo: ~3 h. O
   resto só com acordo escrito ou plano pago"
 - ^[_memoria/comercial.md:A tentação do preço baixo] "baixar preço não é 'cash collected', é destruir margem"
 

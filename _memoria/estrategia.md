@@ -29,12 +29,12 @@ que também mede a origem de cada contato. Sem isso, os 10% não têm como ser c
 *Histórico, 03/11:* reaberta desde 15/10, ativa. É prova e porta, não caixa. O site no domínio dela é o
 passo 1, depois vêm avaliação, portfólio, indicações e a vitrine para outras arquitetas (plano de 16/10). O site está
 pronto desde 30/10, mas segue na Vercel e fora do Google. Em 30/10 ela contou que os projetos dela travam no valor.
-Estado e mensagem em `clientes/_prototipos/debora-reis/CLAUDE.md` e no Hounder.
+Estado e mensagem em `clientes/debora-reis/CLAUDE.md` e no Hounder.
 
 *Histórico, superado:* ⚠️ **Atualização (15/10/2026):** a **Débora Reis está encerrada**: o Marcelo decidiu que a Hórus não vai mais trabalhar para
 ela (o motivo foi registrado pelo Marcelo fora do repositório). Antes disso, ela tinha visto as prévias (14/10) e oferecido permuta, e o esboço foi refeito em 15/10.
-O que fica é o aprendizado: o estudo de dez sites de arquitetura e interiores (`referencias/`) e o diagnóstico seção por
-seção (`clientes/_prototipos/debora-reis/PROPOSITO-DAS-SECOES.md`). Em 15/10 o esboço saiu do ar, as fotos dela foram apagadas e a
+O que fica é o aprendizado: o estudo de dez sites de arquitetura e interiores (`referencias/sites/`) e o diagnóstico seção por
+seção (`clientes/debora-reis/PROPOSITO-DAS-SECOES.md`). Em 15/10 o esboço saiu do ar, as fotos dela foram apagadas e a
 estrutura virou o template `templates/sites/arquitetura-interiores/`. Tudo o que foi construído fica guardado.
 
 **Spaço Saúde (15/10):** a recepção respondeu "não" também à pergunta sobre outro meio de falar com a Dra. (caminho 1).
@@ -109,7 +109,7 @@ medido. Prioridade de produção viva continua a **Amparo**.
 
 ⚠️ **Foto anterior (22/09/2026):** oito pastas em `clientes/` (a carteira não mudou). A onda de
 prospecção passou por uma **reverificação completa** (21/09) e pela **redação das mensagens**
-(22/09), ambas no `saidas/prospeccao-2026-09-20/dossie-prospeccao-v2.html`. A reverificação
+(22/09), ambas no `_memoria/prospeccao/fontes/2026-09-20-prospeccao/dossie-prospeccao-v2.html`. A reverificação
 **derrubou 4 das 9 teses da v1** (Danyfisio, Casa Verona, Prático e a comparação de categoria
 que estava errada) e achou material novo mais forte que o antigo. As 9 mensagens foram redigidas
 e revisadas seguindo o framework travado (anatomia de 5 partes, dois passos, tese única por
@@ -121,7 +121,7 @@ da tese, A montada). O aprendizado da onda subiu para `_conhecimento/network/abo
 ⚠️ **Foto anterior (20/09/2026):** oito pastas em `clientes/` (a carteira não mudou). A onda de
 prospecção avançou de "lista pontuada" para **dossiê verificado**: os 9 leads do funil foram
 auditados um a um no Google Meu Negócio, Instagram, WhatsApp Business e site (relatório em
-`saidas/prospeccao-2026-09-20/`, PDF "Prospecção do dia"), com ficha, gancho e mensagem pronta
+`_memoria/prospeccao/fontes/2026-09-20-prospeccao/`, PDF "Prospecção do dia"), com ficha, gancho e mensagem pronta
 de cada um no Hound Dog. Três já estão ligados a conversas de WhatsApp (Euro Tech, Autobahn,
 Prático Marcenaria). Duas correções de rota saíram da auditoria: o número da Euro Tech usado em
 19/09 tinha 10 dígitos (nenhum dos que eles publicam), e o `mar-engenharia.com` é de uma empresa
@@ -164,7 +164,7 @@ seguia como cliente ativo, fora da linha de frente; foi **removido da carteira e
 **Capacidade nova (26/07/2026), em duas levas:**
 
 1. **Sistema de design** (`_memoria/design/`) e biblioteca de teardowns
-   (`referencias/`), com a skill `/estudar-site`. Motivo: as correções que o
+   (`referencias/sites/`), com a skill `/estudar-site`. Motivo: as correções que o
    Marcelo fez no site da Aion eram todas previsíveis e repetíveis, e correção que
    morre no chat volta como erro no site seguinte. A meta declarada por ele é
    acertar site de primeira.
@@ -514,7 +514,7 @@ antes de virar regra; as metas se recalibram com o número real depois dos prime
 - **Verificação em duas etapas** nas contas que controlam o site: Netlify, Registro.br
   (quem entra ali pode tomar o domínio), GitHub e o Google da agência.
 - **Chaves do Pronto** (Supabase e token da Vercel) coladas em chat desde 08/09: rotacionar
-  antes de qualquer dado real de cliente. Detalhe em `ferramentas/pronto.md`.
+  antes de qualquer dado real de cliente. Detalhe em `produtos/crm-hospedavel/pronto.md`.
 - O site institucional em si é de risco baixo: estático, sem formulário, login ou banco;
   arquivos internos conferidos como 404 no ar em 25/09.
 
@@ -553,7 +553,7 @@ aviso de que precisam de autorização antes de publicar.
 
 **2. ✅ RESOLVIDO (07/09/2026). Arquivo solto na raiz.** `Lista de Sites para Clinicas`
 era uma lista de URLs de sites de clínica (Pegasus, Klearmind, QPsychology e outros),
-acervo da agência. Foi movido para `referencias/sites-clinicas-referencia.txt`, como fila
+acervo da agência. Foi movido para `referencias/sites/sites-clinicas-referencia.txt`, como fila
 de estudo para `/estudar-site`. **Não reabrir.**
 
 ## Pendências que travam produção

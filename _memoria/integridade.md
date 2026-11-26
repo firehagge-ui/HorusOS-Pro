@@ -115,7 +115,7 @@ chegado, o que faria o "silêncio" parecer recusa. **Na prospecção vale o mesm
 número que não bate com a fonte oficial do lead vira `[FALTA: ...]` e checagem, nunca
 suposição** — inclusive quando o WhatsApp "provavelmente normaliza" o dígito. É o segundo
 episódio do mesmo erro depois da Amparo; o custo aqui é abordar no número errado e ler mal a
-resposta. Origem: auditoria da onda de prospecção 20/09 (`saidas/prospeccao-2026-09-20/`).
+resposta. Origem: auditoria da onda de prospecção 20/09 (`_memoria/prospeccao/fontes/2026-09-20-prospeccao/`).
 
 ### Terceiro caso, o lado oposto: Bioclin (25/09/2026)
 

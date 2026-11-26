@@ -1,9 +1,9 @@
 # Instruções do projeto "Horus Instagram" no ChatGPT
 
 > Texto para colar nas **Instruções** do projeto do ChatGPT onde nascem as imagens dos posts da Horus. Nas **Fontes**
-> do projeto vão as seis imagens de `_memoria/conteudo/referencias/2026-11-23-pinterest/`. Origem: pedido do Marcelo
+> do projeto vão as seis imagens de `referencias/conteudo/2026-11-23-pinterest/`. Origem: pedido do Marcelo
 > em 23/11/2026 ("a gente vai usar o ChatGPT super alinhado"). Estudo completo:
-> `_memoria/conteudo/referencias/2026-11-23-pinterest-nivel-de-arte.md`. Mudou a direção? Atualize aqui e no projeto.
+> `referencias/conteudo/2026-11-23-pinterest-nivel-de-arte.md`. Mudou a direção? Atualize aqui e no projeto.
 
 ---
 

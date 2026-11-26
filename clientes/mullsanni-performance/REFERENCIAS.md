@@ -2,7 +2,7 @@
 
 > Lista viva dos sites e materiais que guiam o site da Mullsanni. **Consultar a cada rodada
 > de refino** (é o que o loop de melhoria faz). Teardown completo de cada um vive no acervo
-> global em `referencias/`; aqui fica o ponteiro + o que puxar de cada um para ESTE projeto.
+> global em `referencias/sites/`; aqui fica o ponteiro + o que puxar de cada um para ESTE projeto.
 > Criada em 14/09/2026 a pedido do Marcelo ("sempre salve os sites referência do projeto").
 
 ---

@@ -38,7 +38,7 @@ Escolher no início da sessão. Cada cargo só pode ler o que o modo libera.
 |---|---|---|
 | `agencia` | `_memoria/*`, `CLAUDE.md`, `identidade/` | Decisão da Horus (preço, foco, processo, ferramenta) |
 | `cliente:<nome>` | tudo de `agencia` + `clientes/<nome>/*` | Decisão sobre um cliente específico |
-| `full` | tudo acima + `referencias/`, `dados/`, `saidas/` | Decisão estratégica que cruza clientes |
+| `full` | tudo acima + `referencias/sites/`, `dados/`, `saidas/` | Decisão estratégica que cruza clientes |
 
 **`_conselho/mentes/` está disponível em todos os modos.** Doutrina não é contexto
 de cliente nem da agência: é a base que os cargos citam, e cortá-la de um modo

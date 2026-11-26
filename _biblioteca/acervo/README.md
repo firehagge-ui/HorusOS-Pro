@@ -2,7 +2,7 @@
 
 Máquina de reuso trazida do cannonball em 04/09/2026. Aqui ficam **peças rodáveis**
 que a Horus já construiu e valida, pra buscar e reaproveitar **antes** de gerar do zero.
-Não confundir com `referencias/` (teardown de página) nem com `inspiracoes/` (padrão de
+Não confundir com `referencias/sites/` (teardown de página) nem com `inspiracoes/` (padrão de
 componente): aqui é **código pronto**, com ficha e armadilhas.
 
 > As 3 peças que estão aqui hoje (`kit-agendamento`, `kit-calendario`, `kit-mapa`) são o

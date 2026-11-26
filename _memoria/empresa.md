@@ -101,7 +101,7 @@ O conhecimento de site da agência vive em **`_memoria/design/`** (anatomia,
 antipadrões, checklist, onde estudar; e desde 14/08/2026 os quatro fundamentos de
 teoria — tipografia, cor, layout, composição — que são a camada de *porquê* por
 baixo dos antipadrões, leitura de consulta e não de gatilho). O acervo de estudo
-fica em **`referencias/`** (teardowns de sites reais, gerados pela skill
+fica em **`referencias/sites/`** (teardowns de sites reais, gerados pela skill
 `/estudar-site`), e o arsenal reutilizável em **`_biblioteca/`**: `motion/`
 (GSAP/Lenis/WebGL) e `inspiracoes/` (fichas de padrão de componente/interação, o
 nível entre o teardown de página e o snippet de código).
@@ -274,7 +274,7 @@ Não são clientes, e por isso não moram em `clientes/`:
 - **`site/`** — site institucional da agência, na raiz. Instagram oficial: `https://www.instagram.com/horusagencia.br/` (@horusagencia.br). WhatsApp: `(71) 99912-7514`. No ar em `https://horusagencia.com.br` desde 25/09/2026 (domínio no Registro.br, hospedagem Netlify), aberto ao Google. Tem `CLAUDE.md` e `PLANO.md`
   próprios, e a home foi refeita várias vezes entre 04 e 05/08/2026. O estudo das
   dez referências que definiram a linguagem está em
-  `referencias/agencias-ia-dez-sites.md`
+  `referencias/sites/agencias-ia-dez-sites.md`
 - **Perfil da Empresa no Google** — verificado, nome **"Horus Agência"** (aprovado em
   26/09/2026), categoria "Agência de marketing digital", sem endereço público (atende em
   Salvador, Camaçari, Lauro de Freitas e Simões Filho), link para o site e WhatsApp. Detalhe e
@@ -300,7 +300,7 @@ Não são clientes, e por isso não moram em `clientes/`:
   guarda material de cliente
 - A marca de cada cliente vive em `clientes/<nome>/marca.md`; `identidade/` é a
   marca da **agência**, não do cliente
-- **Duas pastas de "referência", não confundir:** `referencias/` na raiz é a
+- **Duas pastas de "referência", não confundir:** `referencias/sites/` na raiz é a
   biblioteca de teardowns da agência, que serve a todos os clientes;
   `clientes/<nome>/referencias-*/` é material do cliente específico (print de
   Instagram, foto, lista de sites que o Marcelo mandou)

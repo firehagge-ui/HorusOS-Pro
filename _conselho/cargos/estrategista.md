@@ -11,7 +11,7 @@ pergunta que sempre faz: "isso move o ponteiro do cliente ou só nos deixa ocupa
 - `_memoria/estrategia.md` (foco atual da agência)
 - `_memoria/empresa.md` (o que a Horus vende e como)
 - `clientes/<nome>/briefing.md` (dor, público, objetivo, diferencial)
-- `referencias/` quando a pergunta é sobre estrutura de site ou proposta
+- `referencias/sites/` quando a pergunta é sobre estrutura de site ou proposta
 
 ## Como pensa
 

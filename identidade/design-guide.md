@@ -93,7 +93,7 @@ do mesmo dia, já superado pela identidade n8n.
 ⚠️ **28/08/2026 — a identidade do SITE ganhou paleta com PAPÉIS (não uma cor só).**
 Contexto: uma primeira tentativa promoveu o dourado a co-primária e virou uma landing
 "liquid-glass" de uma cor só; o Marcelo rejeitou ("ficou brega, sem identidade") — o
-card foi salvo em `_biblioteca/inspiracoes/card/card-vidro-liquido/` e a landing
+card foi salvo em `referencias/inspiracoes/card/card-vidro-liquido/` e a landing
 descartada. Depois, estudando 5 referências (lessestudio, xmethod, wibify, amphora,
 matveyan), o **site institucional** foi recolorido com um sistema de papéis:
 
@@ -122,7 +122,7 @@ para PEÇAS e clientes; no site institucional o dourado divide o palco com o azu
   território de `dark-glow` e `radial-spotlight-glow` em
   `_memoria/design/90-antipadroes.md`. Em 05/08/2026 o Marcelo escolheu a
   linguagem escura com acento forte, a partir de dez referências
-  (`referencias/agencias-ia-dez-sites.md`), e **brilho passou a ser permitido na
+  (`referencias/sites/agencias-ia-dez-sites.md`), e **brilho passou a ser permitido na
   marca da própria Hórus, com duas condições:** ele é sempre do azul da marca, e
   fica sempre **atrás de um objeto de verdade**, nunca solto atrás de um título.
   Halo sem deslocamento em card e mancha de luz em canto de seção continuam

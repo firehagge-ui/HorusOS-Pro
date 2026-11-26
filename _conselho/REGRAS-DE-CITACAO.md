@@ -93,7 +93,7 @@ Quando duas fontes brigam, vale esta ordem:
 │                                   estrategia.md, preferencias.md,    │
 │                                   _memoria/design/*                  │
 │                                                                      │
-│  4. TEARDOWN / REFERÊNCIA         referencias/*.md (site real        │
+│  4. TEARDOWN / REFERÊNCIA         referencias/sites/*.md (site real        │
 │                                   estudado)                          │
 │                                                                      │
 │  5. DOUTRINA DAS MENTES           _conselho/mentes/*.md              │

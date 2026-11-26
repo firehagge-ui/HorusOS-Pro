@@ -7,7 +7,7 @@
 - **Data:** 09/10/2026
 - **Pergunta:** O que a Hórus deve oferecer à Débora Reis (já tem site, a irmã faz marketing, um projeto
   só no ano, caixa zerado), com que modelo de preço, e como conduzir até a reunião sem chegar oferecendo.
-- **Modo:** cliente:debora-reis (lead; dossiê em `clientes/_prototipos/debora-reis/` e na ficha do Hounder)
+- **Modo:** cliente:debora-reis (lead; dossiê em `clientes/debora-reis/` e na ficha do Hounder)
 - **Risco:** ALTO (modelo de preço novo para a casa e mensagem que sai para o mundo)
 - **Cargos convocados:** Estrategista, Financeiro, Operações. Compliance dispensado: arquitetura não é
   setor regulado na casa (`_conselho/cargos/compliance.md` cobre CFO, CFP, COFFITO).
@@ -45,7 +45,7 @@ FASE 1: DEBATE ENTRE CARGOS
 **Evidências:**
 - ^[Hounder ficha 95fc7889:resumo] "A fase 2 é recompra com clientes antigos, que já existe: um cliente
   conta no Google que ela cuidou de todos os projetos dele"
-- ^[clientes/_prototipos/debora-reis/fotos/FONTES.md:DZ0TJl3Rkch] "minha profissão (...) é feita de encontros"
+- ^[clientes/debora-reis/fotos/FONTES.md:DZ0TJl3Rkch] "minha profissão (...) é feita de encontros"
 - ^[_memoria/prospeccao/fontes/pesquisa-whatsapp-2026-10-09.md:Parte 6] "A primeira mensagem pede quase
   nada. A oferta chega depois da resposta"
 - ^[_conhecimento/network/objecao-ja-tem-alguem-fazendo.md:§1] não brigar, ficar curioso
@@ -246,6 +246,6 @@ FASE 5: CONTEXTO UTILIZADO
 Modo: cliente:debora-reis
 Agência: SIM, 6 arquivos (`comercial.md`, `plano-de-negocio.md`, `catalogo/01-ideias-para-matutar.md`,
   pesquisa de 09/10, `objecao-ja-tem-alguem-fazendo.md`, `CLAUDE.md`)
-Cliente: SIM, 3 (`clientes/_prototipos/debora-reis/CLAUDE.md`, `fotos/FONTES.md`, ficha do Hounder)
+Cliente: SIM, 3 (`clientes/debora-reis/CLAUDE.md`, `fotos/FONTES.md`, ficha do Hounder)
 Mentes: alex-hormozi, rob-fitzpatrick, the-scalable-company
 Dado real: SIM, as três mensagens da Débora de 09/10 (print do Marcelo)

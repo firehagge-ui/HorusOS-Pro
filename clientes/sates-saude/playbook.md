@@ -392,7 +392,7 @@ Parceiro.
 
 **Quando a planilha vira sistema** (o gatilho, não a data): mais de 40 atendimentos por mês, ou mais de uma
 dentista nova entrando, ou o repasse virando discussão, ou o relatório da versão 2 pedindo histórico. Aí o
-caminho é a base do Pronto (`ferramentas/pronto.md`) adaptada, e esse é o embrião do produto.
+caminho é a base do Pronto (`produtos/crm-hospedavel/pronto.md`) adaptada, e esse é o embrião do produto.
 
 ---
 

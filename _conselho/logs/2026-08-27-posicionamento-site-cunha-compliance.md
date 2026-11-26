@@ -64,6 +64,6 @@ não imediato. O site **não é o gargalo** — a apresentação da Aion é.
   apresentar, não construir.
 - ^[_memoria/empresa.md:Clientes ativos] 3 de 5 clientes são regulados (CFP/CFO).
 - ^[_memoria/design/00-anatomia.md:Vender o freio] a revisão de compliance como venda.
-- ^[referencias/amphora-it.md] matriz que ataca categoria, não concorrente.
+- ^[referencias/sites/amphora-it.md] matriz que ataca categoria, não concorrente.
 - ^[site/CLAUDE.md:O que trava a publicação] noindex ativo.
 - ^[CLAUDE.md:Cliente #1 / #3] travas de compliance por cliente.

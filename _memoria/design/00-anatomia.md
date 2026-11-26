@@ -186,7 +186,7 @@ Duas travas:
   resultado garantido ou antes/depois é vedado (CFO/CFP).
 
 → *Origem: convergência de 4 teardowns independentes (WRK, Linearity, HydraDB, For
-Living) + o "caminho do café" do Arbor, 14/08/2026. Ver `referencias/`.*
+Living) + o "caminho do café" do Arbor, 14/08/2026. Ver `referencias/sites/`.*
 
 ### Vender o freio
 
@@ -209,7 +209,7 @@ planta, a gente escolhe").
 Trava: reenquadrar honestamente, nunca girar mentira. O freio tem que ser real.
 
 → *Origem: Cofounder (SaaS de IA, que responde o medo de "perder o controle pra IA" com
-"nada é publicado sem sua aprovação"), 14/08/2026. Ver `referencias/cofounder.md`.*
+"nada é publicado sem sua aprovação"), 14/08/2026. Ver `referencias/sites/cofounder.md`.*
 
 ---
 
@@ -217,8 +217,8 @@ Trava: reenquadrar honestamente, nunca girar mentira. O freio tem que ser real.
 
 > Achado que apareceu **igual** em dois segmentos sem nenhuma relação entre si: seis
 > sites reais de doceria de encomenda e de arquitetura de interiores, estudados no
-> mesmo dia (`referencias/doceria-encomenda-tres-sites.md` e
-> `referencias/interiores-tres-sites.md`).
+> mesmo dia (`referencias/sites/doceria-encomenda-tres-sites.md` e
+> `referencias/sites/interiores-tres-sites.md`).
 
 Nos dois, o site mostra o produto muito bem e **não responde o que trava a compra**:
 
@@ -275,7 +275,7 @@ Diferenciar sem superlativo e sem citar concorrente nominal: uma **matriz compar
 trade-off de cada uma. Ataca a decisão real do visitante ("como resolvo isso?") por
 critério, não por ego. É compliance-safe: desqualificação por critério, não promessa nem
 ataque nominal.
-→ *Origem: Amphora, 26/08/2026. Ver `referencias/amphora-it.md`.*
+→ *Origem: Amphora, 26/08/2026. Ver `referencias/sites/amphora-it.md`.*
 
 ### Portfólio como caso resolvido: a tríade de metadados
 
@@ -338,7 +338,7 @@ n8n) e vale para qualquer catálogo de serviço que queira o efeito "card stack"
 > prestador). Preparadora de performance **não segue essa anatomia** — tem convenção
 > própria, confirmada em oito sites (ACF, Armada BR; Hennessey, Litchfield, Brabus,
 > AWE, Integrated Engineering, Weistec nos EUA/DE). Teardown em
-> `referencias/performance-automotiva-cinco-sites.md`.
+> `referencias/sites/performance-automotiva-cinco-sites.md`.
 
 **A ordem canônica do segmento:**
 

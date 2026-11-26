@@ -9,7 +9,7 @@
   receber ajuda sem pagar ou fazer permuta, e ofereceu trocar pelos serviços dela. Há forma de lucrar? Qual a
   estratégia de longo prazo? Como fechar sem pressão na chamada? O que se entrega (só o site, ou também a sala
   de ideias, o guia, o quiz e as páginas de projeto)? Qual o plano geral?
-- **Modo:** cliente:debora-reis (lead; dossiê em `clientes/_prototipos/debora-reis/`). Sem acesso ao Hounder
+- **Modo:** cliente:debora-reis (lead; dossiê em `clientes/debora-reis/`). Sem acesso ao Hounder
   nem a `_gestao/` nesta sessão (nuvem): o que vem de lá é citado pelo log de 09/10.
 - **Risco:** MÉDIO (ticket de até R$ 800, mas define como a casa trata permuta e o primeiro caso de "mostrar
   antes de vender").
@@ -50,14 +50,14 @@ FASE 1: DEBATE ENTRE CARGOS
 depoimento, apresentação a fornecedores dela (marcenaria, loja) e uma hora dela revisando o guia e o quiz como
 especialista, pra eles servirem a outros escritórios.
 **Evidências:**
-- ^[clientes/_prototipos/debora-reis/VALOR-PERCEBIDO.md:O ponto de partida] "as pessoas valoram coisas e não
+- ^[clientes/debora-reis/VALOR-PERCEBIDO.md:O ponto de partida] "as pessoas valoram coisas e não
   serviços", "clientes querendo prazos curtíssimos e sem noção nenhuma de valor"
 - ^[_memoria/comercial.md:Mostrar antes de vender] "Primeiro caso: Débora Reis, 'sala de ideias'"
-- ^[clientes/_prototipos/debora-reis/VALOR-PERCEBIDO.md:Bonito, mas pouco impacto agora] "Portal do cliente
+- ^[clientes/debora-reis/VALOR-PERCEBIDO.md:Bonito, mas pouco impacto agora] "Portal do cliente
   (...) Fica no catálogo da Hórus como produto futuro ('o sistema do escritório de arquitetura')"
-- ^[clientes/_prototipos/debora-reis/VALOR-PERCEBIDO.md:4. Guia do cliente] "No Brasil o mercado vende 'Manual
+- ^[clientes/debora-reis/VALOR-PERCEBIDO.md:4. Guia do cliente] "No Brasil o mercado vende 'Manual
   do Cliente' em kits na Hotmart: a necessidade existe"
-- ^[clientes/_prototipos/debora-reis/VALOR-PERCEBIDO.md:A trava que muda o desenho: o CAU] honorário só "quando
+- ^[clientes/debora-reis/VALOR-PERCEBIDO.md:A trava que muda o desenho: o CAU] honorário só "quando
   solicitado"; depoimento em publicidade dela `[a conferir no CAU]`
 **Doutrina puxada:** ^[mentes/robert-cialdini.md:Os sete princípios] reciprocidade "dar de verdade, não isca
 disfarçada"; ^[mentes/alex-hormozi.md:Aquisição] abordagem quente "pedir indicação" 🌐
@@ -91,7 +91,7 @@ antes de publicar). A contrapartida entra por escrito, junto com a primeira parc
 - ^[_conselho/logs/2026-10-09-debora-reis-o-que-oferecer.md:Financeiro, citando _gestao/plano-de-negocio.md §5]
   "50% de entrada antes de abrir o PC, sempre, inclusive para amigo" e "Nada de trabalho grátis novo sem
   autorização de portfólio assinada antes"
-- ^[clientes/_prototipos/debora-reis/CLAUDE.md:Estado 13/10] "no máximo R$ 800, em duas vezes (4 de R$ 200 se o
+- ^[clientes/debora-reis/CLAUDE.md:Estado 13/10] "no máximo R$ 800, em duas vezes (4 de R$ 200 se o
   caixa pesar...)", "entrada antes de publicar, domínio no nome dela"
 - ^[_memoria/comercial.md:A tentação do preço baixo] "quando o cliente acha caro, o conserto é reinstalar o
   valor (...) não cortar o preço"
@@ -113,11 +113,11 @@ domínio + ficha do Google ligada + link de avaliação. Onda 2 (Fase 2, paga qu
 do cliente com o conteúdo dela, questionário "Conte a sua casa", diário. A sala de ideias continua privada,
 como mapa.
 **Evidências:**
-- ^[clientes/_prototipos/debora-reis/CLAUDE.md:Rodada 4] "Pedir à Débora os originais do fotógrafo Roberto
+- ^[clientes/debora-reis/CLAUDE.md:Rodada 4] "Pedir à Débora os originais do fotógrafo Roberto
   Moreira Rego antes de publicar de verdade"
-- ^[clientes/_prototipos/debora-reis/CLAUDE.md:Rodada 5] `[FALTA: confirmar (...) se Livros, Artesanato, Azul e
+- ^[clientes/debora-reis/CLAUDE.md:Rodada 5] `[FALTA: confirmar (...) se Livros, Artesanato, Azul e
   madeira e Aconchego são apartamentos diferentes]`
-- ^[clientes/_prototipos/debora-reis/VALOR-PERCEBIDO.md:A visão do site premium] "com R$ 800, a camada 1 inteira
+- ^[clientes/debora-reis/VALOR-PERCEBIDO.md:A visão do site premium] "com R$ 800, a camada 1 inteira
   e um item da camada 2 é o limite saudável"
 - ^[_memoria/comercial.md:Mostrar antes de vender] simulação só "na demo"
 **Doutrina puxada:** ^[mentes/the-scalable-company.md:Como isso aterrissa] o que só existe na cabeça do Marcelo é
@@ -256,7 +256,7 @@ FASE 5: CONTEXTO UTILIZADO
 ═══════════════════════════════════════════════════════════════════════
 Modo: cliente:debora-reis
 Agência: SIM, 2 arquivos (`_memoria/comercial.md`, `CLAUDE.md`)
-Cliente: SIM, 2 (`clientes/_prototipos/debora-reis/CLAUDE.md`, `VALOR-PERCEBIDO.md`) + log de 09/10
+Cliente: SIM, 2 (`clientes/debora-reis/CLAUDE.md`, `VALOR-PERCEBIDO.md`) + log de 09/10
 Mentes: alex-hormozi, robert-cialdini, chris-voss, the-scalable-company
 Dado real: SIM, as três mensagens da Débora de 14/10 (print do Marcelo)
 Sem acesso: Hounder e `_gestao/` (sessão na nuvem)

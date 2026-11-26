@@ -290,11 +290,11 @@ export function doutrinaMidia({ curta = false } = {}) {
   const ref = (n) => lerRepo(`.claude/skills/carrossel/references/${n}`);
   const blocos = [
     ['O PADRÃO DA CASA (o que o Marcelo ensinou de 07 a 15/10/2026; vence qualquer referência de fora)', secao(skill, '## O padrão da casa')],
-    ['A ESSÊNCIA QUE O MARCELO QUER (estudo de 07/10, regras aprovadas em 08/10)', lerRepo('identidade/social/referencias/2026-10-07-essencia.md')],
+    ['A ESSÊNCIA QUE O MARCELO QUER (estudo de 07/10, regras aprovadas em 08/10)', lerRepo('referencias/conteudo/2026-10-07-essencia.md')],
     ['PERFIL DO INSTAGRAM DA HORUS (público, pilares, voz, o que nunca vai ao ar)', lerRepo('identidade/social/perfil.md')],
     ['ANTIPADRÕES (correções do Marcelo, com o porquê)', lerRepo('_memoria/conteudo/90-antipadroes.md')],
     ['DIREÇÃO DE ARTE (moldura fixa, mundo variável, imagem que mostra a ideia, nunca o visual do post anterior; 23/10)', lerRepo('_memoria/conteudo/20-direcao-de-arte.md')],
-    ['A REFERÊNCIA ÚNICA DA HORUS DESDE 13/11/2026: @v4company (estrutura, moldura e o que fica de fora)', lerRepo('_memoria/conteudo/referencias/2026-11-13-v4company.md')],
+    ['A REFERÊNCIA ÚNICA DA HORUS DESDE 13/11/2026: @v4company (estrutura, moldura e o que fica de fora)', lerRepo('referencias/conteudo/2026-11-13-v4company.md')],
     ['CHECKLIST DO POST (vetos e rubrica)', lerRepo('_memoria/conteudo/99-checklist.md')],
     ['IMAGEM E CONSISTÊNCIA ENTRE SLIDES (skill /carrossel)', secao(skill, '## Passo 4')],
   ];
@@ -306,9 +306,9 @@ export function doutrinaMidia({ curta = false } = {}) {
     ['GATILHOS (só os verdadeiros)', ref('gatilhos.md')],
     ['FALA HUMANA', ref('fala-humana.md')],
     ['PAUTA (radar, nota e travas)', ref('pauta.md')],
-    ['PERFIS DE REFERÊNCIA (de onde vem ideia nova)', lerRepo('identidade/social/referencias/perfis.md')],
-    ['ESTUDO @aprendeconvalerio', lerRepo('identidade/social/referencias/2026-10-10-valerio.md')],
-    ['ESTUDO @brun0gpt', lerRepo('identidade/social/referencias/2026-10-10-brun0gpt.md')],
+    ['PERFIS DE REFERÊNCIA (de onde vem ideia nova)', lerRepo('referencias/conteudo/perfis.md')],
+    ['ESTUDO @aprendeconvalerio', lerRepo('referencias/conteudo/2026-10-10-valerio.md')],
+    ['ESTUDO @brun0gpt', lerRepo('referencias/conteudo/2026-10-10-brun0gpt.md')],
     ['INTEGRIDADE (nada inventado)', lerRepo('_memoria/integridade.md')],
   );
   return blocos.filter(([, t]) => t).map(([t, c]) => `=== ${t} ===\n${c.trim()}`).join('\n\n');
@@ -865,7 +865,7 @@ ${JSON.stringify(recentes)}
 ${modelo ? `=== UM ESBOÇO QUE O MARCELO APROVOU EM 03/11/2026 (nível de acabamento esperado; o texto dele é o jeito dele de falar) ===\n${modelo}\n\n` : ''}${anterior && pedido ? `=== ESBOÇO ATUAL E O PEDIDO DE AJUSTE DO MARCELO (mude só o que ele pediu) ===\nPEDIDO: ${pedido}\nESBOÇO: ${JSON.stringify(anterior)}\n\n` : ''}Escreva o ESBOÇO deste post: o texto exato de cada slide, a imagem e o layout. Ainda não existe slide nem imagem; o Marcelo aprova isto no painel primeiro.
 1. ABRA a fonte do tema com WebFetch e confira cada fato e número. Fato que você não conseguiu conferir NÃO entra no texto do slide: vai em "pendencias" (uma linha: o que falta e onde conferir). Exemplo de conversa inventada leva "exemplo": true.
 2. ABRA com Read o carrossel de referência indicado na ideia (a folha.jpg do radar ou dos estudos, quando existir) e siga a organização dele. Preencha "referencia" com conta, código e o que o post segue.
-3. ESTÉTICA: desde 13/11/2026 a Horus segue 100% a @v4company (estudo em "A REFERÊNCIA ÚNICA DA HORUS"; folhas em _memoria/conteudo/referencias/2026-11-13-v4company/, abra pelo menos uma com Read). Capa-manchete: assunto famoso em letra média + palavra-choque GIGANTE condensada em caixa alta + tarja azul com o complemento, cena do assunto atrás. Miolo: o caso real em capítulos, um fato com número, data e fonte por slide, prova visual em todo slide (recorte de manchete ou print REAL da fonte, gráfico desenhado em código a partir do número, objeto 3D da marca citada). Sem botão-ponte no pé (Marcelo, 17/11/2026: "A faixa em baixo sai de todos"). Penúltimo: "O que isso muda no seu negócio" com ação concreta pro dono pequeno. Último: CTA do link da bio. Fundos alternam (claro, azul #0077ff chapado, escuro, foto), nunca o vermelho da V4. Pessoa (inclusive famosa) gerada no ChatGPT vale (Marcelo, 13/11), sem fala inventada na boca dela. Sem "comente PALAVRA".
+3. ESTÉTICA: desde 13/11/2026 a Horus segue 100% a @v4company (estudo em "A REFERÊNCIA ÚNICA DA HORUS"; folhas em referencias/conteudo/2026-11-13-v4company/, abra pelo menos uma com Read). Capa-manchete: assunto famoso em letra média + palavra-choque GIGANTE condensada em caixa alta + tarja azul com o complemento, cena do assunto atrás. Miolo: o caso real em capítulos, um fato com número, data e fonte por slide, prova visual em todo slide (recorte de manchete ou print REAL da fonte, gráfico desenhado em código a partir do número, objeto 3D da marca citada). Sem botão-ponte no pé (Marcelo, 17/11/2026: "A faixa em baixo sai de todos"). Penúltimo: "O que isso muda no seu negócio" com ação concreta pro dono pequeno. Último: CTA do link da bio. Fundos alternam (claro, azul #0077ff chapado, escuro, foto), nunca o vermelho da V4. Pessoa (inclusive famosa) gerada no ChatGPT vale (Marcelo, 13/11), sem fala inventada na boca dela. Sem "comente PALAVRA".
 4. TEXTO no jeito do Marcelo (a seção "Como escrever" acima): imperativo, convicção sem atenuante, frase reta, uma ideia por frase, fecha com o que o dono ganha ou perde. Sem "ou seja:", sem "pra você X, pro cliente Y", sem "não é X, é Y".
 5. "imagem.pedido" em inglês, objeto nomeado, sem texto, número, rosto nem print (o logo só da marca do caso, como objeto 3D, no jeito da V4); centralizado, com espaço vazio dos lados.
 6. "dia": 1 segunda, 3 quarta, 5 sexta. Confira feriado e o que já está nesses dias. "muda": o que muda em relação ao post anterior, citando qual. "riscos": onde este post pode falhar.

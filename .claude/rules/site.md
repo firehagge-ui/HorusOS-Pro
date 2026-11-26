@@ -7,7 +7,7 @@ paths:
   - "portfolio/**"
   - "templates/sites/**"
   - "_memoria/design/**"
-  - "referencias/**"
+  - "referencias/sites/**"
 ---
 # Regras de site e de peça visual (carregam ao abrir um arquivo destas pastas)
 
@@ -23,7 +23,7 @@ Antes da primeira linha de HTML, ler:
 3. `_memoria/design/99-checklist.md` — o que conferir antes de entregar
 4. `_memoria/design/50-copy-de-interface.md` — se a peça tem formulário, botão, bot ou texto de interface
 5. `_memoria/design/60-motion.md` — antes de qualquer animação, background interativo ou efeito de scroll
-6. `referencias/README.md` — se já existe teardown do segmento
+6. `referencias/sites/README.md` — se já existe teardown do segmento
 
 Consulta (não gatilho): os fundamentos `10-tipografia.md`, `20-cor.md`, `30-layout-espaco.md`,
 `40-composicao.md` — abrir quando a decisão for daquele assunto.

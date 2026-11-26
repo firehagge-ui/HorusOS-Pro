@@ -31,10 +31,10 @@ sozinho, esteja ok. Escolher a razão é escolher o **drama** da página:
 | 1.5+ | quinta | dramático | hero de uma ideia só |
 
 **Como se aplica aqui.** Razão maior = contraste maior entre título e corpo = mais
-presença. As dez agências de IA (`referencias/agencias-ia-dez-sites.md`) rodam h1
+presença. As dez agências de IA (`referencias/sites/agencias-ia-dez-sites.md`) rodam h1
 gigante sobre corpo pequeno: é razão alta, de propósito. A lista de café tem h1 de
 114 a 199px pelo mesmo motivo. O oposto é o Grão da Serra Mantiqueira
-(`referencias/grao-da-serra-mantiqueira.md`): h1 de 18px sobre corpo de 12px, razão
+(`referencias/sites/grao-da-serra-mantiqueira.md`): h1 de 18px sobre corpo de 12px, razão
 ≈1, nenhuma hierarquia — o site inteiro sussurra.
 
 **O antipadrão que previne.** A "escala achatada" que pegou a **Aion** na rodada de
@@ -87,7 +87,7 @@ e o **contraste entre as duas** já é meio caminho da hierarquia — antes mesm
 tamanho, o olho vê "isto é título, aquilo é texto" pela forma da letra.
 
 **Como se aplica aqui.** É o **Marcellus + Poppins** da Valéria Movio
-(`referencias/`): serifa de display com humanista de corpo, e a paleta terrosa por
+(`referencias/sites/`): serifa de display com humanista de corpo, e a paleta terrosa por
 cima — score 7, confirma o caminho do segmento saúde. O contraexemplo é o
 **Pataquini** (score 4): sans em tudo, título e corpo na mesma família e peso
 parecido, então nada hierarquiza e a página inteira tem uma voz só. Regra prática:

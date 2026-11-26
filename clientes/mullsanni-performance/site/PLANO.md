@@ -200,7 +200,7 @@ Horizontal, 2400px+ no lado maior, sem filtro e sem texto por cima:
 > seções de peso igual, a prova (dyno) enterrada e miúda, o carro preso em tirinhas, o hero
 > como slide de spec. Estudo ampliado: +3 marcas-referência (Brabus, Hennessey, Litchfield)
 > e +3 lojas EUA (AWE, Integrated Engineering, Weistec). Padrão do segmento registrado em
-> `_memoria/design/00-anatomia.md` e no teardown `referencias/performance-automotiva-cinco-sites.md`.
+> `_memoria/design/00-anatomia.md` e no teardown `referencias/sites/performance-automotiva-cinco-sites.md`.
 
 ## Conceito e correção de anatomia
 
@@ -386,7 +386,7 @@ em `site/assets/`:
 > Decisão do Marcelo: trocar o hero estático (foto do R8) por **vídeo de fundo
 > cinematográfico**, montado com os vídeos REAIS do Instagram deles (em `../assets/`),
 > pra passar a essência da Mullsanni (movimento, oficina, dyno, pista) já na 1ª tela.
-> Alinha com o molde do concorrente **Bravus Performance** (`referencias/bravus-performance.md`,
+> Alinha com o molde do concorrente **Bravus Performance** (`referencias/sites/bravus-performance.md`,
 > estudado no mesmo dia): telemetria/movimento no hero, prova encenada. ✅ **Aplicada ao
 > `index.html`** em 12/09 (o `<video>` do `hero-loop.mp4` no lugar da `<img>` do R8), com
 > poster e fallback de reduced-motion. Verificação abaixo.

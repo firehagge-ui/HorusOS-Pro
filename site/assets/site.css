@@ -490,7 +490,7 @@ section[id], main[id], #sobre, .s1-secao[id] { scroll-margin-top: calc(var(--cab
 /* O cabeçalho é o único painel da página que passa por cima de outro
    conteúdo, então é o único lugar em que o desfoque tem o que desfocar.
 
-   Refeito em 25/08/2026 a partir de estrela.studio (referencias/): deixou de
+   Refeito em 25/08/2026 a partir de estrela.studio (referencias/sites/): deixou de
    ser faixa colada nas bordas e virou PAINEL flutuante. A mudança não é de
    gosto, é a condição do efeito que o Marcelo pediu: barra de ponta a ponta só
    tem uma aresta visível, e "iluminar ao redor" nela é impossível porque não
@@ -3508,7 +3508,7 @@ html.viagem-on .viagem { display: grid; }
 
 /* ---------- 7f. A assinatura no pé ----------
    O nome em escala de cartaz, abaixo do rodapé. Estudado em lessestudio.com
-   (ver referencias/): lá o wordmark gigante NÃO é texto com `font-size`, é um
+   (ver referencias/sites/): lá o wordmark gigante NÃO é texto com `font-size`, é um
    desenho vetorial pintado por gradiente. A diferença importa aqui: o SVG
    escala pela proporção do `viewBox`, então a palavra ocupa a mesma fatia da
    largura em qualquer tela, sem `clamp()` e sem abrir um degrau novo na escala
@@ -3546,7 +3546,7 @@ html.viagem-on .viagem { display: grid; }
 /* Alinhada à esquerda e em escala de cartaz, no formato das referências que o
    Marcelo mandou em 05/08/2026. Era centralizada até então.
 
-   O que veio de akis.studio (ver referencias/) em 24/08/2026 foi a CAIXA, não a
+   O que veio de akis.studio (ver referencias/sites/) em 24/08/2026 foi a CAIXA, não a
    diagramação: lá o convite não fica solto na página, mora num painel com recuo
    generoso e ASSIMÉTRICO (mais ar em cima do que embaixo) e com a luz do
    gradiente ancorada fora do centro, a um terço da esquerda. O alinhamento
@@ -4327,7 +4327,7 @@ html.viagem-on .viagem { display: grid; }
    varriam pelas laterais (scaleX). */
 .barras span { flex: 1; background: #05060a; transform: scaleY(0); transform-origin: top; will-change: transform; }
 
-/* Rodapé enxuto, no formato do web3.xmethod.de (referencias/xmethod-web3.md):
+/* Rodapé enxuto, no formato do web3.xmethod.de (referencias/sites/xmethod-web3.md):
    linha de contato, fio, linha legal. As colunas de navegação e de serviços
    saíram em 25/08/2026. */
 .rodape {

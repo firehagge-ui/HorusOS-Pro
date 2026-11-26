@@ -72,7 +72,7 @@ Pisos de fonte respeitados e contraste 4,5:1 em todos os slides.
 Tem energia e identidade, ou é template morno?
 
 **V4. Nível pôster (post da Horus, desde 23/11/2026)**
-Pôr a capa ao lado do painel de referência que ela segue (`referencias/2026-11-23-pinterest/`) e perguntar se aguenta a
+Pôr a capa ao lado do painel de referência que ela segue (`referencias/conteudo/2026-11-23-pinterest/`) e perguntar se aguenta a
 comparação. Conferir os quatro pontos: (a) a imagem diz a ideia sem legenda, com um objeto herói só; (b) o título tem
 chamada, palavra-herói e complemento, com uma palavra só na cor; (c) o título toca o objeto (objeto na frente, texto no
 objeto, palavra que sangra ou palavra-fantasma); (d) a luz vem da cena, sem arco solto nem logo inventado.

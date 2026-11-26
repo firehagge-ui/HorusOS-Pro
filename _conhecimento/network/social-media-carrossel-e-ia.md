@@ -17,7 +17,7 @@
   sociais" gera rejeição.
 - O argumento que a rede usa: quem pesquisa a empresa antes de comprar e acha o **perfil parado ou amador desiste** e vai
   pro concorrente. O Instagram é **validação de credibilidade**, não venda direta automática.
-- Bate com o estudo da casa para arquiteta (`clientes/_prototipos/debora-reis/estrategia-visibilidade.md` §4): o feed
+- Bate com o estudo da casa para arquiteta (`clientes/debora-reis/estrategia-visibilidade.md` §4): o feed
   convence quem chegou por indicação ou pelo Google; o Reels alarga quem vê.
 
 ## 2. Como a rede empacota

@@ -45,7 +45,7 @@ de objeção abaixo.
   Detector limpo (exit 0). Fotos ainda são 1080px do Instagram: a versão final pede foto em alta.
   - **Rodada 5 (aplicada, 12/09):** hero com **vídeo de fundo cinematográfico** (vídeo real
     do Instagram deles, `site/assets/hero-loop.mp4` 1,9 MB + `hero-poster.webp`), na linha do
-    concorrente Bravus Performance (`referencias/bravus-performance.md`, estudado 12/09). A
+    concorrente Bravus Performance (`referencias/sites/bravus-performance.md`, estudado 12/09). A
     `<img>` do R8 virou `<video>` com poster e fallback de reduced-motion. ✅ Detector exit 0,
     render desktop+mobile com H1/prova/CTAs legíveis sobre o véu. Inventário dos 6 vídeos e
     verificação completa em `site/PLANO.md` (Rodada 5). Em aberto: fundo mobile dedicado
@@ -192,7 +192,7 @@ achar o que dói, não empurrar o que a gente vende.
    carro por IA destrói a credibilidade — regra registrada no `CLAUDE.md` da raiz. IA
    só em elemento abstrato (textura, fundo), e mesmo assim com ressalva: na rodada 2 o
    fundo usou texturas de IA (fibra de carbono e metal); a **rodada 3 removeu as duas**
-   por serem o clichê visual do próprio segmento (`_biblioteca/inspiracoes/` e o
+   por serem o clichê visual do próprio segmento (`referencias/inspiracoes/` e o
    teardown de performance documentam isso). O carro segue sendo foto real (recorte das
    artes do Instagram deles, até chegar material em alta).
 5. **Setor não é regulado** (não há CFO/CFP), mas valem promessa e superlativo: preferir
@@ -240,9 +240,9 @@ cliente de Vilas do Atlântico.
 - `_memoria/integridade.md` antes de escrever qualquer coisa sobre o cliente.
 - `_conhecimento/network/precificacao-sistemas-web.md` para régua de preço (uso interno,
   nunca em peça do cliente).
-- `referencias/belloni-motors-seminovos.md` (gêmeo mais próximo — concessionária pequena
+- `referencias/sites/belloni-motors-seminovos.md` (gêmeo mais próximo — concessionária pequena
   brasileira, dark premium, card que gera `wa.me`) e
-  `referencias/performance-automotiva-cinco-sites.md` (acervo do gênero).
+  `referencias/sites/performance-automotiva-cinco-sites.md` (acervo do gênero).
 
 ## Verificação (obrigatória antes de entregar)
 

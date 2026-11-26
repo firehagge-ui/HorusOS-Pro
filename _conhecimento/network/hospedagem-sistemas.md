@@ -1,7 +1,7 @@
 # Onde e como a rede hospeda CRM e sistema web
 
 > Card do oráculo (NotebookLM, 4 grupos). Extraído em 05/09/2026, na esteira do teste do
-> Pronto (ver `ferramentas/pronto.md`). **Selo de confiança: média-alta.** É prática real
+> Pronto (ver `produtos/crm-hospedavel/pronto.md`). **Selo de confiança: média-alta.** É prática real
 > de rede brasileira que vive disso, então vale como régua; mas "aguenta fluxo maior" e as
 > comissões citadas são referência, não garantia. Nomes de serviço são públicos; nenhum
 > nome de pessoa ou frase de membro foi colado (regra da pasta).
@@ -64,5 +64,5 @@ paga o tier do Supabase por cliente.
 técnico permanente; terceirizar liberta a operação mas entrega o cliente e corta a margem.
 Não é decisão de gosto, é de modelo de negócio.
 
-Relacionado: `precificacao-sistemas-web.md`, `ferramentas/pronto.md`,
+Relacionado: `precificacao-sistemas-web.md`, `produtos/crm-hospedavel/pronto.md`,
 `_memoria/` → `project_software-hospedavel`.

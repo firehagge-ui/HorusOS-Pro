@@ -61,7 +61,7 @@ pública, o Horus passa a ler. Candidatos, do mais pronto pro mais especulativo:
    `mcp-prospeccao` (site vivo? CNPJ? roda anúncio?) → qualifica → rascunha a
    abordagem com gancho verdadeiro. Já tem meio caminho andado.
 2. **Radar de concorrentes.** Spark lista concorrentes de um nicho → Horus roda
-   `/estudar-site` em lote → teardowns pra `referencias/`.
+   `/estudar-site` em lote → teardowns pra `referencias/sites/`.
 3. **Reputação em lote.** Spark coleta avaliações novas de vários clientes →
    Horus rascunha as respostas (skill `/responder-avaliacoes`) pro Marcelo aprovar.
 4. **Fila de conteúdo.** Planilha de temas de carrossel por cliente → Horus puxa

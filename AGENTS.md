@@ -104,7 +104,7 @@ Antes da primeira linha de HTML, ler:
 3. `_memoria/design/99-checklist.md` — o que conferir antes de entregar
 4. `_memoria/design/50-copy-de-interface.md` — se a peça tem formulário, botão, bot ou texto de interface
 5. `_memoria/design/60-motion.md` — antes de qualquer animação, background interativo ou efeito de scroll
-6. `referencias/README.md` — se já existe teardown do segmento
+6. `referencias/sites/README.md` — se já existe teardown do segmento
 
 Consulta (não gatilho): os fundamentos `10-tipografia.md`, `20-cor.md`, `30-layout-espaco.md`,
 `40-composicao.md` — abrir quando a decisão for daquele assunto.
@@ -294,7 +294,7 @@ publica sem revisão do profissional responsável.
 - `_conselho/` — sistema de decisão · `_conhecimento/network/` — oráculo do network
   (consultar antes de precificar; material privado, nunca em peça de cliente)
 - `_biblioteca/` — arsenal reutilizável (`motion/`, `inspiracoes/`, acervo Cannonball)
-- `referencias/` — teardowns de sites reais (da casa) · `identidade/` — marca da agência
+- `referencias/sites/` — teardowns de sites reais (da casa) · `identidade/` — marca da agência
 - `equipe/` · `templates/` · `portfolio/` (peças conceituais: "projeto nosso", nunca
   "cliente nosso") · `ferramentas/` (Hound Dog, mcp-prospeccao, ponte-spark, 3d-grabber…)
 - `site/` — site institucional da própria Hórus (ler `site/AGENTS.md` e `site/PLANO.md`)

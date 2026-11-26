@@ -5,7 +5,7 @@
 > que funciona lá fora e ainda não chegou aqui, IA para otimizar o negócio e trazer dados, tudo ligado, e o controle
 > na mão do cliente. Odonto fica para depois (a Horus não tem nicho ainda). O painel do dono é coisa que se oferece;
 > não precisa estar entregue antes da página.
-> Estudo: `referencias/plataformas-conectadas-negocio-local-2026-11.md` (rodadas 1 a 3: Owner, Weave, Podium, V4,
+> Estudo: `referencias/sites/plataformas-conectadas-negocio-local-2026-11.md` (rodadas 1 a 3: Owner, Weave, Podium, V4,
 > RI/OS, Patch AI, Randolph Scott Bell, Telemyr, Wiro, House of Giants).
 > Status: **esperando as decisões do Marcelo** (fim deste arquivo e tarefa no Hounder). Depois: Fase 2 da
 > `/criar-site` (doutrina de `_memoria/design/`) e build. As páginas por serviço (`PLANO-SERVICOS.md`) vêm depois da home.

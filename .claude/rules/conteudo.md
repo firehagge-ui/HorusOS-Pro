@@ -21,9 +21,9 @@ Antes da primeira linha de copy:
 3. `_memoria/conteudo/90-antipadroes.md` — o que denuncia carrossel feito por IA
 4. `_memoria/integridade.md` — dado que falta vira `[FALTA: ...]`
 5. `_memoria/conteudo/20-direcao-de-arte.md` — 🔴 **post da Horus desde 13/11/2026: 100% @v4company** (§0 e
-   `referencias/2026-11-13-v4company.md`: caso real em capítulos, capa-manchete, sem a faixa do botão-ponte (17/11); azul da Horus; pessoa feita no
+   `referencias/conteudo/2026-11-13-v4company.md`: caso real em capítulos, capa-manchete, sem a faixa do botão-ponte (17/11); azul da Horus; pessoa feita no
    ChatGPT vale, sem fala inventada). **Desde 23/11 a arte é pôster com metáfora** (objeto que mostra a ideia e toca o
-   título, luz de cinema azul; `referencias/2026-11-23-pinterest-nivel-de-arte.md`). Cliente: **nunca o visual do post anterior**, imagem que mostra a ideia, fala
+   título, luz de cinema azul; `referencias/conteudo/2026-11-23-pinterest-nivel-de-arte.md`). Cliente: **nunca o visual do post anterior**, imagem que mostra a ideia, fala
    direta; olhar um carrossel de referência (pelo Playwright) e seguir a organização dele antes de montar. Imagem no
    ChatGPT: `25-imagem-no-chatgpt.md` (plano completo antes, conversa no projeto da marca). Origem: reprovação do
    post do cliente que volta, 20/10/2026.

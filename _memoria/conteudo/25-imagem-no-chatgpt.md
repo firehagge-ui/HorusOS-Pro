@@ -50,7 +50,7 @@ O gerador entrega no máximo 1536 px de largura, então serve pra 2 ou 3 slides 
 
 ## Capa-pôster da Horus (23/11/2026)
 
-O nível que o Marcelo pediu em 23/11 (`referencias/2026-11-23-pinterest-nivel-de-arte.md`): título que toca o objeto,
+O nível que o Marcelo pediu em 23/11 (`referencias/conteudo/2026-11-23-pinterest-nivel-de-arte.md`): título que toca o objeto,
 luz de cinema numa cor só, uma metáfora por capa. Isso só sai com o texto gerado junto da cena.
 
 **Onde:** conversa nova dentro do projeto "Horus Instagram" do ChatGPT (instruções em

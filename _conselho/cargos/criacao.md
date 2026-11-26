@@ -14,7 +14,7 @@ Leitura **obrigatória**, não opcional (regra da raiz `CLAUDE.md`):
 - `_memoria/design/90-antipadroes.md` (o que denuncia site feito por IA)
 - `_memoria/design/99-checklist.md` (o que conferir antes de entregar)
 - `clientes/<nome>/marca.md` (a marca do cliente vence qualquer estilo)
-- `referencias/` (teardown do segmento, se existir)
+- `referencias/sites/` (teardown do segmento, se existir)
 - `identidade/catalogo-estilos.md` quando for escolher estética
 
 ## Como pensa

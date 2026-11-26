@@ -20,7 +20,7 @@ foto real dela entra com **placeholder marcado**, não flor inventada.
 ## O que as 3 referências ensinaram (anatomia de e-commerce de floricultura)
 
 Estudadas em 02/09/2026 (scrape via Firecrawl), registradas em
-`referencias/floricultura-tres-sites.md`:
+`referencias/sites/floricultura-tres-sites.md`:
 
 1. **Cabeçalho de loja:** conta + **carrinho com contador** + WhatsApp/ajuda. A Gisa
    chama o carrinho de "minha cesta".

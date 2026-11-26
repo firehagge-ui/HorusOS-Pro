@@ -1,6 +1,6 @@
 # Casa Verona — plano do protótipo (passe duplo, 23/09/2026)
 
-Base: `briefing.md`, `marca.md`, teardown `referencias/espaco-eventos-tres-sites.md`,
+Base: `briefing.md`, `marca.md`, teardown `referencias/sites/espaco-eventos-tres-sites.md`,
 doutrina de `_memoria/design/`. Objetivo do protótipo: mostrar na reunião **como a noiva
 chega na visita já sabendo o que a casa oferece** (a tese da Variação A da mensagem).
 
@@ -96,7 +96,7 @@ tecla **P** ou `?pendencias=1` no endereço (`99-checklist.md` §6).
 ## Rodada 2 (24/09/2026): referência do Marcelo + referências premium
 
 Base: a referência visual que o Marcelo trouxe (mockup gerado por IA a partir do protótipo)
-e `referencias/espaco-eventos-premium.md`.
+e `referencias/sites/espaco-eventos-premium.md`.
 
 **Levado da referência do Marcelo (composição e clima):**
 - Hero de tela inteira com **foto real** (casal sob o guarda-chuva no jardim ao entardecer,
@@ -129,7 +129,7 @@ Green) se ela mandar o logo em vetor.
 Instagram dela; título mais emotivo ("Momentos inesquecíveis", "vila italiana"); elementos
 visuais gerados no ChatGPT; referências Austo, Boutique Weddings, Wedding Cinema Club e The
 Grand LB ("gostei dos vídeos, do motion e dos efeitos; deixe tão decorado quanto").
-Estudo: `referencias/eventos-emocao-quatro-sites.md`.
+Estudo: `referencias/sites/eventos-emocao-quatro-sites.md`.
 
 **O que o Instagram dela mostra de "italiano"** (e é real): parede de reboco creme, **arcadas
 com moldura de tijolo**, **ciprestes** entre os arcos, **fonte** de pedra na frente da fachada,

@@ -137,7 +137,7 @@ retrospectiva tocou.
 **Superfícies:**
 - contexto: `_memoria/empresa.md`, `preferencias.md`, `estrategia.md`, `comercial.md`, `identidade/`;
 - conhecimento: `_memoria/design/`, `_memoria/conteudo/`, `_memoria/prospeccao/`, `_memoria/trafego/` e `integridade.md`;
-- acervo: `referencias/README.md` e os teardowns;
+- acervo: `referencias/sites/README.md` e os teardowns;
 - regras: o `CLAUDE.md` da raiz e os de cada cliente;
 - configuração: `.impeccable/config.json` (cada exceção com motivo);
 - memória automática: `MEMORY.md` e os arquivos dela, conferindo que cada arquivo ou ferramenta citada ainda existe.

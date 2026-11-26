@@ -98,7 +98,7 @@ lê isso antes de cada resposta. Quanto melhor a memória, melhor o sistema.
 `identidade/` é o rosto da agência. `clientes/<nome>/marca.md` é o rosto de
 cada cliente, e vence em peça de cliente.
 
-`referencias/` é o acervo de estudo: teardowns de sites reais que fazem a
+`referencias/sites/` é o acervo de estudo: teardowns de sites reais que fazem a
 decisão de design sair de um caso concreto, não do viés médio do modelo.
 
 ---

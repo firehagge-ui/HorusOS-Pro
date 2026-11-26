@@ -31,7 +31,7 @@
 > precisa de **site institucional**. Entrar só pelo site, sem disputar o fornecedor novo. Empresa que paga tráfego e
 > social: reforça a recomendação de cobrar. Rascunho v2 da resposta ao Nelson na ficha do Hounder.
 > **23/10: o lead é a Remox Brasil** (remoção de tatuagem, Shopping da Bahia), ficha própria no Hounder e estudo em
-> `clientes/remox-brasil/`. O Marcelo decidiu **não pedir o contato ao Nelson** ("acho invasivo"): o Nelson conversa
+> `clientes/_leads/remox-brasil/`. O Marcelo decidiu **não pedir o contato ao Nelson** ("acho invasivo"): o Nelson conversa
 > com ele segunda 26/10. Mensagem de agradecimento (v4, substitui as anteriores) na ficha do Hounder.
 
 ## 📱 Trigésima-nona rodada (15/10/2026) — celular "100% pronto pra entregar"
@@ -746,7 +746,7 @@ motor de divergência da skill. O que ficou de aprendizado e de estado:
   esmalte + vermelho de carimbo. Detector exit 0, render desktop+mobile conferido.
 - ⚠️ **As versões escura e kraft/B2B foram APAGADAS** a pedido do Marcelo (com o
   raciocínio delas guardado abaixo, na resposta do chat que gerou esta rodada, e nos
-  teardowns de concorrentes em `referencias/`). Se quiser refazê-las, a espinha
+  teardowns de concorrentes em `referencias/sites/`). Se quiser refazê-las, a espinha
   estava em: v2 = timeline do beneficiamento no escuro; v3 = conversão B2B (dor do
   revendedor + segmentação com valor + comparativo puro×comum), tirada dos teardowns
   `arbor-cafe.md` e `fazenda-sao-gabriel-atacado.md`.
@@ -1681,7 +1681,7 @@ distinção que autoriza é simples:
 - 🔴 **Foto documental gerada por IA não pode.** Cafezal, terreiro ou torra em
   estilo fotográfico seriam representados como registro da operação da família, o
   que é falsear origem num produto alimentício. É o caso do teardown da Fazenda São
-  Gabriel (`referencias/fazenda-sao-gabriel-atacado.md`), onde a foto de pousada
+  Gabriel (`referencias/sites/fazenda-sao-gabriel-atacado.md`), onde a foto de pousada
   inventada aparecia num site que vende "origem verdadeira"
 
 **Regra prática:** se a imagem responde "como é o processo", ilustração resolve. Se

@@ -167,7 +167,7 @@ como medir de onde vem o paciente; isso se arruma antes." Tráfego vira Fase 2 d
 | Sistema | O que é | Encaixe na Leal |
 |---|---|---|
 | **Clinicorp** (dele) | Agenda, ficha, financeiro | **É o CRM dele.** A gente integra, não troca. |
-| **Painel Hórus** (`painel/`, o "CRM de odonto" da casa: réplica do Guia do Sistema da Ana Scatolin, 16 telas) | Marketing por IA que o dono opera: conversa com a assistente, cria conteúdo, aprova, agenda, relatório do Instagram, landing page, marca | ✅ Degrau 5 da esteira (§13): o Instagram dele é fraco e ele já posta toda semana. Mostrar só se ele puxar conteúdo. |
+| **Painel Hórus** (`produtos/painel-cliente/`, o "CRM de odonto" da casa: réplica do Guia do Sistema da Ana Scatolin, 16 telas) | Marketing por IA que o dono opera: conversa com a assistente, cria conteúdo, aprova, agenda, relatório do Instagram, landing page, marca | ✅ Degrau 5 da esteira (§13): o Instagram dele é fraco e ele já posta toda semana. Mostrar só se ele puxar conteúdo. |
 | **Pronto / Frappe CRM / Twenty** | CRMs hospedáveis | Não servem aqui: duplicariam a Clinicorp. Pronto continua sendo a base pra cliente **sem** sistema. |
 
 ## 9. Preço (⚠️ decisão pendente do Marcelo: A ou B, antes da R2) · revisto em 02/10/2026

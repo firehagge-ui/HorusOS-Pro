@@ -28,10 +28,10 @@ FASE 0: FUNDAMENTO CONSTITUCIONAL
   sobre cada projeto fechado? Ou esse trabalho não faz parte do seu escopo?"
 
 **Contexto que já estava escrito:**
-- Ela propôs a mesma parceria em 15/10 ("o Marcelo capta e ela paga um percentual") ^[clientes/_prototipos/debora-reis/CLAUDE.md:HISTÓRICO 15/10].
+- Ela propôs a mesma parceria em 15/10 ("o Marcelo capta e ela paga um percentual") ^[clientes/debora-reis/CLAUDE.md:HISTÓRICO 15/10].
 - O plano de 16/10 diz que ela não é caixa e que "percentual sem verba de anúncio é lento"; captação contínua só por
-  parceria escrita ^[clientes/_prototipos/debora-reis/CLAUDE.md:O PLANO COM ELA].
-- Ela disse estar "realmente quebrada esse ano" ^[clientes/_prototipos/debora-reis/CLAUDE.md:14/10].
+  parceria escrita ^[clientes/debora-reis/CLAUDE.md:O PLANO COM ELA].
+- Ela disse estar "realmente quebrada esse ano" ^[clientes/debora-reis/CLAUDE.md:14/10].
 - Os projetos dela travam "sempre pelo valor"; o último caso foi de R$ 18.500 ^[_conselho/logs/2026-11-03-debora-reis-projetos-travam-no-valor.md:Fase 0].
 - A Horus não tem caso próprio de tráfego. A R1 da MB Barbearia caiu por "a gente não sabe tráfego"; a reabertura é em
   14/12, com o número da campanha da própria Horus ^[CLAUDE.md:Roteiro de clientes #12].
@@ -163,7 +163,7 @@ CORREÇÃO, 03/11, NOITE (depois das perguntas do Marcelo)
 
 **O que estava errado:** o Mídia e o Financeiro puseram verba de anúncio já no começo. O plano de visibilidade dela,
 de 23/10, diz o contrário: o Google gratuito vem antes do pago, e o anúncio fica para o mês 4 ou depois, com seis
-pré-requisitos ^[clientes/_prototipos/debora-reis/estrategia-visibilidade.md:§6] ^[_memoria/trafego/00-principios.md:8].
+pré-requisitos ^[clientes/debora-reis/estrategia-visibilidade.md:§6] ^[_memoria/trafego/00-principios.md:8].
 O Conselho rodou sem ler esse plano.
 
 **A decisão revista:**

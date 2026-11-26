@@ -25,7 +25,7 @@ agendado no Hounder → o Farejador publica pela API → as imagens saem do repo
 | `90-antipadroes.md` | Cada correção do Marcelo, com o porquê. Cresce a cada reprovação |
 | `91-o-que-veio-do-opensquad.md` | O que veio do opensquad e o que foi recusado (03/08) |
 | `99-checklist.md` | A porta antes de entregar: vetos e rubrica |
-| `referencias/` | Estudos de contas reais com folhas e números (`2026-10-23-estudo.md`), o manual da V4 (13/11) e o **nível de arte dos posts da Horus** (`2026-11-23-pinterest-nivel-de-arte.md`: pôster com metáfora, capas P1 a P6, sistema "Azul no escuro") |
+| `referencias/conteudo/` | Estudos de contas reais com folhas e números (`2026-10-23-estudo.md`), o manual da V4 (13/11) e o **nível de arte dos posts da Horus** (`2026-11-23-pinterest-nivel-de-arte.md`: pôster com metáfora, capas P1 a P6, sistema "Azul no escuro") |
 
 ## 2. Skills
 
@@ -40,9 +40,9 @@ agendado no Hounder → o Farejador publica pela API → as imagens saem do repo
 | Arquivo | O que tem |
 |---|---|
 | `perfil.md` | Pra que serve o canal, público, pilares, cadência, voz, o que nunca vai ao ar, visual, autonomia |
-| `referencias/2026-10-07-essencia.md` | A essência que o Marcelo quer (07/10): o que é tema "sexy" pra ele, prova visual, gancho de curiosidade |
-| `referencias/perfis.md` | Os perfis de referência dele (e os de apoio achados em 23/10) |
-| `referencias/2026-10-10-valerio.md`, `2026-10-10-brun0gpt.md`, `2026-10-15-brunofraga/` | Estudos de perfil |
+| `referencias/conteudo/2026-10-07-essencia.md` | A essência que o Marcelo quer (07/10): o que é tema "sexy" pra ele, prova visual, gancho de curiosidade |
+| `referencias/conteudo/perfis.md` | Os perfis de referência dele (e os de apoio achados em 23/10) |
+| `referencias/conteudo/2026-10-10-valerio.md`, `2026-10-10-brun0gpt.md`, `2026-10-15-brunofraga/` | Estudos de perfil |
 | `modelo-v4/carrossel.html` | O molde V4 dos carrosséis da Horus desde 13/11 (14 templates); `carrossel-referencia.html` é o de antes |
 | `chatgpt-projeto-horus.md` | As instruções do projeto "Horus Instagram" no ChatGPT, com os seis painéis de 23/11 nas Fontes |
 | `elementos/` | Elementos visuais aprovados, reaproveitáveis |

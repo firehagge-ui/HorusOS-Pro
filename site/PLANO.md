@@ -193,7 +193,7 @@ Reescrito em 24/08/2026 a partir de web3.xmethod.de. Três decisões que vieram 
 3. **A faixa `contain 0%` a `contain 100%`** começa e termina exatamente onde o
    `sticky` prende e solta, então a conta não depende da altura do monitor.
 
-Ficha do padrão em `_biblioteca/inspiracoes/interacao/scroll-horizontal-preso.md`.
+Ficha do padrão em `referencias/inspiracoes/interacao/scroll-horizontal-preso.md`.
 
 **⚠️ O portfólio está sem imagem, e isso não é falta de produção.** Nenhum dos
 quatro clientes autorizou uso do nome nem da tela. Cada moldura carrega segmento e
@@ -267,7 +267,7 @@ Se um dia brigarem, o trilho fica: ele diz o que a Hórus vende.
 A v1 era escura, sóbria e sem brilho nenhum: um instrumento de precisão. Estava
 correta pelas regras da casa e **não era o que o Marcelo queria.** As dez
 referências que ele mandou apontam todas para o mesmo lugar, e o estudo completo
-está em `referencias/agencias-ia-dez-sites.md`.
+está em `referencias/sites/agencias-ia-dez-sites.md`.
 
 | | v1 (04/08) | v2 (05/08) |
 |---|---|---|

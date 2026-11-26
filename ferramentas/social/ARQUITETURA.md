@@ -386,7 +386,7 @@ Botão **Falar com o Mídia** no topo, igual ao "Falar sobre este lead".
 
 **Pedido do Marcelo:** antes de montar qualquer post, mostrar as ideias para ele aprovar. Os temas
 saem de pesquisa do que está em alta no nicho, com potencial de viralizar, na linha das
-referências de 07/10 (`identidade/social/referencias/2026-10-07-essencia.md`). Ele não gostou de
+referências de 07/10 (`referencias/conteudo/2026-10-07-essencia.md`). Ele não gostou de
 tema de Google; aprovou os dois posts de 08/10 mesmo assim.
 
 ### 8.1 Como o opensquad faz de verdade (lido no código, commit 454d73a, 10/04/2026)
@@ -439,7 +439,7 @@ Duas paradas em vez de seis: **aprovar a ideia** e **aprovar o post pronto**.
 - Fase 2 (a construir): job `midia_pauta` no Farejador gravando as ideias numa tabela
   `social_pautas`; aba Semana do Hounder com Aprovar/Trocar por ideia; a sessão de segunda passa
   a escrever só as aprovadas. A rotina `semana` continua desligada até isso existir. *(Histórico: em 19/10/2026 ela voltou a rodar, com o Mídia
-  lendo o "padrão da casa" da `/carrossel` e `identidade/social/referencias/perfis.md`; a aprovação da ideia antes do post
+  lendo o "padrão da casa" da `/carrossel` e `referencias/conteudo/perfis.md`; a aprovação da ideia antes do post
   segue manual, pela tela Semana.)*
 - **28/10/2026: a Fase 2 saiu pela metade, do jeito que o Marcelo pediu** ("ao invés de agendar os carrosséis, agendar a
   pesquisa, planejamento e estudo de ideias", como o Sherlock). Rotina `pauta`, quinta 8h, tarefa `midia_pauta`: radar

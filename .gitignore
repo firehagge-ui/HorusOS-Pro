@@ -83,8 +83,8 @@ _biblioteca/squads/
 # Fica de fora do git; o .env dele tem chaves de Supabase.
 # O que VAI versionado é a DECISÃO/NOTA: ferramentas/pronto.md
 # Re-clonar num clone novo:
-#   git clone https://github.com/SGrappelli/pronto.git ferramentas/pronto-app
-ferramentas/pronto-app/
+#   git clone https://github.com/SGrappelli/pronto.git produtos/crm-hospedavel/pronto-app
+produtos/crm-hospedavel/pronto-app/
 
 # scratch/ — rascunho de trabalho (screenshots de captura, .mjs/.cjs de teste).
 # Não é fonte da Hórus; fica local e nunca vai pro git.
@@ -98,3 +98,6 @@ site/_publish/
 
 # Configuração local do Obsidian (não é trabalho)
 .obsidian/
+# saidas/ — o que as skills geram (listas de leads, relatórios). Saída, não fonte: fica local.
+saidas/*
+!saidas/README.md

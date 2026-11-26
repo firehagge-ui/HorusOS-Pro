@@ -16,7 +16,7 @@ Um modelo é a **receita** do carrossel, nunca a imagem. Tem cinco partes:
    e fonte em variáveis no topo do arquivo. Mudar de marca é trocar as variáveis.
 2. **O pedido do ChatGPT:** o bloco de estilo (luz, material, cor, clima) e o pedido de cada vaga, com lacunas:
    `[OBJETO QUE MOSTRA A IDEIA]`, `[TÍTULO DA CAPA]`, `[CENA DO CASO]`. Formato em `25-imagem-no-chatgpt.md`, "Capa-pôster".
-3. **O painel de referência** (`referencias/2026-11-23-pinterest/`) e o que se leva dele.
+3. **O painel de referência** (`referencias/conteudo/2026-11-23-pinterest/`) e o que se leva dele.
 4. **Um post de exemplo** feito com o modelo, com a folha. É a prova de que o modelo funciona.
 5. **Nichos e travas:** pra quem serve e o que o compliance do nicho proíbe (manual de 23/11, §10).
 

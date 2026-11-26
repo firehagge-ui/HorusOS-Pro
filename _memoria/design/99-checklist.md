@@ -110,7 +110,7 @@ A regra que fica:
   pro esboço; o arquivo original (vetor) se pede ao cliente.
 - **Instagram:** pela página `/embed/` (ver a memória de referência do Instagram).
 - Fotos desiguais de celular ficam coesas com uma lavagem de cor única por cima (lição do For Living em
-  `referencias/for-living.md`).
+  `referencias/sites/for-living.md`).
 → *Origem: Spaço Saúde, 14/10/2026. Logo do Wix de 2019, 10 fotos e o horário da ficha do Google; nenhuma foto
 de IA precisou entrar.*
 
@@ -147,7 +147,7 @@ de IA precisou entrar.*
   continua igual. O script tira a página de demonstração, o selo de prévia, o que está marcado "Demonstração" ou
   "Simulação", os links para essas páginas e os comentários internos. Ele põe canonical, `og:url`, `og:image` absoluto,
   `robots.txt` e `sitemap.xml`. Cada troca para com erro se o padrão sumir, e no fim o script procura o que não pode
-  sobrar. Modelo: `clientes/_prototipos/debora-reis/publicar-dominio.cjs` (07/11/2026).
+  sobrar. Modelo: `clientes/debora-reis/publicar-dominio.cjs` (07/11/2026).
 - [ ] **Hospedagem de cliente pagante na Netlify, não na Vercel:** o plano grátis da Vercel não permite uso comercial.
   A conta firehagge da Netlify cria site novo protegido por login da equipe, e todo visitante recebe 401. Depois de
   criar, rodar `api updateSite` com `{"sso_login":false,"built_with_badge_enabled":false}` (o segundo tira o selo
@@ -159,7 +159,7 @@ de IA precisou entrar.*
 - [ ] **`JUSTIFICATIVA.md` na pasta do cliente:** uma tabela com cada elemento (título, texto, foto, seção, cor, fonte),
   de onde veio (post, site, ficha, conversa, referência) e por quê. O que é texto nosso fica marcado como nosso.
   Pedido do Marcelo em 09/10/2026: "cada coisa tem que ser escrita e feita por um motivo". Modelo:
-  `clientes/_prototipos/debora-reis/JUSTIFICATIVA.md`
+  `clientes/debora-reis/JUSTIFICATIVA.md`
 - [ ] Peso da página conferido
 - [ ] **Toda imagem que mostra a página foi refeita depois da última mudança visível.** Isso inclui a miniatura de uma
       sala de ideias ou portfólio, a `og:image` e a capa de PDF. Na Débora (15/10/2026), a miniatura do site ainda

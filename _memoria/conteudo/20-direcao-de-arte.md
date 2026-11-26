@@ -1,7 +1,7 @@
 # Direção de arte de post e carrossel
 
 > Nasceu em 23/10/2026, do estudo de contas reais de psicologia, filosofia e pequeno negócio
-> (`referencias/2026-10-23-estudo.md`, folhas em `referencias/2026-10-23/`) e da reprovação do
+> (`referencias/conteudo/2026-10-23-estudo.md`, folhas em `referencias/conteudo/2026-10-23/`) e da reprovação do
 > post do cliente que volta (20/10): mesmo visual do "Seu próximo cliente ainda não te segue",
 > chamada subjetiva e quase nada visual. Vale pra Horus, pra May e pra todo cliente com Instagram.
 > A marca do cliente (`marca.md`) e o compliance vencem tudo daqui.
@@ -10,7 +10,7 @@
 
 Marcelo, 13/11: "a partir de agora quero que nossos carrosseis e conteúdos sejam inspirados 100% nesse instagram".
 Para os posts **da Horus**, o catálogo de linguagens do §4 sai e vale **um sistema só**, o da V4. O estudo completo está
-em `referencias/2026-11-13-v4company.md`. Em resumo:
+em `referencias/conteudo/2026-11-13-v4company.md`. Em resumo:
 - capa-manchete com palavra-choque gigante condensada e tarja azul;
 - caso real em capítulos, um fato com número e fonte por slide;
 - sem botão-ponte no pé (Marcelo, 17/11/2026: "A faixa em baixo sai de todos");
@@ -25,7 +25,7 @@ no ChatGPT vale, decisão do Marcelo em 13/11; o texto só traz fato conferido e
 arte, esse nível de beleza"). A estrutura de reportagem da V4 fica; a imagem deixa de ser adesivo ao lado do texto e
 vira **pôster com metáfora**: um objeto que mostra a ideia sem legenda, título em três camadas (chamada, palavra-herói,
 complemento) com uma palavra em serif itálico, o objeto tocando o título, luz de cinema numa cor só. Capas P1 a P6, miolo
-Ma a Mf, o sistema proposto e as decisões pendentes: `referencias/2026-11-23-pinterest-nivel-de-arte.md`. Geração:
+Ma a Mf, o sistema proposto e as decisões pendentes: `referencias/conteudo/2026-11-23-pinterest-nivel-de-arte.md`. Geração:
 `25-imagem-no-chatgpt.md`, seção "Capa-pôster".
 
 ## 1. Moldura fixa, mundo variável
