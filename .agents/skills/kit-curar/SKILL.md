@@ -21,7 +21,7 @@ no resultado da leitura. Funciona em qualquer hospedeiro, sem depender de variá
 de ambiente de nenhum agente específico:
 
 ```
-~/.Codex/plugins/cache/cannonball/cannonball/<v>/skills/<nome>/SKILL.md
+~/.claude/plugins/cache/cannonball/cannonball/<v>/skills/<nome>/SKILL.md
 ~/.codex/skills/<nome>/SKILL.md
 ~/.gemini/skills/<nome>/SKILL.md
 ~/.agents/skills/<nome>/SKILL.md

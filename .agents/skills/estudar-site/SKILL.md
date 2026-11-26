@@ -1,6 +1,6 @@
 ---
 name: estudar-site
-description: Estuda uma referência de site (URL OU imagem colada — print, Pinterest, galeria) e gera um teardown estruturado em referencias/. Use quando o Marcelo mandar uma URL ou uma imagem para analisar, pedir para estudar concorrentes de um cliente, ou disser "estuda esse site", "estuda essa referência", "faz o teardown de", "/estudar-site". Também use por conta própria antes de começar um site novo, para estudar 3 a 5 concorrentes do segmento do cliente, e sempre que o Marcelo mandar referências antes de um site.
+description: Estuda uma referência de site (URL OU imagem colada — print, Pinterest, galeria) e gera um teardown estruturado em referencias/sites/. Use quando o Marcelo mandar uma URL ou uma imagem para analisar, pedir para estudar concorrentes de um cliente, ou disser "estuda esse site", "estuda essa referência", "faz o teardown de", "/estudar-site". Também use por conta própria antes de começar um site novo, para estudar 3 a 5 concorrentes do segmento do cliente, e sempre que o Marcelo mandar referências antes de um site.
 ---
 
 # Estudar site
@@ -35,6 +35,14 @@ firecrawl_scrape url=<url> formats=["markdown"] onlyMainContent=true
 O `branding` devolve fontes, hex da paleta, raio de canto, sombra de botão e
 tecnologia. O `markdown` devolve a estrutura de seções e o texto, que é onde
 está o aprendizado de copy.
+
+⚠️ **O `branding` mente às vezes — sempre cruzar com o print.** No Fiomet
+(14/08/2026) o branding jurou `colorScheme: light`, fundo `#FFFFFF` e
+`border-radius: 0`; o print mostrava fundo carvão quase preto e botão pílula.
+Provável causa: o scrape pegou CSS de default, de subpágina ou de estado não
+pintado. Regra: hex, tema e raio do branding só valem quando o **print confirma**.
+Onde branding e print brigam, o print vence para o visual, e o valor do branding
+vira *aparente*, não medido.
 
 Se precisar ver o layout, renderizar com o Edge headless em modo `--headless=old`
 (o `new` é instável nesta máquina) e salvar o print junto do teardown:
@@ -75,13 +83,13 @@ gabarito. Se forem **várias imagens**, cada uma é uma passada, e o teardown co
 **padrão comum** entre elas, que é o que mais ensina: a ideia não é copiar uma, é extrair
 o que se repete nas boas e por quê.
 
-O resto do fluxo é idêntico ao da URL: teardown em `referencias/`, e se revelou padrão ou
+O resto do fluxo é idêntico ao da URL: teardown em `referencias/sites/`, e se revelou padrão ou
 antipadrão novo, registrar em `_memoria/design/` na mesma hora.
 
 ### 2. Escrever o teardown
 
-Um arquivo em `referencias/<nome-curto>.md`, seguindo o gabarito em
-`referencias/_gabarito.md`. Regras do texto:
+Um arquivo em `referencias/sites/<nome-curto>.md`, seguindo o gabarito em
+`referencias/sites/_gabarito.md`. Regras do texto:
 
 - **Descrever a decisão, não elogiar.** "Serifa nos títulos" não ensina nada.
   "Serifa alta de contraste nos títulos com sans neutra no corpo, o que dá ar de
@@ -96,7 +104,7 @@ Se o teardown revelou um padrão novo ou um antipadrão novo, **registrar em
 `_memoria/design/`** na mesma hora. Teardown que não vira regra é só um arquivo
 parado.
 
-Depois, uma linha em `referencias/README.md` com o site, o segmento e a lição
+Depois, uma linha em `referencias/sites/README.md` com o site, o segmento e a lição
 principal, para dar para varrer a biblioteca sem abrir tudo.
 
 ## O que olhar, na ordem

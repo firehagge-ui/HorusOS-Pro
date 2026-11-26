@@ -15,10 +15,15 @@ Skill que transforma exports brutos das plataformas em relatório executivo que 
 
 ## Dependências
 
-- **Contexto:** `_memoria/empresa.md`, `_memoria/estrategia.md`
+- **De quem é o trabalho:** cliente → `clientes/<nome>/` (`CLAUDE.md`, `briefing.md`, `marca.md`) e a ficha no
+  Hounder (`hd_empresa`); a própria Horus → `_memoria/empresa.md` e `_memoria/estrategia.md`. Parta do que já existe
+  na pasta do cliente antes de recomeçar.
+- **Tom:** a `marca.md` do cliente; para a Horus, `_memoria/preferencias.md`.
+- **Saída:** `clientes/<nome>/anuncios/relatorios/`.
+- **Régua da casa:** `_memoria/trafego/40-medicao-e-atendimento.md` (CPA máximo, o que conta como conversão).
 - **Tom de voz:** `_memoria/preferencias.md`
 - **Inputs:** CSVs do Google Ads e/ou Meta Ads Manager. Print também aceito (transcrever)
-- **Histórico:** `marketing/campanhas/relatorios/` (criar se não existir)
+- **Histórico:** os relatórios anteriores na mesma pasta de saída
 
 ---
 
@@ -148,7 +153,7 @@ Mostrar o resumo executivo direto no chat (Passos 3 + 5 + 6) e apontar pro arqui
 
 > "Relatório completo em `marketing/campanhas/relatorios/<data>-relatorio.md`. Quer que eu envie por email pro cliente?"
 
-Se sim, chamar `/email-profissional` com o resumo executivo + link/anexo.
+Se sim, a mensagem para o cliente passa pela `/prospeccao`, com o resumo executivo e o link ou anexo.
 
 ---
 

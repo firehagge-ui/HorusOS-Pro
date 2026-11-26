@@ -16,6 +16,9 @@ description: >
 
 ---
 
+**Mensagem para lead ou cliente passa pela `/prospeccao`, a porta de toda mensagem.** Esta skill cuida do e-mail longo e
+formal: fornecedor, parceiro, órgão, proposta anexada.
+
 ## Workflow
 
 ### Passo 1 — Coletar o contexto

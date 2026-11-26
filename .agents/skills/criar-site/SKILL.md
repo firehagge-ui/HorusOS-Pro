@@ -1,6 +1,6 @@
 ---
 name: criar-site
-description: Orquestra a criação de um site ou landing page do zero, do pré-voo de pesquisa até a verificação final. Força a etapa de referência ANTES do HTML: estuda 3 a 5 concorrentes reais do segmento, consolida o padrão, monta o plano, faz o passe duplo e só então libera o código. Use quando o Marcelo disser "criar site", "gerar site", "novo site", "faz o site do cliente X", "vamos começar o site", "/criar-site", "/gerar-site", ou sempre que uma peça de site/landing page for começar do zero.
+description: Orquestra a criação de um site ou landing page do zero, do pré-voo de pesquisa até a verificação final. Força a etapa de referência ANTES do HTML: estuda 3 a 5 concorrentes reais do segmento, consolida o padrão, monta o plano, faz o passe duplo e só então libera o código. Use quando o Marcelo disser "criar site", "gerar site", "novo site", "faz o site do cliente X", "vamos começar o site", "/criar-site", ou sempre que uma peça de site/landing page for começar do zero.
 ---
 
 # Criar site
@@ -20,9 +20,12 @@ manda de verdade.
 - Site ou landing page novo, do zero, pra qualquer cliente ou pra própria Hórus
 - O Marcelo pediu pra "começar o site" de alguém
 - **Não** usar pra ajuste pontual num site que já existe (aí é edição direta, ou
-  a `/redesign-skill` se for repaginar). Essa aqui é pra quando não há HTML ainda.
+  a `/impeccable` com `references/auditar-site-existente.md` se for repaginar). Essa aqui é pra quando não há HTML ainda.
 
-## O fluxo, em ordem. Não pular fase.
+## O fluxo, em ordem
+
+A ordem existe porque pesquisa antes do HTML é o que tira o site da cara de template. Siga a ordem e pule uma fase só
+com motivo, dito em uma linha. Um esboço para reunião em 24h, por exemplo, faz o pré-voo curto e estuda 2 referências.
 
 ### Fase 0 — Pré-voo de contexto
 
@@ -33,11 +36,11 @@ Ler, antes de qualquer coisa:
 2. `_memoria/integridade.md` (dado que falta vira `[FALTA: ...]`, nunca texto
    plausível inventado)
 3. Se o cliente for de **setor regulado** (odonto/CFO, psicologia/CFP), reler o
-   bloco de compliance dele no `AGENTS.md`. O compliance **trava** a entrega e
+   bloco de compliance dele no `CLAUDE.md`. O compliance **trava** a entrega e
    vence qualquer sugestão de copy mais vendedora.
 
-Se `briefing.md` ou `marca.md` não existirem ainda, parar e rodar `/novo-projeto`
-primeiro. Sem dossiê do cliente não há site.
+Se `briefing.md` ou `marca.md` não existirem, monte o mínimo com o que já se sabe (Hounder, ficha do Google,
+Instagram, site antigo), marque `[FALTA]` no que faltar e siga. Cliente novo: a `/novo-projeto` cria a pasta.
 
 ### Fase 1 — Pesquisa e referência (a etapa que essa skill garante)
 
@@ -45,7 +48,7 @@ primeiro. Sem dossiê do cliente não há site.
 linha de HTML.** Concorrente do nicho ensina mais que galeria premiada, porque
 carrega a expectativa já formada daquele público.
 
-1. **Ver o que a casa já tem.** Abrir `referencias/README.md` e checar se já existe
+1. **Ver o que a casa já tem.** Abrir `referencias/sites/README.md` e checar se já existe
    teardown do segmento (psicologia, café, odonto, fitness já têm acervo). Teardown
    que já existe não se refaz, se reusa. Ver também a "Fila de estudo" no fim do
    README: pode já ter concorrente listado, só faltando o teardown.
@@ -53,7 +56,7 @@ carrega a expectativa já formada daquele público.
    concorrentes do segmento na praça do cliente. Priorizar quem tem a **mesma
    anatomia** do cliente (clínica com equipe estuda clínica com equipe, não solo).
 3. **Estudar cada um com `/estudar-site`.** URL ou imagem colada, tanto faz. Cada
-   um vira teardown em `referencias/`. Não olhar por cima e achar "bonito":
+   um vira teardown em `referencias/sites/`. Não olhar por cima e achar "bonito":
    destrinchar seguindo os 10 pontos da skill (estrutura, hero, "pra quem é",
    tipografia, cor, composição, imagem, copy, conversão, o que evita).
 4. **Temperar com 1 ou 2 referências de padrão premium**, das galerias curadas em
@@ -71,7 +74,7 @@ arquivo parado.
 
 ### Fase 2 — Leitura obrigatória de doutrina
 
-Antes do HTML, ler (a regra do `AGENTS.md`, seção "Trabalho de site"):
+Antes do HTML, ler (a regra do `CLAUDE.md`, seção "Trabalho de site"):
 
 1. `_memoria/design/00-anatomia.md` (o passe duplo, o elemento-assinatura,
    estrutura seção por seção)
@@ -85,7 +88,7 @@ a decisão for daquele assunto (montar a escala de tipo, a paleta, o ritmo).
 
 ### Fase 3 — Roteamento de estilo
 
-Aplicar a regra do `AGENTS.md` (seção "roteamento de estilo"):
+Aplicar a regra do `CLAUDE.md` (seção "roteamento de estilo"):
 
 1. Cliente tem estilo em `marca.md`? Usa esse.
 2. O Marcelo nomeou um estilo? Invocar a skill daquele estilo e aplicar os tokens.
@@ -117,15 +120,10 @@ Escrever o HTML/CSS. Regras vivas durante o build:
 
 ### Fase 6 — Verificação antes de entregar
 
-Não declarar pronto sem conferir (regra da `/verificar` e do `AGENTS.md`).
+Não declarar pronto sem conferir (regra da `/verificar` e do `CLAUDE.md`).
 
 1. Rodar `_memoria/design/99-checklist.md` e a varredura de antipadrões.
-2. Rodar o detector:
-   ```
-   node .Codex/skills/impeccable/scripts/detect.mjs "clientes/<nome>/site"
-   ```
-   Ou, se a skill não estiver nesse clone:
-   `npx --yes impeccable@4.0.4 detect "clientes/<nome>/site"`.
+2. Rodar o detector: `npx --yes impeccable@4.8.2 detect "clientes/<nome>/site"` (saída 0 limpo, 2 achou).
    Saída `0` é limpo, `2` achou coisa. Regra de acessibilidade se corrige, dispensa
    exige `--reason`.
 3. Se o comando não rodou nesta mensagem, o item é **não verificado**, nunca ok.

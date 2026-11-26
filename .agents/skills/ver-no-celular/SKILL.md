@@ -15,7 +15,7 @@ detector e print no PC não pegam o que só aparece num toque de dedo real.
 O script viaja junto desta skill, em `SKILL_DIR/scripts/`. Defina `SKILL_DIR` como o
 **caminho absoluto da pasta que contém ESTE SKILL.md** (o harness informou esse caminho
 ao ler o arquivo). Neste repositório é
-`e:/Users/hagge/Downloads/HorusOS/.Codex/skills/ver-no-celular`.
+`e:/Users/hagge/Downloads/HorusOS/.claude/skills/ver-no-celular`.
 
 ## O fluxo
 

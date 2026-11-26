@@ -1,6 +1,6 @@
 ---
 name: conselho
-description: Sessão completa do Conselho sobre uma decisão difícil (constituição + debate entre cargos + Crítico Metodológico + Advogado do Diabo + Sintetizador). Use quando o Marcelo disser "/conselho", "chama o conselho", "passa isso pelo conselho", ou quando houver decisão de alto risco, irreversível, com divergência real ou que envolva compliance de cliente regulado.
+description: Porta única das lentes de decisão da Horus, em quatro modos. Sessão completa (constituição, debate entre cargos, Crítico Metodológico, Advogado do Diabo e Sintetizador): decisão de alto risco, irreversível, com divergência real ou com compliance de cliente regulado, ou quando o Marcelo disser "/conselho", "chama o conselho", "passa isso pelo conselho". Só o debate entre cargos (skill debate): "quero ver os dois lados", "prós e contras de verdade". Uma mente ou um cargo (skill consultar): "o que o Hormozi diria", "como o Voss responderia essa objeção", "monta a R1 no SPIN", e também sem pedido quando objeção, negociação, pauta de reunião ou oferta pedirem a lente de uma mente. Duas mentes lado a lado (skill comparar): "o que cada um diria". Decisão sobre o que fazer num cliente ou lead começa pela /diagnosticar; o Conselho entra quando ela pedir ou quando o Marcelo chamar.
 ---
 
 # O Conselho
@@ -31,7 +31,11 @@ qualquer um diria em uma frase, dizer a frase.
 3. Classificar o **risco** (BAIXO / MÉDIO / ALTO / CRÍTICO)
 4. Escolher os **cargos** (2 a 4) pela tabela de convocação do `PROTOCOLO-DEBATE.md`.
    Cliente regulado convoca **Compliance obrigatoriamente**
-5. Se faltar informação que muda tudo, perguntar ao Marcelo **antes** de rodar,
+5. **Modo cliente:** listar a pasta do cliente e ler todo plano que já existe (`PLANO.md`, `estrategia-*`,
+   `reuniao-*`, logs anteriores do Conselho sobre ele), não só o topo do dossiê. Recomendação que contradiz um plano
+   anterior diz isso e explica por quê. Origem: Débora Reis, 03/11/2026. O Conselho pôs verba de anúncio no começo, e o
+   plano de visibilidade de 23/10, na mesma pasta, dizia "anúncio só no mês 4". O Marcelo precisou perguntar.
+6. Se faltar informação que muda tudo, perguntar ao Marcelo **antes** de rodar,
    não no meio
 
 ## Execução

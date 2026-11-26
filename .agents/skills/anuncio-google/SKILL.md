@@ -15,10 +15,14 @@ Skill que monta a campanha inteira em CSV pronto pra importar no Google Ads Edit
 
 ## Dependências
 
-- **Contexto do negócio:** `_memoria/empresa.md` (produto/serviço, público, região, diferenciais)
-- **Tom de voz:** `_memoria/preferencias.md`
-- **Pesquisa SEO (se existir):** `marketing/seo/01-pesquisa-demanda.md`, `06-google-ads.md` — usar como insumo
-- **Outputs vão em:** `marketing/campanhas/google-ads-<YYYY-MM-DD>/`
+- **De quem é o trabalho:** cliente → `clientes/<nome>/` (`CLAUDE.md`, `briefing.md`, `marca.md`) e a ficha no
+  Hounder (`hd_empresa`); a própria Horus → `_memoria/empresa.md` e `_memoria/estrategia.md`. Parta do que já existe
+  na pasta do cliente antes de recomeçar.
+- **Tom:** a `marca.md` do cliente; para a Horus, `_memoria/preferencias.md`.
+- **Saída:** `clientes/<nome>/anuncios/google-ads-<AAAA-MM-DD>/`; para a Horus, `marketing/campanhas/`.
+- **Manual de tráfego da casa:** `_memoria/trafego/` (README, `00-principios`, `40-medicao-e-atendimento` para a conta do CPA
+  máximo) antes de montar; `99-checklist` antes de subir. Benchmark nunca vira promessa ao cliente.
+- **Pesquisa de Google (se existir):** a saída da `/seo` na pasta do cliente.
 
 ---
 

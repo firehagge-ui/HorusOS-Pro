@@ -7,7 +7,7 @@ description: Pesquisa de mercado e ideias de post da Horus, no jeito da @v4compa
 
 Desde 13/11/2026, o post da Horus é **manual**: o Marcelo chama esta skill no chat, escolhe uma das 3 ideias e segue na
 `/carrossel`. A rotina automática de quinta (Farejador) foi desligada a pedido dele. O modelo de conteúdo é **100%
-@v4company**, com estudo em `_memoria/conteudo/referencias/2026-11-13-v4company.md`: cada post conta um **caso real** em
+@v4company**, com estudo em `referencias/conteudo/2026-11-13-v4company.md`: cada post conta um **caso real** em
 capítulos e fecha com "o que isso muda no seu negócio".
 
 O fluxo veio do pesquisador do OpenSquad (`researcher/find-and-rank-news`): várias buscas, de 10 a 15 candidatos, nota
@@ -16,7 +16,7 @@ numa olhada.
 
 ## Ler antes (sem listar pro Marcelo)
 
-1. `_memoria/conteudo/referencias/2026-11-13-v4company.md`: §1 estrutura e §4 como a pauta muda
+1. `referencias/conteudo/2026-11-13-v4company.md`: §1 estrutura e §4 como a pauta muda
 2. `identidade/social/perfil.md`: público (dono de negócio local, Salvador e Brasil) e o que nunca vai ao ar
 3. `_memoria/conteudo/90-antipadroes.md`: temas que ele já recusou e por quê
 4. `_memoria/integridade.md`: número sem fonte aberta não entra
@@ -29,7 +29,7 @@ repetido das duas últimas pautas. Não pergunte nada além disso.
 
 ## Passo 2: o radar da V4
 
-Abra a grade da @v4company no Chrome logado do Marcelo (Codex-in-chrome, ritmo de leitura, nunca curtir nem seguir) e
+Abra a grade da @v4company no Chrome logado do Marcelo (claude-in-chrome, ritmo de leitura, nunca curtir nem seguir) e
 anote os casos dos últimos 12 posts. Serve para ver que tipo de caso está rendendo para eles e para **não sair no mesmo
 caso na mesma semana**. O mesmo caso só entra se a nossa lição for outra e falar do negócio de bairro. Os carrosséis
 baixam pelo embed: `node ferramentas/social/bin/referencias.mjs post <codigo> <pasta>`.
@@ -67,7 +67,7 @@ vira pendência, nunca slide. Para cada ideia:
 - **O caso** em uma frase, com a fonte e a data
 - **A tensão** (o fato que vira a cabeça) e os **3 a 5 números** com a fonte de cada um
 - **Capa:** assunto em letra média, a palavra-choque gigante e a tarja azul. Mais 1 capa alternativa
-- **Capítulos:** de 5 a 8 slides, uma linha cada, e a frase do botão-ponte de cada um
+- **Capítulos:** de 5 a 8 slides, uma linha cada
 - **O que muda no seu negócio:** a ação concreta pro dono pequeno
 - **Imagem-chave:** a cena do ChatGPT (pessoa, inclusive famosa, vale desde 13/11; objeto 3D da marca do caso)
 - **Nota** e o porquê
@@ -80,6 +80,11 @@ Recomende 1 e diga o porquê em uma frase.
 - No chat vai a tabela curta: #, caso, capa, nota e a recomendação. Depois, os detalhes das 3.
 - Feche com uma pergunta só: "Qual vira carrossel?". Ele escolhe, troca, pede "busca mais" ou combina duas.
 - Se ele pedir "busca mais", volte ao Passo 3 por outros lados e não repita candidato.
+
+**Acerto (17/11/2026, repetir):** a primeira pauta manual voltou com "Gostei dos três. Faça do 1". O que funcionou:
+tabela curta com a capa de cada ideia, números reabertos na fonte (dois saíram corrigidos na releitura), a recomendação
+com o prazo que mata o tema ("a Black Friday é em 27/11, o post só vale se sair até 24/11") e a lista do que ficou de
+fora com o porquê. As ideias não escolhidas ficam marcadas no topo da pauta como candidatas da próxima.
 
 Escolhida a ideia, siga na `/carrossel` a partir do esboço. O que já está na pauta não se pesquisa de novo.
 Escreva no jeito do Marcelo (`_memoria/preferencias.md`, "Como escrever").

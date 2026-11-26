@@ -6,11 +6,15 @@
 
 ## O que já está decidido
 
-- **Dois passos.** Passo 1: o nome de quem decide e quem você é ("Bom dia, Michele! Tudo bem? Aqui é o Marcelo, da
-  Horus."). Passo 2, o corpo: sai em até 1 hora depois da resposta humana.
-- **O corpo:** fato que ele confere → o que ele perde → "eu posso montar pra você" com os substantivos do negócio
-  dele → "Posso te mostrar como ficaria?". Uma mensagem, até 60 palavras. Direto ao ponto vence o longo (a versão de
-  37 palavras do Marcelo ganhou da minha de 57, Michele, 03/11).
+- **Dois passos.** Passo 1 (17/11, aprovado): o nome de quem decide, quem você é e o que faz ("Bom dia, Valma! Aqui é o
+  Marcelo. Faço site e Google Ads pra clínica de estética aqui em Salvador."). Com dentista, entra "Me formei em
+  odontologia esse ano e hoje faço...". Sem Google Ads quando a ficha do lead veta anúncio (compliance). Passo 2, o
+  corpo: sai em até 1 hora depois da resposta humana.
+- **O corpo:** fato que ele confere → o que ele perde → "Eu monto o site..." com os substantivos do negócio dele →
+  "Posso te mostrar como ficaria?". Não repete o que a abertura já disse. Uma mensagem, de 35 a 60 palavras. Direto ao
+  ponto vence o longo: o corpo do Marcelo ganhou do meu três vezes (Michele 03/11, Débora 09/11, Vida e Beleza 17/11).
+  Modelo dele: "Percebi que vocês não têm site. Quem pesquisa criolipólise no Google não encontra uma página de vocês. Eu
+  monto o site mostrando os 12 anos de clínica e a criolipólise. Posso te mostrar como ficaria?" (`exemplos.md`).
 - **Recepção de clínica:** só pede o horário de quem decide, sem oferta e sem nome da agência.
 - **Sem sinal verificável, não escreva.** Diga ao Marcelo que falta sinal.
 

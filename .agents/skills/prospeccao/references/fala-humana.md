@@ -20,6 +20,9 @@
 - Feche com o que o dono ganha ou perde: "Quem clica cai num erro."
 - **Com cliente:** conselho como experiência própria ("hoje eu só começo com contrato"). Ofereça em vez de mandar
   fazer. Conselho e oferta vão em mensagens separadas. Não julgue as pessoas do cliente.
+- **Pedido a cliente (09/11):** sem frase que explica o motivo, com folga de tempo ("Quando tiver um tempinho") e em
+  frases curtas ("Pode ser por áudio. 1 minuto por projeto já vale."). Modelo em `exemplos.md`. Rascunho antigo se relê
+  nessa voz antes de reenviar. O revisor não pega isso.
 
 ## Marcas dele (use)
 

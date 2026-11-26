@@ -11,7 +11,7 @@ description: >
 
 ## Travas da Horus (vencem tudo o que vem abaixo)
 
-Esta skill veio do MazyOS. Aqui ela é **fonte de lista**. O caminho do lead continua sendo a esteira do `AGENTS.md`.
+Esta skill veio do MazyOS. Aqui ela é **fonte de lista**. O caminho do lead continua sendo a esteira do `CLAUDE.md`.
 
 1. **Rode só os Passos 1 a 4** (ambiente, busca, funil, CNPJ). Os Passos 5 a 9 e a proposta em PDF só rodam se o
    Marcelo pedir na conversa, lead por lead.
@@ -19,7 +19,7 @@ Esta skill veio do MazyOS. Aqui ela é **fonte de lista**. O caminho do lead con
 3. **Mande toda mensagem pela `/prospeccao`.** Ignore as mensagens base, o Cofre e o exemplo de M1 desta skill.
 4. **Leve o aprovado para a triagem e depois para Novo no Hounder.** Nada entra em Disparos antes da investigação profunda.
 5. **Nunca use bot.** O `para-o-bot.md` e o Grok Bot estão fora. O envio é do Farejador, com aprovação na tela Disparos.
-6. **Ligue o scraper com `npm run scraper`, na raiz, antes da busca.** O programa original é bloqueado pelo Windows do Marcelo. Este servidor responde a mesma API. Sem login o Google não entrega número de avaliações: rode o Passo 3 com `--min-aval 0`.
+6. **Ligue o scraper com `npm run scraper`, na raiz, antes da busca.** Ele responde a mesma API do programa original e traz avaliações e comentários. O programa original também abre no Windows desde 10/11/2026; peça o ok do Marcelo antes de instalá-lo de novo. No Hounder, a mesma busca é o botão Buscar com o motor Google Maps.
 7. **Não grave preço de exemplo.** Preço e proposta seguem `_memoria/comercial.md`. Os R$ 2.000 daqui não valem.
 8. **Rode no máximo uma busca grande por dia.** Volume alto faz o Google bloquear.
 
@@ -149,7 +149,7 @@ node $S/fotos.js $R/validados.json $R/.fotos
 Baixa as fotos que vieram na planilha, em geral só a capa de cada ficha, e gera `$R/.fotos/folha.png`. Abra a imagem. Descarte foto que não é do negócio (qualquer pessoa sobe foto na ficha, e elas mostram se o negócio é mesmo do nicho), print de Instagram e foto com cara de banco de imagem. Anote a cor da marca que aparecer em fachada, caminhão, banner ou cartão, e qualquer informação real (slogan, "desde 1986", domínio divulgado).
 
 **Galeria:**
-- Com **Codex in Chrome** conectado: abra o `link` de cada aprovada, pegue as fotos da ficha e salve em `$R/.fotos/[chave]/`, seguindo a numeração.
+- Com **Claude in Chrome** conectado: abra o `link` de cada aprovada, pegue as fotos da ficha e salve em `$R/.fotos/[chave]/`, seguindo a numeração.
 - **Sem navegador conectado:** a prévia sai só com a capa, ou sem foto no topo se ela for ruim. Funciona e continua bonita. Avise a pessoa, sem tentar burlar nada: se ela quiser, pode salvar as fotos da ficha nessa pasta manualmente.
 
 Menos de 3 fotos boas: `"fotos": []`. Sem capa boa: `"fotoHero": null`.

@@ -156,7 +156,8 @@ export function rodarClaude({
 
   return new Promise((resolve, reject) => {
     const t0 = Date.now();
-    const env = conta?.pasta ? { ...process.env, CLAUDE_CONFIG_DIR: conta.pasta } : process.env;
+    // HORUS_FAREJADOR: as portas do Claude Code (decisão e mensagem) não se metem nos pedidos automáticos daqui.
+    const env = { ...process.env, HORUS_FAREJADOR: '1', ...(conta?.pasta ? { CLAUDE_CONFIG_DIR: conta.pasta } : {}) };
     const filho = spawn(bin, args, { cwd, shell, env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
     let buffer = '';
     let textoParcial = '';

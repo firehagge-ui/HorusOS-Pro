@@ -14,21 +14,26 @@ description: >
 
 ## Dependências
 
-- **Contexto do negócio:** `_memoria/empresa.md`
-- **Tom de voz:** `_memoria/preferencias.md`
-- **Estratégia atual:** `_memoria/estrategia.md`
-- **Ferramentas:** WebSearch, WebFetch (nativos)
-- **Outputs vão em:** `marketing/seo/`
+- **De quem é o trabalho:** cliente → `clientes/<nome>/` (`CLAUDE.md`, `briefing.md`, `marca.md`) e a ficha no
+  Hounder (`hd_empresa`); a própria Horus → `_memoria/empresa.md` e `_memoria/estrategia.md`. Parta do que já existe
+  na pasta do cliente antes de recomeçar.
+- **Tom:** a `marca.md` do cliente; para a Horus, `_memoria/preferencias.md`.
+- **Saída:** `clientes/<nome>/seo/`; para a Horus, `<saída>/`.
+- **Ferramentas:** WebSearch, WebFetch e Firecrawl. Posição na busca só com a busca feita pelo Marcelo no dia.
 
 ---
 
 ## Workflow
 
+**Graus de liberdade.** Os 8 passos são o fluxo de um projeto de Google do zero. Pedido pontual (uma ficha, uma
+palavra-chave, a estratégia de um cliente que já tem trabalho feito) usa só os passos que mudam a decisão, a partir do
+que já está na pasta dele. Diga em uma linha quais passos pulou e por quê. Ranking nunca vira promessa.
+
 ### Passo 1 — DEMANDA: O que as pessoas buscam nesse nicho?
 
 **Objetivo:** Entender se existe demanda real e como as pessoas buscam.
 
-1. Ler `_memoria/empresa.md` pra extrair: produtos/serviços, região, público-alvo, diferenciais
+1. Ler o dossiê de quem é o trabalho (cliente ou Horus) pra extrair: produtos/serviços, região, público-alvo, diferenciais
 2. Gerar uma lista inicial de **30-50 termos-semente** baseados em:
    - Categorias de produto/serviço
    - Intenção de busca (informacional, comercial, transacional)
@@ -44,7 +49,7 @@ description: >
    - **Dificuldade:** quantos concorrentes fortes aparecem?
    - **Relevância:** direto (produto exato) / indireto (nicho relacionado) / tangencial
 
-**Output:** Salvar em `marketing/seo/01-pesquisa-demanda.md` com:
+**Output:** Salvar em `<saída>/01-pesquisa-demanda.md` com:
 - Tabela de termos classificados
 - Top 10 termos prioritários (volume + intenção transacional + baixa concorrência)
 - Termos sazonais
@@ -73,7 +78,7 @@ description: >
    - **Ameaças:** concorrentes fortes demais pra competir de frente
    - **Benchmark:** o padrão mínimo que o negócio precisa atingir
 
-**Output:** `marketing/seo/02-analise-concorrencia.md` com:
+**Output:** `<saída>/02-analise-concorrencia.md` com:
 - Tabela de concorrentes
 - Mapa de gaps e oportunidades
 - Recomendações: onde atacar primeiro
@@ -118,7 +123,7 @@ description: >
    - Lista de diretórios relevantes pro nicho
    - NAP consistente (Name, Address, Phone) pra todas as listagens
 
-**Output:** `marketing/seo/03-google-meu-negocio.md`
+**Output:** `<saída>/03-google-meu-negocio.md`
 
 ---
 
@@ -150,7 +155,7 @@ description: >
 
    **Internal linking:** mapa de links internos sugerido
 
-**Output:** `marketing/seo/04-otimizacao-on-page.md` com:
+**Output:** `<saída>/04-otimizacao-on-page.md` com:
 - Tabela: página → keyword principal → title → description → H1
 - Schema markup pronto pra copiar (JSON-LD)
 - Checklist técnico com status (feito / pendente)
@@ -181,9 +186,9 @@ description: >
    - Páginas de área de atendimento (se fizer sentido)
    - Conteúdo com referências locais
 
-**Output:** `marketing/seo/05-estrategia-conteudo.md`
+**Output:** `<saída>/05-estrategia-conteudo.md`
 
-> Essa lista é o insumo da skill `/publicar-tema` — cada item dessa estratégia vira artigo + carrossel + legendas com um único comando.
+> Essa lista alimenta a pauta da `/carrossel`.
 
 ---
 
@@ -215,7 +220,7 @@ description: >
 
 4. **Landing page:** avaliar se o site atual serve ou precisa de página específica
 
-**Output:** `marketing/seo/06-google-ads.md` com estrutura completa, palavras-chave organizadas, copies prontas, orçamento e configurações.
+**Output:** `<saída>/06-google-ads.md` com estrutura completa, palavras-chave organizadas, copies prontas, orçamento e configurações.
 
 > A skill `/anuncio-google` consome esse arquivo e gera o CSV pronto pra importar no Google Ads.
 
@@ -243,7 +248,7 @@ description: >
 - Revisar estratégia de conteúdo
 - Avaliar novas oportunidades de keywords
 
-**Output:** `marketing/seo/07-checklist-monitoramento.md`
+**Output:** `<saída>/07-checklist-monitoramento.md`
 
 ---
 
@@ -281,7 +286,7 @@ description: >
    - Registrar: a empresa apareceu? quem apareceu? fonte citada?
    - Ajustar conteúdo com base nos resultados
 
-**Output:** `marketing/seo/08-geo-otimizacao-ia.md` com auditoria, FAQ + schema JSON-LD, lista de ações pra aumentar citações, checklist de monitoramento.
+**Output:** `<saída>/08-geo-otimizacao-ia.md` com auditoria, FAQ + schema JSON-LD, lista de ações pra aumentar citações, checklist de monitoramento.
 
 ---
 

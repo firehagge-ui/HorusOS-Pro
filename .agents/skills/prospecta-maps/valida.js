@@ -36,13 +36,13 @@ const porPalavra = new Map();
 let totalBase = 0;
 const generica = p => PALAVRAS_VAZIAS.has(p) || (GENERICAS && GENERICAS.test(p)) || (candidatos.length >= 8 && frequencia.get(p) / candidatos.length > 0.1) || (totalBase > 200 && (frequenciaBase.get(p) || 0) / totalBase > 0.015);
 
-async function pegarJSON(url, tentativas = 6) {
+async function pegarJSON(url, tentativas = 8) {
   for (let t = 0; t < tentativas; t++) {
     let r;
     try { r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(60000) }); } catch { await sleep(3000); continue; }
     if (r.ok) return r.json();
     if (r.status === 404) return null;
-    await sleep(r.status === 429 ? 4000 * (t + 1) : 2000);
+    await sleep(r.status === 429 ? 10000 * (t + 1) : 2000);   // 429: a base pública pede calma (10/11/2026)
   }
   throw new Error('sem resposta: ' + url);
 }
@@ -65,14 +65,40 @@ async function codigoMunicipio() {
 }
 
 // Baixa o ramo inteiro na cidade e guarda só o necessário pra casar. Sem sócio e sem e-mail aqui: dado pessoal fica de fora do cache.
+const basesParciais = [];
 async function baixarBase(municipio, cnae) {
   fs.mkdirSync(pastaBase, { recursive: true });
   const arq = path.join(pastaBase, `${municipio}-${cnae}.json`);
   if (fs.existsSync(arq) && Date.now() - fs.statSync(arq).mtimeMs < 7 * 864e5) return lerJSON(arq);
-  const lista = [];
+  // Base que caiu no meio fica guardada com o ponto onde parou: a próxima rodada continua dali (11/11/2026).
+  // Antes, as 4.400 oficinas de Salvador se perdiam e cada conferência começava do zero (9 min).
+  const arqParcial = path.join(pastaBase, `${municipio}-${cnae}.parcial.json`);
+  let lista = [];
   let cursor = '';
+  if (fs.existsSync(arqParcial) && Date.now() - fs.statSync(arqParcial).mtimeMs < 7 * 864e5) {
+    try {
+      const p = lerJSON(arqParcial);
+      if (Array.isArray(p.lista) && p.cursor) { lista = p.lista; cursor = p.cursor; console.log(`  CNAE ${cnae}: continuando de ${lista.length} empresas`); }
+    } catch {}
+  }
+  // Página de 1000 às vezes é "busca muito custosa" (429, e o Cloudflare guarda o erro por dias):
+  // cai para 200 e depois 100 no mesmo ponto da lista (10/11/2026).
+  const TAMANHOS = [1000, 200, 100];
+  let t = 0;
   while (lista.length < MAX_POR_CNAE) {
-    const j = await pegarJSON(`https://minhareceita.org/?municipio=${municipio}&cnae=${cnae}&limit=1000${cursor ? '&cursor=' + cursor : ''}`);
+    let j;
+    try {
+      j = await pegarJSON(`https://minhareceita.org/?municipio=${municipio}&cnae=${cnae}&limit=${TAMANHOS[t]}${cursor ? '&cursor=' + cursor : ''}`, t < TAMANHOS.length - 1 ? 2 : 8);
+    } catch (e) {
+      if (t < TAMANHOS.length - 1) { t++; continue; }
+      // Caiu no meio mesmo com página pequena: usa o que já baixou, guarda o ponto de parada e avisa
+      if (!lista.length) throw e;
+      try { fs.writeFileSync(arqParcial, JSON.stringify({ cursor, lista })); } catch {}
+      basesParciais.push(`CNAE ${cnae}: ${lista.length} empresas (parcial)`);
+      process.stdout.write(String.fromCharCode(10));
+      return lista;
+    }
+    if ((!j || !j.data || !j.data.length) && cursor && t < TAMANHOS.length - 1) { t++; continue; }
     if (!j || !j.data || !j.data.length) break;
     for (const d of j.data) lista.push({
       cnpj: d.cnpj, r: d.razao_social, f: d.nome_fantasia,
@@ -82,9 +108,12 @@ async function baixarBase(municipio, cnae) {
     process.stdout.write(`\r  CNAE ${cnae}: ${lista.length} empresas`);
     if (!j.cursor) break;
     cursor = j.cursor;
+    await sleep(700);
   }
   process.stdout.write('\n');
+  lista = [...new Map(lista.map((e) => [e.cnpj, e])).values()];   // a retomada pode repetir uma página
   fs.writeFileSync(arq, JSON.stringify(lista));
+  if (fs.existsSync(arqParcial)) fs.unlinkSync(arqParcial);
   return lista;
 }
 
@@ -184,6 +213,7 @@ const anosDesde = data => (Date.now() - new Date(data).getTime()) / (365.25 * 86
         porPalavra.get(p).push(e);
       }
       console.log(`Base da Receita: ${base.length} empresas em ${opt.cidade}, CNAEs ${CNAES.join(', ')}`);
+      if (basesParciais.length) avisoBase = `base parcial: ${basesParciais.join('; ')}`;
     } catch (e) {
       if (e.parar) throw e;
       avisoBase = e.message;

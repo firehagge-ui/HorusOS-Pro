@@ -29,7 +29,7 @@ no resultado da leitura. Funciona em qualquer hospedeiro, sem depender de variá
 de ambiente de nenhum agente específico:
 
 ```
-~/.Codex/plugins/cache/cannonball/cannonball/<v>/skills/<nome>/SKILL.md
+~/.claude/plugins/cache/cannonball/cannonball/<v>/skills/<nome>/SKILL.md
 ~/.codex/skills/<nome>/SKILL.md
 ~/.gemini/skills/<nome>/SKILL.md
 ~/.agents/skills/<nome>/SKILL.md
@@ -38,7 +38,7 @@ de ambiente de nenhum agente específico:
 Em todos, `SKILL_DIR` é a pasta do `SKILL.md`, e `SKILL_DIR/scripts/` está ao lado.
 
 > Adaptada da `optimize-3d-scene` de
-> [textura-agency/next16-Codex-starter](https://github.com/textura-agency/next16-Codex-starter),
+> [textura-agency/next16-claude-starter](https://github.com/textura-agency/next16-claude-starter),
 > em domínio público. O conteúdo técnico é do autor original; o que mudou aqui
 > foi trocar as referências ao workspace privado dele por
 > `references/patterns.md` (que já traz o código todo) e ligar o passo final ao

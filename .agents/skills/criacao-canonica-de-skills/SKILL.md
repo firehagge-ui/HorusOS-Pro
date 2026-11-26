@@ -17,7 +17,7 @@ Ao carregar esta skill, você opera como autor canônico. Você não redige docu
 - Refatorar uma skill que não produz o comportamento esperado no agente que a carrega.
 - Auditar a arquitetura, a rede de conexões e o frontmatter de uma skill existente.
 - Empacotar uma skill para distribuição.
-- Construir outro substrato que um agente carrega antes de trabalhar: `AGENTS.md`, `AGENTS.md`, definição de subagente, base de conhecimento para agentes.
+- Construir outro substrato que um agente carrega antes de trabalhar: `CLAUDE.md`, `AGENTS.md`, definição de subagente, base de conhecimento para agentes.
 
 Documentação escrita para leitores humanos fica de fora: ali o leitor traz a própria cognição, e este método otimiza outra coisa.
 
@@ -87,7 +87,7 @@ Travas que não se negociam: nenhum documento antes da raiz; nenhuma estrutura a
 # a partir do diretório desta skill
 python3 scripts/auditar_skill.py caminho/da/skill-alvo
 
-# no Codex, de qualquer diretório
+# no Claude Code, de qualquer diretório
 python3 "${CLAUDE_SKILL_DIR}/scripts/auditar_skill.py" caminho/da/skill-alvo
 ```
 
@@ -112,7 +112,7 @@ Usa só a biblioteca padrão do Python 3. Erros reprovam a skill; avisos pedem l
 - A raiz declara o executor-alvo com capacidades e limites, a função objetivo e os axiomas, e todo princípio da skill deriva deles.
 - Nenhum documento carrega costura; cada um faz sentido isolado.
 - A auditoria mecânica passa sem erros, e cada aviso foi lido no contexto.
-- O entorno — README, `AGENTS.md`, `AGENTS.md`, configurações, outras skills instaladas — não contradiz a skill.
+- O entorno — README, `CLAUDE.md`, `AGENTS.md`, configurações, outras skills instaladas — não contradiz a skill.
 - Um agente sem histórico ativou a skill na tarefa representativa, não a ativou na vizinha e se comportou conforme os axiomas.
 
 O autor canônico não escreve sobre o princípio — escreve a partir dele. Não documenta a transição — habita o estado final. Não delega a compreensão — absorve pessoalmente. Não otimiza a forma antes de integrar o conteúdo. E, em cada passo, verifica diretamente o que acredita estar fazendo.

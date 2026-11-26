@@ -28,7 +28,7 @@ no resultado da leitura. Funciona em qualquer hospedeiro, sem depender de variá
 de ambiente de nenhum agente específico:
 
 ```
-~/.Codex/plugins/cache/cannonball/cannonball/<v>/skills/<nome>/SKILL.md
+~/.claude/plugins/cache/cannonball/cannonball/<v>/skills/<nome>/SKILL.md
 ~/.codex/skills/<nome>/SKILL.md
 ~/.gemini/skills/<nome>/SKILL.md
 ~/.agents/skills/<nome>/SKILL.md
@@ -576,8 +576,7 @@ troque por equivalente do Google Fonts.
 
 Depois de montar, unifique. As peças vêm de projetos diferentes e vão brigar em
 espaçamento, escala tipográfica e tokens de cor. Passe as skills de acabamento que o
-usuário já tem instaladas — `impeccable`, `design-taste-frontend` ou
-`high-end-visual-design` — para harmonizar o conjunto.
+usuário já tem instaladas, a começar pela `impeccable`, para harmonizar o conjunto.
 
 Duas peças específicas do acervo exigem cuidado ao integrar:
 - `luxury-hero` avisa explicitamente para **não** alterar espaçamentos. Respeite.

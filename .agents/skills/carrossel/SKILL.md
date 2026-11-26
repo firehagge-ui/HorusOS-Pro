@@ -1,359 +1,388 @@
 ---
 name: carrossel
 description: >
-  Cria carrosséis e posts visuais pra Instagram, TikTok, LinkedIn com a identidade visual da marca.
-  Gera HTML estilizado + renderiza em PNG 1080x1350 via Playwright, com legenda pronta no final.
-  Suporta carrossel texto puro, carrossel com foto (gerada manualmente no ChatGPT e trazida pelo Marcelo) e post único.
-  Use quando o usuário pedir "carrossel", "post", "conteúdo pro instagram", "criar imagem",
-  "gerar foto", "post educativo", ou /carrossel.
+  Central de post e carrossel do Instagram (e TikTok/LinkedIn): da ideia escolhida na /pauta à peça
+  pronta, no jeito da @v4company (molde V4), com o esboço aprovado antes do primeiro slide. Faz o esboço de cada post (texto, imagem e layout slide a
+  slide), gera as imagens no ChatGPT, renderiza HTML em PNG via Playwright, roda o checklist e o
+  detector, e entrega a legenda. Também estuda post ou reel de referência
+  (engenharia reversa de gancho e estrutura). Use quando o Marcelo pedir "carrossel", "post",
+  "conteúdo pro instagram", "ideia de post", "pauta da semana", "o que postar", "estuda esse
+  post/reel", "gancho", "legenda", "post educativo", ou /carrossel.
 ---
 
-# /carrossel — Carrossel e posts visuais
+# /carrossel: da pauta ao post pronto
 
-Skill central de criação de conteúdo visual. Pega um tema → entrega HTMLs estilizados + PNGs prontos pra postar + legenda no padrão da marca.
+**Desde 13/11/2026 o post da Horus é manual, no chat, e 100% no jeito da @v4company** (Marcelo: "quero que isso a
+partir de agora seja algo manual que eu faça"). A pauta automática de quinta e a montagem pelo Farejador foram
+desligadas; o Farejador só publica o que foi aprovado e agendado. Três paradas, nenhuma a mais:
+
+1. **Ideia** (`/pauta`): 3 casos reais da semana com capa, números conferidos, capítulos e a lição. Ele escolhe um.
+2. **Esboço** (Passos 1 a 3): texto exato de cada slide, a cena de cada imagem e o fundo
+   (claro, azul, escuro, foto). Espera o ok. Nenhuma imagem nem HTML antes.
+3. **Slides** (Passos 4 a 9): imagens no ChatGPT do Chrome dele, o **molde V4**
+   (`identidade/social/modelo-v4/carrossel.html`, copiar pra pasta do post e trocar texto e imagem), render, checklist,
+   folha. Ele aprova a folha e o post entra agendado no Hounder (`social_posts`, status `aprovado`, `agendado_para`,
+   slides hospedados pelo `hospedar()`), como no "5 chatices" de 13/11.
+
+**Imagem e limpeza (Marcelo, 13/11/2026):**
+- Toda imagem do post é **nova, gerada no ChatGPT** pelo Chrome dele, no jeito da @v4company: cena fotográfica do caso,
+  pessoa, objeto 3D da marca. **Nunca reaproveitar imagem de post anterior** nem as vagas do molde.
+- **Publicou, apagou.** Quando o post sai (`social_posts.status` = `publicado` ou `medido`), apague as imagens da pasta
+  dele com `git rm` (img/, instagram/*.png e *.jpg, folha). Ficam `carrossel.html`, `legenda.md`, `esboco.md` e
+  `previa.json`. Nunca antes de publicar: o Farejador publica a partir do arquivo local. Versões que não foram ao ar
+  (v1, v2) também perdem as imagens nesse dia. Primeira limpeza em 13/11: 105 imagens de 6 posts publicados.
+
+Origem das paradas: 28/10 (três posts reprovados montados sem ele ver o texto) e 13/11 (fluxo do OpenSquad estudado:
+`_memoria/conteudo/91-o-que-veio-do-opensquad.md`, seção de 13/11).
+
+**Mapa de tudo que é Instagram** (doutrina, referências, ferramentas, agentes, posts antigos): `_memoria/conteudo/README.md`.
+**Quem faz cada etapa** (Claude, Mídia, Agy, Codex) e as **rotas de imagem e vídeo** (ChatGPT pelo Chrome, pelo Codex
+ou pelo Agy; Google Flow pra vídeo): `_memoria/conteudo/30-quem-faz-o-que.md`.
+
+Tema aprovado → formato → gancho → texto com fala humana → imagem → sistema de design → HTML →
+PNG → checklist → legenda. Atualizada em 10/10/2026 juntando o que a casa já tinha com
+`sergebulaev/instagram-skills`, `coreyhaines31/marketingskills` (social, marketing-psychology),
+`bradautomates/head-of-content` e `petrogurcak/skills`. Do que é de fora, veio o raciocínio;
+**as travas da casa vencem** (compliance > integridade > marca > conteúdo > terceiro).
 
 ## Leitura obrigatória antes da primeira linha de copy
 
-1. `_memoria/conteudo/00-formatos.md` — os sete formatos narrativos. **Escolher UM antes de escrever**
-2. `_memoria/conteudo/10-legibilidade.md` — os pisos de fonte, contraste e densidade
-3. `_memoria/conteudo/90-antipadroes.md` — o que denuncia carrossel feito por IA
-4. `_memoria/integridade.md` — se a peça é de cliente. Dado que falta vira `[FALTA: ...]`, nunca texto plausível
+1. `_memoria/conteudo/00-formatos.md`: os nove formatos narrativos. **Escolher UM antes de escrever**
+2. `_memoria/conteudo/10-legibilidade.md`: pisos de fonte, contraste e densidade
+3. `_memoria/conteudo/90-antipadroes.md`: o que denuncia post feito por IA (correções do Marcelo)
+4. `_memoria/integridade.md`: dado que falta vira `[FALTA: ...]`, nunca texto plausível
+4b. `_memoria/conteudo/20-direcao-de-arte.md`: moldura fixa e mundo variável, a imagem que mostra a ideia,
+   catálogo de linguagens, a ficha de direção de arte (23/10/2026). Se a imagem sai do ChatGPT, também
+   `_memoria/conteudo/25-imagem-no-chatgpt.md`
+4c. `_memoria/conteudo/30-quem-faz-o-que.md`: o fluxo, quem entra em cada etapa, as rotas de imagem e vídeo
+5. **Peça da Horus:** `identidade/social/perfil.md` (público, pilares, voz, o que nunca vai ao ar)
+   e `referencias/conteudo/2026-10-07-essencia.md` (a direção que o Marcelo quer)
+6. **Peça de cliente:** `clientes/<nome>/briefing.md` e `marca.md`; compliance trava
 
-Antes de **entregar**, rodar `_memoria/conteudo/99-checklist.md`: as condições de
-veto primeiro, a rubrica depois. Se a conferência não rodou nesta mensagem, não
-dá pra dizer que passou.
+## O padrão da casa (o que o Marcelo ensinou de 07 a 15/10/2026)
 
-## Dependências
+Ler antes de tudo. É o que separa o post que ele aprova do que ele reprova. Origem e porquê de cada item em
+`_memoria/conteudo/90-antipadroes.md`.
 
-- **Identidade visual:** `identidade/design-guide.md` — LER ANTES de criar qualquer visual
-- **Contexto do negócio:** `_memoria/empresa.md`
-- **Tom de voz:** `_memoria/preferencias.md`
-- **Playwright:** pra renderizar HTML em PNG (`npx playwright screenshot` ou via `render.js`)
-- **OpenAI API (opcional):** pra gerar fotos realistas — só se o cliente tiver chave configurada
-- **Outputs vão em:** `marketing/conteudo/<tipo>-<tema>-<YYYY-MM-DD>/`
+**Tema**
+- **O teste é: o Marcelo, como dono de negócio, salvaria isso?** "Eu já sabia" ou "isso eu resolvo sozinho" =
+  genérico, não vai (o "5 coisas pra pedir pro ChatGPT" foi reprovado por isso, 15/10).
+- **O que ele elogiou em 13/11:** "Gostei" do "5 chatices" v3 no jeito do @emidioscruz (papel com grão, número grande
+  em serif itálico, slide da frase forte com serif itálico e negrito misturados e rabisco azul, CTA com botão azul "Conta
+  aqui 👇" e "E compartilha com aquele empreendedor..."). E "ficou bastante legal" do molde V4 com os 14 templates: a
+  biblioteca tirada de 35 posts reais, com vaga tracejada onde entra a imagem nova.
+- **O que ele elogiou em 15/10:** "adorei como você montou tudo, tá muito bonito" (as capas com ilustração do
+  ChatGPT na mesma conversa, os cartões com print real, o par ✕/✓ com destaque) e "gostei demais" da bio (o recurso
+  que quase ninguém usa, com a fonte). Desde 20/10 o visual também reprova quando se repete (ver Visual abaixo).
+  **03/11:** aprovou o esboço do "5 chatices" na segunda versão ("gostei do que você fez"). O que funcionou: tabela
+  slide a slide com texto exato, a referência olhada (@luizacureau, dois cartões lado a lado) e o plano das seis imagens
+  do ChatGPT antes de gerar qualquer uma. Repetir esse formato de esboço.
+- **Tema que todo mundo já sabe vira ângulo de uso** (28/10): "negrito, lista e citação" não; "como usar melhor o
+  negrito e a citação no SEU WhatsApp Business", sim. A curiosidade do original ("7 códigos que quase ninguém usa")
+  tem que sobreviver na nossa versão.
+- O que ele aprovou: a frase pronta pra uma cena de cliente ("Quanto custa?"), o recurso que quase ninguém usa (a bio
+  com 5 links e botão de WhatsApp), o achado de um perfil que bombou refeito pro dono daqui.
+- O que ele não quer: tema de Google repetido, post sobre o método da Horus. "Comente PALAVRA" só com entrega concreta
+  e resposta à mão no Direct (é o motor de comentário da V4; decisão pendente do Marcelo desde 13/11, até lá não usar).
+- **Fonte de ideia nova:** os perfis em `referencias/conteudo/perfis.md` (aqui e na gringa). Antes de propor
+  pauta, olhar o que fugiu da média neles.
 
----
+**Escrita**
+- **Imperativo e convicção, sem freio** (03/11, "nunca esquecer"): "Mande um segundo oi para o cliente. Quem não
+  insiste deixa a venda para quem é insistente!". Nada de "um pouco", "pode", "às vezes", "costuma", "ou seja:",
+  vírgula encaixada nem explicação depois da regra. Regra e exemplo em `_memoria/preferencias.md` ("Como escrever").
+- **Capa se entende de relance** (28/10): até 10 palavras, uma ponta de curiosidade, sem linha de apoio que precise
+  ser lida. Se a pessoa tem que parar e ler com calma, a capa falhou.
+- **Introdução antes do passo** (28/10): o slide 2 situa a cena e o problema (onde fica, que bagunça resolve); só
+  depois vem o "faça assim". Nunca chegar mandando fazer como se o leitor já tivesse o contexto.
+- Frase inteira, com o verbo que diz o que fazer, como ele fala: "A bio **deve** responder três perguntas", nunca
+  manchete comprimida. Um dado por frase.
+- Gancho pergunta a cena e abre a hipótese, sem afirmar causa única ("...e sumiu? Talvez o problema não seja o preço").
+- Regra vira orientação com condição ("quando fizer sentido, até três opções").
+- A frase mais forte do post ganha slide próprio, pouco texto, contraste alto.
+- Exemplo do par ✕/✓ enxuto, com só os elementos que ensinam destacados (no preço: valor, o que inclui, a pergunta).
+- CTA pede uma situação vivida ("qual pergunta de cliente mais te deixou sem resposta?") ou o envio ("manda pro amigo
+  que..."). Fala humana: `.claude/skills/prospeccao/references/fala-humana.md`.
 
-## Tipos de conteúdo
+**Conteúdo**
+- Cada slide do miolo traz algo que o dono não sabia ou uma frase que ele vai copiar. Slide que só repete é cortado.
+- Todo fato com fonte conferida no dia, na linha do slide; exemplo inventado leva a etiqueta "exemplo".
 
-Ao receber um pedido, identificar qual tipo se encaixa:
+**Visual (todas as marcas, 23/10/2026)**
+- **Nunca o visual do post anterior.** O do cliente que volta (20/10) foi reprovado por repetir capa e sequência
+  do "Seu próximo cliente ainda não te segue". A moldura da marca fica; a linguagem e o mundo visual mudam.
+- **Coisa visual que mostra a ideia** em cada slide do miolo (objeto, interface, diagrama, cena); enfeite não conta.
+  Post que ensina ferramenta mostra a tela dela: print real ou réplica fiel em HTML, nunca objeto 3D genérico
+  (caixa de presente pro catálogo foi reprovada em 28/10).
+- **As séries prontas do Mídia ("escuro" e "tweet") não podem sair em dois posts seguidos** (28/10: o "Não sabe o que
+  postar" e o "4 ferramentas" saíram iguais).
+- **Fala direta**: a frase que o dono diria no balcão, nada de pergunta abstrata na capa.
 
-### 1. CARROSSEL TEXTO PURO
-- **Quando usar:** posts educacionais, dicas, listas, explicações
-- **Formato:** 1080x1350 (4:5) — sempre
-- **Estilo:** tipografia clean, cores da marca alternadas, sem fotos
+**Visual (Horus)**
+- 🔴 **Desde 13/11/2026, 100% @v4company** (Marcelo): capa-manchete com palavra-choque condensada e tarja, caso real em
+  capítulos com número e fonte, **sem a faixa do botão-ponte** (Marcelo, 17/11: "A faixa em baixo sai de todos"), "o que isso muda no seu negócio", CTA do link da bio.
+  Azul da Horus, nunca o vermelho deles; pessoa (inclusive famosa) gerada no ChatGPT vale (13/11), sem fala inventada. Estudo: `referencias/conteudo/2026-11-13-v4company.md`.
+- **Desde 17/11 (post da Black Friday, 6 rodadas):** copiar slide por slide da V4 real, com as fontes dela (IBM Plex Sans +
+  League Gothic), partindo do post `marketing/conteudo/midia/2026-11-16/o-cliente-ja-sabe-o-seu-preco/carrossel.html`;
+  gente, marca e objeto que o público conhece (rosto de campanha conferido na fonte, logo de IA, ícone do WhatsApp); título
+  com famoso é a tese, nunca a oferta da marca; arte que ele manda do ChatGPT é especificação, menos o enfeite (arco de
+  luz, sublinhado, ícone decorativo) e o logo inventado. Detalhe em `90-antipadroes.md` e no manual V4 §8.
+  Onde as linhas abaixo brigarem com isso, vale a V4. **Manual completo (35 carrosséis, 6 capas, 11 tipos de miolo,
+  botão-ponte deles, que a Horus não usa, legenda, rodízio): `referencias/conteudo/2026-11-13-v4company.md`.** No esboço, escrever
+  "capa = Cx, miolo = ..." e conferir que não repete o post anterior.
+- 🔴 **Desde 23/11/2026, o nível de arte dos seis painéis do Pinterest** (Marcelo: "quero que tenha esse nível de arte,
+  esse nível de beleza"): a reportagem da V4 fica, a arte vira pôster com metáfora. Um objeto que mostra a ideia sem
+  legenda, título em três camadas com uma palavra em serif itálico, o objeto tocando o título, luz de cinema azul. O
+  esboço escreve **"capa = P_ sobre C_"**, a metáfora da capa e qual jeito de tocar o título (objeto na frente, texto no
+  objeto, palavra que sangra, palavra-fantasma). Capa inteira no ChatGPT, dentro do projeto "Horus Instagram"; miolo
+  híbrido. Manual: `referencias/conteudo/2026-11-23-pinterest-nivel-de-arte.md`; prompt:
+  `_memoria/conteudo/25-imagem-no-chatgpt.md` ("Capa-pôster"). Decisões ainda abertas no §9 do manual.
+- 1080 × 1440, a partir do **molde V4** (`identidade/social/modelo-v4/carrossel.html`: capas C1, C2, C4, miolo M1 a M11
+  e o CTA). Os formatos de antes de 13/11 (antes/depois de fala, print de tweet, cartões) ficam pra cliente.
+- Capa com ilustração do ChatGPT pelo Chrome, sempre na mesma conversa pra manter o estilo (balão, estrela, etiqueta).
+- Print de verdade quando o post fala de ferramenta.
+- Fundo chapado: **sem brilho azul no canto, sem barra grossa de um lado só, sem brilho colorido**. Destaque é fundo
+  tingido com borda fina.
 
-### 2. CARROSSEL COM FOTO
-- **Quando usar:** apresentação visual, conteúdo aspiracional, capa com personagem
-- **Formato:** 1080x1350 (4:5)
-- **Estilo:** foto como capa com gradient overlay + slides internos no padrão alternado
-- **Foto:** pode ser IA (gerada por OpenAI) ou real (passada pelo usuário)
+**Distribuição (fato de 19/10/2026)**
+- Os cinco primeiros posts alcançaram 2 a 3 contas cada, com zero salvamento e zero envio: o perfil ainda não chega em
+  quem não segue. Formato bom não resolve sozinho. Cada post leva junto um jeito de chegar em gente nova (story,
+  repost do Antônio e do Marcelo, colaboração, ou o post de contraste que vira anúncio, tarefa de 06/11).
+- A cadência trava na aprovação: post que não foi aprovado até a véspera perde a data (o do ChatGPT perdeu). Avisar o
+  Marcelo na véspera, com a folha, em vez de esperar ele procurar.
 
-### 3. POST ÚNICO
-- **Quando usar:** frase de impacto, dado/estatística, depoimento, bastidores
-- **Formato:** 1080x1350
-- **Estilo:** varia conforme o conteúdo (citação, número grande, foto com overlay)
+**Antes de mostrar**
+- Render com `ferramentas/social/bin/render-carrossel.mjs`, folha da série olhada, detector `npx impeccable@4.8.2`
+  (três regras dele não valem pra carrossel, ver `90-antipadroes.md`), checklist, até 5 hashtags (post da Horus desde 13/11: **nenhuma**, como a V4).
+- Mandar a folha pro Marcelo no chat. Com o ok dele, gravar em `social_posts` como `aprovado` com `agendado_para` (Passo 9).
 
-Se o tipo não estiver claro, perguntar:
-> "Que tipo de conteúdo? (1) carrossel texto, (2) carrossel com foto, (3) post único"
+## Referências desta skill (abrir no passo que pede)
 
----
+| Arquivo | Quando |
+|---|---|
+| `references/pauta.md` | Passo 0: de onde sai o tema e como a ideia é aprovada |
+| `references/algoritmo.md` | Passo 1: objetivo do post (enviar, salvar, comentar, seguir) e limites técnicos |
+| `references/ganchos-e-estruturas.md` | Passos 2 e 3: fórmulas de gancho, espinha dos slides, estruturas prontas, legenda, séries |
+| `references/gatilhos.md` | Passo 3: gatilho mental com trava ética |
+| `../prospeccao/references/fala-humana.md` | Passo 3: guia único de fala humana da casa, com a parte de post (desde 03/11/2026) |
+| `references/estudar-referencia.md` | Quando chegar link de post/reel ou a pauta pedir "o que está funcionando" |
 
-## Estilo visual base
-
-O Horus OS tem um estilo próprio — editorial, calmo, premium. Sem clip-art, sem emoji decorativo, sem gradiente arco-íris, sem template genérico de IA. `identidade/design-guide.md` sobrescreve esses padrões; quando o design-guide for vago ou estiver em branco, usar o que tá aqui (não parar pra pedir `/instalar` — o `/carrossel` funciona com defaults bons).
-
-### Tipografia padrão
-
-Piso e faixa vêm de `_memoria/conteudo/10-legibilidade.md`. A peça é renderizada a
-1080px e lida num celular de ~390px: o fator é 0,36, então **22px viram 8px na mão
-da pessoa**. Os números abaixo já estão corrigidos por causa disso.
-
-- **Fonte:** Inter (Google Fonts), pesos 500/600/700/800/900
-- **Título de capa:** 90-110px, weight 900, line-height 0.98, letter-spacing **-0.04em**
-- **H2 (slides internos):** 60-76px, weight 800, line-height 1.04, letter-spacing **-0.035em**
-- **Corpo:** **34-42px**, weight 500, line-height 1.5 — piso absoluto 34px
-- **Eyebrow/kicker:** **26-30px**, weight 700-800, **UPPERCASE**, letter-spacing **0.22-0.32em**, cor de destaque
-- **Meta/handle/crédito (@):** **24-28px**, weight 500-600
-
-Regra do tipo: títulos grandes com kerning **apertado** (-0.035em), eyebrows pequenos com kerning **aberto** (0.22em+). Esse contraste é o coração do estilo — o que mudou foi a escala, não a relação.
-
-**Nada de texto de leitura abaixo de 24px.** O que estiver abaixo disso é decoração e não pode carregar informação.
-
-Consequência direta: com corpo em 36px cabem ~5 palavras por linha. **20 a 45 palavras por slide, no máximo 4 linhas de corpo.** Isso é o efeito desejado, não um problema — slide denso é slide pulado.
-
-### Cores padrão (quando design-guide for vago)
-
-Paleta sóbria: fundo dark + off-white + **UMA** cor de destaque. Nunca quatro cores brigando.
-
-- Fundo escuro: `#0E1116` ou `#1A1A1A`
-- Fundo claro alternativo: `#F5ECD7` (cream) ou `#FAFAF7`
-- Texto sobre escuro: `#FAFAF7`
-- Texto sobre claro: `#1A1A1A` (h2) e `#444` (corpo)
-- Destaque: cor da marca (uma só)
-
-### Elementos visuais recorrentes
-
-- **Régua fina** (3-4px de altura, 60-80px de largura, cor de destaque) entre kicker e h2 ou como divisor
-- **Logo top-left** em todos os slides
-- **Contador de slide ("1/8"):** ⚠️ **desligado por padrão no Instagram.** O app já desenha os pontinhos de navegação, e contador dentro da arte é ruído redundante e tell de template automático. Ligar só quando a peça vira PDF ou vai pro LinkedIn. *Decisão pendente do Marcelo — ver `_memoria/conteudo/91-o-que-veio-do-opensquad.md`*
-- **Border-top 1px** `rgba(255,255,255,0.12)` separando rodapé do conteúdo (em slides escuros)
-- **Stamps circulares** (200x200, border 3px translúcida, rotate -10deg) pra selos/datas/dados
-- **Tags/pills** uppercase, padding generoso, kerning 0.2em, pra rotular categoria do slide
-- Padding base: 70-100px nas laterais
-
-### Layouts nomeados
-
-Vocabulário de layout — cada slide tem um nome. Variar entre eles pra criar ritmo:
-
-- **CAPA** — eyebrow + título grande + subtítulo + @handle. Fundo: foto com gradient overlay (`rgba(12,10,9,0.55)` → `rgba(12,10,9,0.85)`) OU sólido (escuro/claro/destaque)
-- **SOLO** — split horizontal: foto à esquerda 50% + texto à direita 50% (kicker + h2 + régua + parágrafo)
-- **DUO** — texto em cima (kicker + h2 + régua + p) + 2 fotos lado a lado embaixo (ou 1 foto larga)
-- **NÚMERO** — numeral gigante (200-320px, weight 800, cor de destaque) como elemento gráfico + h2 + parágrafo de apoio
-- **CITAÇÃO** — aspas grandes em watermark + frase em h2 + atribuição
-- **CTA FINAL** — fundo na cor de destaque, logo centralizado, headline curta, botão/CTA, telefone/@handle
-
-**Ritmo de slide a slide:** alternar fundo escuro ↔ claro ↔ destaque. Nunca dois slides seguidos com o mesmo fundo.
-
----
-
-## Padrão do carrossel
-
-Duas coisas diferentes, e as duas precisam ser escolhidas:
-
-- **Formato narrativo** = por que o slide 4 existe e por que vem depois do 3.
-  Vem de `_memoria/conteudo/00-formatos.md`. São sete: Tese, Lista, Tutorial,
-  Mito vs Realidade, Problema → Solução, História, Transformação
-- **Layout** = como o slide parece. É o vocabulário visual logo abaixo
-
-Escolher o formato **primeiro**, e a partir dele a contagem e o papel de cada
-slide. Só então distribuir os layouts.
-
-⚠️ **Transformação (antes/depois) é proibido no Dr. Giovanni e na Aion.**
-Sem versão leve: naqueles dois clientes, é não usar.
-
-**Estrutura base (5 a 10 slides):**
-- **Slide 1:** layout `CAPA` — para o scroll, não anuncia o conteúdo
-- **Slides internos:** usar 2-3 layouts diferentes entre `SOLO` / `DUO` / `NÚMERO` / `CITAÇÃO`
-- **Penúltimo de conteúdo:** o slide de **reflexão**, não de informação. É o que decide entre curtida e salvamento
-- **Slide final:** layout `CTA FINAL`, com CTA que cita o conteúdo
-
-Antes de criar HTML: ler `identidade/design-guide.md`. Se estiver em branco, usar o "Estilo visual base" acima como default.
-
-### Sequência de capas no feed (planejamento de grade)
-
-Antes de definir a capa, considerar a **última capa publicada** pra alternar:
-- claro → próxima é foto/escuro
-- foto/escuro → próxima é cor da marca
-- cor da marca → próxima é claro
-- nunca duas capas iguais em sequência
-
-Se o usuário não souber qual foi a última, perguntar.
-
-### Linguagem (regra crítica)
-
-Seguir `_memoria/preferencias.md`. Em geral: frases naturais, sem jargão de marketing, sem corporativês. O público real raramente fala "ticket médio", "performance", "B2B". Falar como ele fala.
-
-### Legenda — sempre gerar junto
-
-Ao terminar de renderizar os PNGs, gerar **automaticamente** a legenda do post e salvar em `legenda.md` na mesma pasta. **Não esperar o usuário pedir.** Estrutura padrão:
-
-1. Hook (pergunta ou afirmação)
-2. Contexto (1-2 frases sobre o conteúdo)
-3. CTA pra arrastar ("Arraste pro lado e confere")
-4. Bloco de oferta (diferenciais da empresa, contato)
-5. Hashtags (5-15, misturando nicho, médio alcance e amplo; local se aplicável)
-
-Piso e teto: primeiros 125 caracteres funcionam sozinhos como gancho (é o que
-aparece antes do "mais"), legenda inteira entre 1.500 e 1.800 caracteres, nunca
-acima de 2.200. Sem URL na legenda: o Instagram não deixa link clicável ali.
+Mentes pra profundidade, sem rito: Cialdini (gatilho), Hormozi (oferta), Voss (frase de objeção)
+via `/consultar`. Personas de copy (Ogilvy, Schwartz, Halbert) na prateleira
+`_biblioteca/squads/copy-master/`, consulta sob demanda.
 
 ---
 
-## Workflow
+## Passo 0: Pauta (nada se monta sem ideia aprovada)
 
-### Passo 1 — Entender e planejar
+Regra do Marcelo (08/10/2026). **Post da Horus: a ideia sai da `/pauta`** (desde 13/11 a rotina de
+quinta está desligada). Se o Marcelo chamou a `/carrossel` direto, rode a `/pauta` primeiro ou use a ideia que ele
+escolheu numa pauta desta semana em `marketing/conteudo/midia/pautas/`. Antes de mostrar, atacar a
+pauta: tema que ele já recusou em pauta antiga, fonte não conferida, dois temas do mesmo assunto, e dar a minha
+recomendação (em 28/10 o Mídia recomendou um tema que estava numa pauta que o Marcelo achou fraca).
 
-1. Ler `_memoria/preferencias.md` e `_memoria/empresa.md`
-2. Ao produzir PARA um cliente, ler `clientes/<nome>/marca.md` (a marca
-   dele manda). Pra peça institucional da agência, ler `identidade/design-guide.md`
-3. **Definir o estilo visual** seguindo `identidade/catalogo-estilos.md`:
-   - marca do cliente já define estilo → usa esse
-   - usuário nomeou um estilo → invocar a skill do estilo (Skill tool) e
-     aplicar os tokens dela por cima do "Estilo visual base" abaixo
-   - ninguém definiu → sugerir 1-2 estilos do grupo certo do catálogo e
-     perguntar antes de seguir
-   Sempre UM estilo. A marca do cliente sempre vence sobre o estilo.
-4. Identificar o tipo de conteúdo (1, 2 ou 3)
-5. **Escolher o formato narrativo** em `_memoria/conteudo/00-formatos.md`. Se dois
-   servem, escolher o que a marca menos usou nas últimas semanas — variedade de
-   formato mantém o perfil vivo muito mais que variedade de cor
+Se não existe pauta da semana ou ele pede outra, montar aqui por `references/pauta.md`: radar
+(`ferramentas/social/bin/referencias.mjs`), nota, travas, 5 a 7 ideias com gancho, formato, objetivo, fonte e
+risco, as 3 melhores recomendadas. Salvar em `marketing/conteudo/midia/pautas/<segunda>.md`,
+criar ou atualizar a tarefa no Hounder e mostrar a tabela curta no chat.
 
-### Passo 2 — Três ângulos
+**CHECKPOINT:** o Marcelo aprova, troca ou pede mais. Produzir só as aprovadas. Se ele
+apontar um tipo que gostou, puxar a próxima pauta pra esse lado e anotar. Mesmo com ideias aprovadas
+numa pauta antiga, **os temas de cada semana voltam pra ele** antes do esboço (28/10/2026). Marcar a escolha dele
+no topo do arquivo da pauta (o Mídia só trata como aprovada a pauta sem "ESPERANDO APROVAÇÃO" no título).
 
-Antes de escrever o carrossel, propor **3 ângulos diferentes** pro mesmo tema.
-Não três títulos: três leituras do assunto, cada uma levando a um carrossel
-diferente. Um parágrafo cada, dizendo o formato narrativo e a promessa.
+## Passo 1: Entender
 
-Serve pra forçar divergência antes de comprometer. O primeiro ângulo que o modelo
-produz é quase sempre o mais óbvio do segmento.
+1. Marca e estilo: Horus parte do molde V4 (`identidade/social/modelo-v4/carrossel.html`) e do manual V4;
+   cliente com `marca.md` usa a dele; sem estilo definido, `identidade/catalogo-estilos.md`
+   (sugerir 1 ou 2 e perguntar). Sempre UM estilo; a marca vence o estilo.
+2. **Formato narrativo** (um dos nove). Se dois servem, o que a marca menos usou nas últimas semanas.
+3. **Objetivo único** do post (`references/algoritmo.md`): enviar, salvar, comentar ou seguir.
+   Pergunta-filtro: alguém mandaria pra um amigo específico, ou salvaria pra usar depois?
+4. Tipo: carrossel (2 a 10), post único (ideia de menos de 4 pontos) ou story.
 
-**CHECKPOINT:** Marcelo escolhe um ângulo (ou pede outros).
+## Passo 1b: Referência visual (antes do texto, toda vez)
 
-### Passo 3 — Texto
+Pedido do Marcelo (23/10/2026): olhar um carrossel que funcionou e seguir a organização e o layout, mesmo
+que o tema seja outro. Instagram se vê pelo Playwright, com o Chrome logado dele quando precisar de mais.
 
-Escrever o conteúdo seguindo o formato escolhido e as regras de tom:
+1. `node ferramentas/social/bin/referencias.mjs perfil <handle>`: 12 posts recentes, curtidas, outlier.
+   `... post <codigo> <pasta>`: baixa os slides pelo embed e monta `folha.jpg`. Contas e posts já estudados:
+   `referencias/conteudo/` e `referencias/conteudo/perfis.md`.
+2. O acesso sem login corta depois de 1 ou 2 perfis (grade vazia). Aí: grade pelo Chrome logado do Marcelo,
+   em ritmo de leitura, e o download continua pelo embed. Perfil que esconde curtida (@brun0gpt): ler a página
+   do post pela sessão dele. Nunca curtir, seguir, comentar nem mandar DM; 429 = parar e esperar.
+3. Escolher 1 ou 2 posts e anotar na ficha (passo 3): conta, código, o que vou seguir (ordem, layout,
+   densidade) e o que não vou levar.
 
-**Pra carrossel (5-10 slides):**
-- Slide 1 (Capa): título que para o scroll, máx 8 palavras. Oferecer 3 opções
-- Slides internos: uma ideia por slide. Se precisa de "e também", são dois slides
-- **20 a 45 palavras por slide**, no máximo 4 linhas de corpo
-- Penúltimo de conteúdo: reflexão
-- Slide final: CTA que cita o conteúdo
+## Passo 2: Ângulo e gancho
 
-**Pra post único:**
-- Frase principal em destaque
-- Contexto de apoio (se necessário)
-- CTA sutil
+Propor **3 ângulos** (três leituras do tema, não três títulos) e, pro escolhido, **3 ganchos**
+de tipos diferentes (`references/ganchos-e-estruturas.md` §2). Slide 1 é promessa com ponta
+solta, funciona sozinho como post, e qualquer número dele é real e conferível.
 
-Passar a copy pelo `90-antipadroes.md` antes de mostrar. O teste mais rápido:
-trocar o nome do cliente pelo do concorrente. Se o texto continua fazendo
-sentido, ele não diz nada — reescrever.
+**CHECKPOINT:** Marcelo escolhe ângulo e gancho (ou pede outros).
 
-**CHECKPOINT:** Mostrar o texto completo. Esperar aprovação antes do visual.
+## Passo 3: Texto
 
-### Passo 4 — Gerar fotos (se tipo 2)
+1. Montar pela espinha (`ganchos-e-estruturas.md` §3): melhor ponto no slide 2 ou 3, um ponto
+   por slide lido em 2 segundos, reflexão no penúltimo de conteúdo, resumo salvável + **um**
+   pedido no último. Contagem pelo conteúdo, nunca enchimento.
+2. **20 a 45 palavras por slide**, no máximo 4 linhas de corpo (sai da escala de legibilidade).
+3. Gatilho só se for verdade (`references/gatilhos.md`).
+4. Todo fato com fonte no próprio slide ("Fonte: ..."); exemplo inventado marcado "exemplo".
+5. **Passe de fala humana:** `.claude/skills/prospeccao/references/fala-humana.md`.
+   Teste de trocar o nome da marca pelo do concorrente.
+6. Passar pelo `90-antipadroes.md`.
+7. **Ficha de direção de arte** (`_memoria/conteudo/20-direcao-de-arte.md` §6): linguagem, metáfora central,
+   moldura da marca, mundo deste post, o que muda em relação ao post anterior (citar qual), referência olhada,
+   e o roteiro slide a slide com função, layout, texto exato e imagem.
 
-Só se o usuário pediu carrossel com foto IA.
+**CHECKPOINT (o esboço):** texto completo **e ficha de direção de arte** aprovados antes do visual. Mostrar
+como esboço legível: uma linha por slide com função, texto exato, imagem (de onde vem e por qual rota) e layout.
+**Post da Horus (17/11/2026):** a tabela do esboço leva também, por slide, **qual slide da V4 ele copia** (código e
+número) e **que pessoa, marca ou objeto conhecido aparece** (rosto de campanha conferido na fonte, logo de IA, ícone de
+app). No post da Black Friday o texto foi aprovado no esboço, e as 6 rodadas vieram depois do render: faixa de baixo,
+Terry Crews e Anitta, robôs, a tela do follow-up, o nível de vidro das artes dele. Tudo isso dava pra decidir na tabela.
+Sem esse ok, nada de ChatGPT, HTML ou render. Guardar o esboço aprovado em `<post>/esboco.md`: é ele que guia as
+imagens, os slides e a conferência final (e o Agy, quando ele montar).
 
-1. Montar prompt em inglês (a API funciona melhor em inglês)
-2. Padrão genérico de prompt:
+## Passo 4: Imagem e elementos visuais
+
+**Rotas** (detalhe e quando usar cada uma em `_memoria/conteudo/30-quem-faz-o-que.md` §3; o ChatGPT gera as
+melhores imagens, Marcelo 29/10): A) Claude in Chrome no ChatGPT do Marcelo, o padrão e a única que usa as Fontes do
+projeto da marca; B) `codex exec` no terminal, sem Chrome; C) o Agy com Playwright num Chrome logado no ChatGPT (em
+teste desde 29/10); D) gerador nativo do Agy, só pra textura. **Vídeo curto** (Reels): Google Flow, mesmas travas da
+imagem (§5 do mesmo arquivo).
+
+- **Horus:** ChatGPT liberado em todo post para ilustração, objeto, textura, cena (perfil §8,
+  Marcelo, 07/10/2026), **pelo Chrome do Marcelo** (método em `reference_chatgpt-imagem-pelo-chrome` na
+  memória: abrir chatgpt.com, "Gere uma imagem:", baixar pelo `fetch` da imagem, cai em
+  `E:\Users\hagge\Downloads`). Pedir na mesma conversa as imagens da série ("mesmo estilo e
+  paleta"), sem texto, sem número, nas cores da marca.
+- **Cliente:** imagem vem do Marcelo (ele gera e traz) ou do Chrome dele com o ok dele.
+- **Nunca IA:** gráfico com número (número é desenhado em código a partir da fonte), print de
+  ferramenta ou de conversa (print é print de verdade), rosto de cliente, o produto ou o lugar que o cliente
+  vende. **Post da Horus (13/11):** pessoa, inclusive famosa, gerada no ChatGPT vale, no jeito da V4. Elementos já aprovados ficam em `identidade/social/elementos/` e se reaproveitam.
+
+### Consistência entre slides (a trava irmã da trava de CSS)
+
+Objeto que precisa aparecer **igual** em vários slides **não se gera N vezes**: gera uma vez e
+reposiciona o mesmo arquivo (recorte, `object-position`, escala). Série de cenas diferentes:
+1. **Cena-mestra** aprovada primeiro; as outras derivam dela (edição a partir da imagem).
+2. **Style lock** idêntico colado em todo prompt (paleta em hex, luz, lente, acabamento, clima).
+3. **Objetos nomeados** com a mesma descrição literal em todo prompt.
+4. **Conferir lado a lado** antes do lote; objeto que derivou volta pra geração.
+
+Prompt em inglês: conteúdo do slide + objetos nomeados + style lock.
+
+### Slide inteiro no ChatGPT (o jeito da May, 23/10/2026)
+
+Quando o slide todo sai do ChatGPT (texto e cena juntos), seguir `_memoria/conteudo/25-imagem-no-chatgpt.md`:
+plano aprovado antes, conversa nova **dentro do projeto da marca** (as Fontes têm as referências visuais),
+roteiro inteiro colado no primeiro pedido, slide âncora, lista de preservação repetida a cada slide, texto entre
+aspas, zoom no texto pequeno e folha da série. Pintura com nu é bloqueada: modo híbrido (cena gerada, obra e
+texto pelo código).
+
+## Passo 5: Sistema de design (antes do primeiro HTML)
+
+Escrever antes de abrir o editor: até 5 cores (primária, secundária, destaque, fundo, texto),
+fonte e escala, espaçamento, raio, o elemento gráfico recorrente. Cliente sem identidade de
+carrossel travada: **3 identidades distintas**, slide 1 de cada em PNG lado a lado; a escolhida
+vira `clientes/<nome>/carrossel-referencia.html` e entra no `marca.md`. Com identidade travada,
+pular.
+
+**Com o cliente (oráculo, 07/11/2026, `_conhecimento/network/alinhamento-visual-com-cliente.md`):** nunca perguntar
+"como você quer?" a seco. Ele recebe as 3 capas do mesmo post (imagem real, editorial, dor e solução) e **um carrossel
+modelo completo** para aprovar o padrão. O mês só se produz depois desse ok.
+
+### Estilo base (quando nada está definido)
+
+- Tipo (piso de `10-legibilidade.md`): capa 90 a 110px peso 800-900 kerning -0.035em; H2 60 a
+  76px; corpo **34 a 42px** peso 500; rótulo 26 a 30px caixa alta kerning aberto; rodapé e @ 24
+  a 28px. **Nada de leitura abaixo de 24px.**
+- Cor: fundo escuro + claro + **uma** cor de destaque. Alternar fundos; nunca dois slides
+  seguidos iguais.
+- Layouts: CAPA, SOLO (foto + texto), DUO, NÚMERO, CITAÇÃO, CTA FINAL, e os dos formatos novos:
+  **TWEET** (avatar, nome, @, texto grande, cartão de imagem, fio cinza entre slides) e
+  **PAR ✕/✓** (cartão apagado da frase comum, cartão de destaque da frase pronta, etiqueta
+  "exemplo"). No mínimo 2 layouts por carrossel (o print de tweet é exceção: o padrão nativo é a
+  graça, a variação vem do cartão de imagem).
+- **Contador "01 / 08":** desligado por padrão (o Instagram já mostra os pontinhos). O Marcelo
+  aprovou com contador o post da 1 estrela (08/10), que imitava o Finch: decisão pendente, usar só
+  quando o formato copiar essa referência.
+- Destaque de cartão: fundo tingido com borda fina em volta. **Sem barra grossa num lado só
+  (side-tab) e sem brilho colorido (dark-glow)**: o detector pega e o Marcelo aprovou trocar (10/10).
+- Sequência de capas na grade: não repetir o tipo de capa do post anterior.
+
+## Passo 6: HTML e PNG
+
+1. **Um único `carrossel.html`** com todos os slides como `<section class="slide">`, CSS inline,
+   Google Fonts (incluir `Noto Color Emoji` quando houver emoji) como única dependência. Caminho
+   de imagem relativo à pasta.
+2. **Dimensão:** Horus **1080 × 1440** (3:4, aprovado 27/09); cliente **1080 × 1350** (4:5).
+   TikTok/Reels 1080 × 1920 só quando pedido.
+3. Render: `node ferramentas/social/bin/render-carrossel.mjs <pasta-absoluta>` (Playwright do repositório, screenshot de cada `.slide`
+   em PNG (conferência) e JPEG qualidade 92 (publicação), mais miniatura a 0,25 pro painel.
+   Conferir fonte carregada, imagem quebrada e texto encostando na borda. Modelo pronto:
+   `ferramentas/social/lib/carrossel.mjs` (`renderizar`).
+4. **Renderizar e olhar o slide 1 (o PNG, não o HTML) antes do lote.** Depois montar uma folha
+   com todos (`ffmpeg ... tile=4x2`) e olhar a série inteira.
+
+## Passo 7: Porta de qualidade
+
+1. `_memoria/conteudo/99-checklist.md`: vetos primeiro (qualquer um reprova), rubrica depois
+   (média ≥ 7, nenhum critério < 4, "para o scroll" ≤ 3 reprova sozinho).
+2. **Detector:** `npx --yes impeccable@4.8.2 detect "<pasta>/carrossel.html"`. 
+   Saída 0 limpo, 2 achou. Achado real se corrige; o que for intencional se explica ao Marcelo,
+   nunca se silencia sem o ok dele.
+3. Compliance do cliente trava mesmo com tudo nota 10.
+
+Reportar com número e pendência, nunca "está pronto":
+> Formato: Antes/depois de fala, 8 slides. Rubrica 7,8, menor nota 6 (C5). Vetos: nenhum.
+> Detector: limpo. Pendente: `[FALTA: ...]` no slide 8.
+
+## Passo 8: Legenda (sempre, em `legenda.md`)
+
+Primeiros 125 caracteres funcionam sozinhos e repetem o gancho com a palavra que a pessoa
+buscaria; contexto curto; o valor; **um** CTA que cita o conteúdo; **até 5 hashtags** (Horus: nenhuma, e a legenda segue o §5 do manual V4)
+específicas no fim (limite do Instagram desde dez/2025). Carrossel aceita legenda curta; teto
+2.200 caracteres. Sem link, sem travessão, sem isca ("comenta SIM").
+
+## Passo 9: Salvar, entregar e publicar
 
 ```
-Professional [TIPO] photography of [ASSUNTO],
-[DETALHES], [AMBIENTE/CONTEXTO],
-[ESTILO DE LUZ] lighting, shallow depth of field,
-shot from [ÂNGULO], [ESTILO/ESTÉTICA],
-editorial quality
+marketing/conteudo/<pasta>/            Horus: marketing/conteudo/midia/<semana>/<slug>/
+  carrossel.html   legenda.md   img/ (imagens e elementos)
+  instagram/slide-NN.png + .jpg   previa.json (miniaturas)
 ```
+- **Horus:** o Marcelo aprova a folha no chat; só então rodar `node ferramentas/social/bin/agendar-post.mjs <pasta> "<título>"
+  AAAA-MM-DDTHH:MM` (hora da Bahia; hospeda, confere cada URL e grava). Ele grava em `social_posts` (marca `horus`, status `aprovado`,
+  `agendado_para`, pasta, slides hospedados pelo `hospedar()`, prévia, legenda). A rotina `publicar` do Farejador posta
+  na hora marcada. Nunca marcar `aprovado` sem o ok dele.
+- **Cliente:** entregar a pasta e a folha de prévia; publicação conforme o combinado com ele.
+- Mandar a folha de prévia pro Marcelo (`SendUserFile`).
 
-3. Gerar via script (se `scripts/gerar-imagem.js` existir):
-```bash
-node --env-file=.env scripts/gerar-imagem.js "PROMPT" "marketing/conteudo/<pasta>/foto-<nome>.png"
-```
+## Passo 10: Depois de publicar
 
-Não há API de imagem na operação (correção de 20/08/2026): a imagem vem **de fora, manualmente**. O Marcelo gera no ChatGPT (imagem) ou no Gemini (vídeo) e traz o arquivo; a skill monta o carrossel em volta. Passar o prompt e o STYLE LOCK como briefing da geração. Ver "Geração de mídia" no `CLAUDE.md`.
-
-4. Mostrar a foto pro usuário antes de continuar.
-
-**CHECKPOINT:** Foto aprovada → seguir. Se não, ajustar prompt e regenerar.
-
-### Passo 5 — Sistema de design (antes do primeiro HTML)
-
-Escrever o sistema **antes** de abrir o editor: cores (máximo 5: primária,
-secundária, destaque, fundo, texto), fonte e escala, unidade de espaçamento,
-raio, e o elemento gráfico recorrente. É o contrato visual entre os slides — sem
-ele a cor escorrega no slide 5 e a fonte muda no 7.
-
-**Se o cliente ainda não tem identidade de carrossel travada:** propor **3
-identidades visuais distintas** (não três variações da mesma paleta), renderizar
-o **slide 1 de cada uma** em PNG e mostrar as três lado a lado.
-
-**CHECKPOINT:** Marcelo escolhe uma. A escolhida vira
-`clientes/<nome>/carrossel-referencia.html` e as regras entram no `marca.md`
-dele. A partir daí todo carrossel daquele cliente parte desse arquivo, e esse
-passo é pulado.
-
-Se o cliente já tem `marca.md` com estilo definido, a marca vence e não há
-proposta a fazer.
-
-### Passo 6 — Criar visuais (HTML + PNG)
-
-1. Criar **um único `carrossel.html`** com TODOS os slides como `<div class="slide">` dentro do mesmo arquivo. Inline CSS, Google Fonts como única dependência externa. Aplicar:
-   - Cores e tipografia do sistema de design do Passo 5
-   - Mínimo 2 layouts diferentes (não repetir o mesmo em todos os slides)
-   - Logo top-left em todos os slides (contador: ver regra acima, desligado por padrão)
-   - Slide final: logo + CTA, fundo na cor principal
-   - Nenhum texto de leitura abaixo dos pisos de `10-legibilidade.md`
-
-   **Pra incluir foto IA no HTML:**
-   ```html
-   <div class="slide" style="
-     background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)), url('foto-xxx.png');
-     background-size: cover;
-     background-position: center;
-   ">
-     <div class="content">
-       <h2>Texto sobre a foto</h2>
-     </div>
-   </div>
-   ```
-
-2. Criar `render.js` na mesma pasta — script Node com Playwright que abre o HTML e tira screenshot de cada `.slide` em 1080x1350. Pode reutilizar `node_modules` de uma pasta anterior (não precisa rodar `npm install` toda vez):
-```bash
-NODE_PATH="<pasta-com-node_modules>/node_modules" node render.js
-```
-
-3. **Renderizar o slide 1 sozinho e olhar o PNG antes do lote.** Não o HTML — o
-   PNG. O HTML pode estar perfeito e a fonte ter caído no fallback, o texto ter
-   estourado ou um bloco ter sido cortado, sem erro nenhum aparecer. Um defeito
-   no slide 1 se repete nos outros dez se não for pego agora.
-
-4. Renderizar o lote. Mostrar slide 1, 2 e o CTA final. Se aprovado, mostrar os intermediários.
-
-### Passo 7 — Porta de qualidade (antes de mostrar como pronto)
-
-Rodar `_memoria/conteudo/99-checklist.md`:
-
-1. **Condições de veto** — qualquer uma sozinha reprova. Não se compensa com nota alta em outro lugar
-2. **Rubrica** — aprova com média ≥ 7 e nenhum critério abaixo de 4. O "para o scroll" tem peso 1,5 e reprova sozinho com nota ≤ 3
-3. **Compliance do cliente** — em cliente regulado, trava a entrega mesmo com tudo mais em ordem
-
-Reportar o resultado com número e pendência, nunca "está pronto":
-
-> Formato: Lista, 8 slides. Rubrica: média 7,8, menor nota 6 (C5, CTA).
-> Vetos: nenhum. Pendente: `[FALTA: telefone ativo]` no slide 8.
-
-### Passo 8 — Salvar e organizar
-
-```
-marketing/conteudo/<tipo>-<tema>-<YYYY-MM-DD>/
-  texto.md              ← texto aprovado + legenda
-  foto-<nome>.png       ← fotos geradas por IA (se houver)
-  carrossel.html
-  render.js
-  instagram/
-    slide-01.png → slide-NN.png
-  tiktok/ (se pedido — formato 9:16)
-    slide-01.png → ...
-  legenda.md            ← legenda Insta+FB
-  legenda-linkedin.md   ← (se pedido, mais formal)
-```
-
-### Passo 9 — Conexão com blog (opcional)
-
-Depois de criar o conteúdo visual, perguntar:
-
-> "Esse conteúdo dá pra virar artigo no blog também. Quer que eu crie a versão blog pra SEO?"
-
-Se sim, chamar `/publicar-tema` com o mesmo tema.
+O Mídia coleta as métricas. O que conta é **envio e salvamento**, não curtida. Post que fugiu da
+média vira aprendizado (`ferramentas/social` → Aprendizados) e pauta da próxima semana. Formato
+que funcionou fica de 7 a 10 posts antes de trocar.
 
 ---
 
 ## Regras
 
-- Ler `_memoria/conteudo/` antes da primeira linha de copy, e rodar o `99-checklist.md` antes de entregar
-- Escolher o **formato narrativo** antes de escrever. Layout vem depois
-- Sempre ler `identidade/design-guide.md` antes de criar qualquer visual
-- Carrossel: 1080x1350 (4:5 retrato) — sempre. A primeira imagem define a proporção do carrossel inteiro, então todos os slides saem na mesma dimensão. TikTok/Reels: 1080x1920 (9:16) — só quando pedido explicitamente
-- Nenhum texto de leitura abaixo de 24px; corpo com piso de 34px
-- Renderizar e **olhar** o slide 1 antes de renderizar o lote
-- Linguagem segue `_memoria/preferencias.md` estritamente
-- Sempre considerar a sequência de capa no feed antes de definir capa nova
-- Sempre gerar legenda automaticamente ao final, salvando em `legenda.md`
-- Fotos IA: sempre pedir aprovação antes de usar no carrossel
-- Fotos IA: prompts em inglês
-- Fotos IA: nunca gerar fotos de pessoas/rostos identificáveis
-- HTMLs: um único arquivo `carrossel.html` com todos os slides + `render.js` na mesma pasta. Inline CSS
-- Render: reutilizar `node_modules` quando possível (não rodar `npm install` em cada pasta)
-- Não repetir layout entre slides — usar variação visual
+- Primeiro o esboço, depois o carrossel: temas aprovados (Passo 0) e esboço aprovado (Passo 3) antes de qualquer imagem
+- Referência visual olhada antes do texto (Passo 1b); ficha de direção de arte aprovada com o texto
+- O agente que produziu não confere o próprio trabalho: a conferência final é do Claude e do código
+- Nunca repetir capa nem sequência de layouts do post anterior da marca
+- Um formato, um objetivo, um estilo, um CTA por post
+- Todo número com fonte conferível no slide; exemplo marcado "exemplo"; nada inventado
+- Slide 1 é promessa com ponta solta; melhor ponto cedo; nunca encher slide
+- Piso de 34px no corpo, nada de leitura abaixo de 24px
+- Imagem de IA só em ilustração, elemento e (post da Horus, 13/11) pessoa; nunca gráfico com número, print, rosto de cliente ou o que o cliente vende
+- Renderizar e olhar o slide 1 antes do lote; folha da série antes de mostrar
+- Checklist + detector antes de dizer que está pronto
+- Até 5 hashtags (Horus: nenhuma); legenda sem link e sem travessão
+- Correção do Marcelo vira linha em `_memoria/conteudo/90-antipadroes.md` com o porquê

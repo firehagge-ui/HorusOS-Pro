@@ -26,6 +26,7 @@ process.stdin.setEncoding('utf8');
 process.stdin.on('data', (c) => { entrada += c; });
 process.stdin.on('end', () => {
   try {
+    if (process.env.HORUS_FAREJADOR) return; // os pedidos do Farejador já trazem a doutrina deles
     const { prompt = '' } = JSON.parse(entrada || '{}');
     const partes = [];
     if (DECISAO.test(prompt)) partes.push('DECISÃO ABERTA: antes de recomendar, rode a /diagnosticar. Entenda o objetivo e o negócio, abra o dossiê e a ficha no Hounder, pesquise o que pode mudar a decisão (concorrente, preço de mercado, regra que pode ter mudado, caso de outro nicho ou país) e compare caminhos de verdade diferentes, um fora do catálogo. O pedido literal pode não ser a melhor saída: se não for, diga.');
