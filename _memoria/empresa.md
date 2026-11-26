@@ -140,132 +140,23 @@ A descrição de cada função da operação está em `equipe/`, com tipo de exe
 
 ## Clientes ativos
 
-> ⚠️ **Dr. Giovanni Nascimento (ex-cliente #1, implantodontia) foi removido da
-> carteira em 27/08/2026** (decisão do Marcelo). Deixou de ser cliente da agência.
-> A pasta `clientes/dr-giovanni-nascimento/` foi **preservada** (briefing, marca e
-> site continuam no repositório como histórico), mas ele não entra mais na contagem
-> de clientes nem na fila de prioridade. O número #1 fica vago; os demais (#2 a #7)
-> mantêm os identificadores para não quebrar as referências cruzadas.
-- **Jaqueline — Permita-se Fitness** (cliente #2) — estúdio multi-modalidade
-  (hidroginástica, pilates, zumba, boxe, dança, ballet kids, nutricionista),
-  Boca do Rio, Salvador/BA. Contexto completo em `clientes/permita-se-fitness/`
-  (briefing + marca). Status: criando o **Google Meu Negócio** — presença
-  digital começando do zero (sem Instagram ativo, sem site).
-- **Aion Psicologia** (cliente #3, em prospecção — foi **prioridade principal de
-  26/07 a 01/09/2026; ENGAVETADA desde 01/09/2026** por decisão do Marcelo) — clínica de psicologia com mais
-  de 20 anos, Itaigara, Salvador/BA. Equipe de psicólogos, serviços de psicoterapia,
-  avaliação e intervenção neuropsicológica, orientação familiar e profissional,
-  grupo de apoio parental. Atende **presencial e online**. Contexto completo em
-  `clientes/aion-psicologia/` (briefing + marca).
-  Status em 30/07/2026: **site pronto e auditado**, **dez páginas**. Eram quatro
-  (home, contato, especialidades, política de privacidade) até 30/07, quando os seis
-  serviços ganharam página própria por decisão do Marcelo, e a `especialidades.html`
-  virou o índice das seis. Rodada de design fechada em 28/07 (menu no celular,
-  botânica da marca, contraste, escala tipográfica; detector da casa de 57
-  antipadrões para 1 hoje, placar oficial em `_memoria/design/README.md`).
-  Backup da versão anterior em `Backup 1/`.
-  O que trava a publicação não é produção, é dado que só a cliente tem (sala,
-  horário, telefone fixo, CRP da pessoa jurídica, responsável técnica, 2
-  profissionais que faltam, destino do formulário). As páginas de serviço somaram
-  **11 perguntas novas** para a reunião: página por serviço obriga a responder o que
-  a página única deixava passar em silêncio.
-  **Próximo passo: apresentar para a Maria Tutti**, a sócia-gerente, ou seja, para
-  quem assina. O site vai ao ar pelo Vercel, e até o "sim" sobe com Deployment
-  Protection ligada (veto de Compliance da sessão do Conselho de 26/07).
-  Setor regulado (CFP) — compliance obrigatório em toda entrega.
-  Origem: contato do sócio do Marcelo com uma das psicólogas da equipe.
-- **Nelson — Café Grão da Serra** (cliente #4) — café torrado 100% arábica,
-  artesanal, **B2B e B2C** (revenda para padaria, mercado, cafeteria, escritório,
-  e venda ao consumidor final — confirmado pelo Nelson em 11/08/2026).
-  Distrito Serrana, Brejões/BA. MEI ativo desde 20/03/2026 (negócio novo).
-  Contexto completo em `clientes/grao-da-serra/` (briefing + marca).
-  **Google Meu Negócio no ar e verificado** desde 31/07/2026. **Site institucional
-  NO AR** desde 11/08/2026 (https://cafegraodaserra.netlify.app/, 27 rodadas de
-  polimento, aprovado pelo Nelson) — status sempre atual em "ONDE PARAMOS" no topo
-  de `clientes/grao-da-serra/CLAUDE.md`. O site não trava mais; o que segue aberto é
-  a **autorização de uso como portfólio** (o pagamento da Horus no projeto) e as
-  fotos reais. CRM foi pedido por ele, é trabalho pago com escopo próprio, e é o
-  próximo bloco.
-  Dois pontos que atravessam o projeto: a família **não tem lavoura** (o pai
-  compra o grão maduro de produtores e faz pilagem, secagem, torra e moagem), e o
-  nome colide com uma marca de café de 1995 que já detém `graodaserra.com.br`.
-  Setor **não regulado** por conselho, mas valem as regras de alimento (sem
-  alegação de saúde).
-  Origem: o sócio do Marcelo já era amigo do Nelson.
-- **Mayara Barros Soares** (cliente #5, **não pagante**) — psicologia com eixo em
-  arte e filosofia, Salvador/BA. Pasta criada em 03/08/2026 em
-  `clientes/mayara-barros/`. É a namorada do Marcelo, e mora em `clientes/` porque
-  funciona como conta (tem briefing, marca, compliance de conselho e entregas
-  recorrentes) e porque as skills da casa leem desse caminho.
-  Objetivo: sair de Acompanhante Terapêutica e passar a atender por conta própria,
-  online e em Salvador. Foco definido pelo Marcelo: **redes sociais**. Site e Google
-  Meu Negócio ficaram de fora por ora.
-  Status: `instagram/estrategia.md` e `instagram/stories.md` prontos, `marca.md`
-  preenchido com a direção visual **"Galeria"** (pintura clássica emoldurada + ficha
-  + leitura psicológica, modo claro), e o **post #1 "Xeque-Mate + Frankl" renderizado
-  (8 slides)**. Perfil `@universpsiquee` com 0 posts e 191 seguidores.
-  ✅ CRP **03/36219 confirmado ativo** (a bio é que está desatualizada em "estudante").
-  Falta só o **e-Psi** para o CTA de atendimento online. Setor regulado pelo **CFP**,
-  igual à Aion.
+O estado do dia está no Hounder; a tabela de pastas, com o conselho de cada um, em `clientes/README.md`. Aqui fica o que
+define a carteira. O texto anterior, com o histórico de cada cliente desde julho, está no Git:
+`git show a291f22:_memoria/empresa.md`.
 
-- **Amparo Flores** (cliente #6, fechou de boca em 03/09/2026, **entrada nunca caiu**; ⚠️ 15/10: o Varo nunca mais
-  respondeu, geladeira. *Histórico: aqui dizia "✅ FECHADO em 03/09/2026".*) — floricultura tradicional
-  no Largo da Graça, Salvador/BA, **desde 1972**, B2C. Pasta criada em 27/08/2026 em
-  `clientes/amparo-flores/`. Chegou por relação (sócio do Marcelo). A **reunião presencial
-  na loja em 03/09 fechou o cliente**: o site especulativo cumpriu o papel de peça de venda.
-  Dono **Varo**, que **decide junto com a irmã** (ela tem loja própria e quer site + CRM
-  dela: **segundo lead**). Escopo em duas fases: **Fase 1** (site com pedido caindo no
-  WhatsApp) **R$ 1.200, já comunicado**, em produção; **Fase 2** (checkout, painel/CRM com
-  estoque, recompra, agente de botões, frete) **sem valor comunicado**, a apresentar
-  presencialmente. ⚠️ A máquina antiga (conserto do Google como isca → WhatsApp organizado)
-  **foi superada**: os prints de 03/09 mostraram Google reivindicado e completo e WhatsApp
-  Business com catálogo. Os eixos que sobraram: **coroa/luto, recompra e assinatura B2B da
-  Graça**. **Não é setor regulado**, valem regras de comércio. Marca real: **roxo + laranja
-  + creme** (da logo). WhatsApp de pedidos **(71) 9118-8740** (corrigido em 03/09/2026, era
-  99118-8740, um "9" presumido a mais).
-- **Washington — "W Delano" · mentoria de massagem tântrica** (cliente #7,
-  ⚠️ **NÃO fechou por ora, adiado em 06/09/2026**) — Salvador/BA. Pasta criada em
-  01/09/2026 em `clientes/washington-daablio/`; chegou pelo sócio do Marcelo, que já fez o
-  dossiê de nicho + Conselho + roteiro da reunião (`dossie-reuniao-2026-09-01.md`).
-  Instagram @spamassagezen (~9k seg.); produto: **mentoria vendida por site**, posicionada
-  como **formação profissional em terapia tântrica** (mestre de ~28 anos como âncora).
-  **Linha do tempo:** reunião 01/09 (destravou posicionamento e autoridade) → proposta
-  **faseada** enviada 02/09 (Fase 1 R$1.200 + Fase 2 R$1.500, substituindo o R$2.500 cheio)
-  → 06/09 **ele viu os valores e adiou** (alegou problema na família; pode ser real ou
-  objeção de preço, não presumir). Status: **follow-up frio**, retomar quando ele sinalizar.
-  ⚠️ **Compliance NÃO é conselho profissional** (não é CFO/CFP): a trava é **política de
-  plataforma** (Meta/Google reprovam conteúdo sensual), processador de pagamento e risco
-  de imagem — reposicionar do sensual para o terapêutico é a decisão nº 1. Integridade:
-  nada de número de alunos, mídia ou resultado sem ele confirmar. Lição de fechamento em
-  `_memoria/comercial.md`.
-- **Mullsanni Performance** (lead #8, ⚠️ **LEAD em avaliação — não é cliente fechado**) —
-  oficina de performance automotiva (remap de ECU/TCU, escapamento esportivo, preparação
-  de importados), Lauro de Freitas/BA, ticket alto. Pasta criada em 07/09/2026 em
-  `clientes/mullsanni-performance/` (`dossie-prospeccao.md` + `assets/`). Origem: o Marcelo
-  viu a empresa no Bon Odori (06/09) e descobriu o **site fora do ar** (domínio não resolve
-  DNS) e **zero tráfego pago** — as duas maiores alavancas. Empresa nova (~1 ano), **dois
-  sócios** (Jordan + Nelson), decisão provavelmente conjunta. Oferta em fases pensada (Fase 1
-  site de autoridade + GMB; Fase 2 recompra; Fase 3 tráfego), régua de preço interna, ainda
-  **sem proposta enviada**. Abordagem travada: **gancho verdadeiro** ("vi vocês no Bon Odori,
-  o site está fora do ar"), nunca pretexto falso. Setor **não regulado**. Contexto completo
-  no dossiê.
-- **Paralela Film** (lead #9, ⚠️ **LEAD com R1 marcada — não é cliente fechado**) — loja de
-  película automotiva (insulfilm), estética e som na Av. Paralela, Salvador; PARALELA FILM LTDA, sócio
-  Danilo, o irmão Daniel opera junto. Chegou por **ligação fria do Antônio** (30/09/2026). Pediu
-  **tráfego pago, não site**: primeiro cliente de tráfego da Hórus. R1 que estava marcada para **segunda
-  05/10/2026** (histórico) `[FALTA: aconteceu? resultado não registrado no Hounder]`. Proposta escolhida (01/10): **R$ 990/mês por 3 meses** como condição de primeiro case
-  (com contrapartida) + verba de ~R$ 900 paga por eles direto à Meta. Risco: avaliações de 1★ de
-  qualidade e agenda. Tudo em `clientes/paralela-film/` e no dossiê do Hounder.
-- **Leal Oral Clinic** (lead #10, ⚠️ **LEAD conversando, não é cliente fechado**) — odontologia estética, Caminho das
-  Árvores/Salvador, setor regulado (CFO). Indicação (é o dentista do Antônio). Quer IA que responda paciente no WhatsApp
-  de um jeito humano e perguntou de tráfego. Primeiro cliente do Icarus. A Clinicorp já é a agenda dele: integrar, nunca
-  vender CRM por cima. Tudo em `clientes/leal-oral-clinic/`. (Registrado pelo /atualizar em 14/10/2026, a partir do índice
-  do `CLAUDE.md` da raiz.) ⚠️ 15/10: disse que não vai começar agora; geladeira.
-- **Sates Saúde** (lead #11, ⚠️ **LEAD, não é cliente fechado**) — odontologia domiciliar, Salvador, setor regulado (CFO).
-  Amigas de turma do Marcelo; abordagem em 06/10/2026 com a live na Band (08/10) como gancho; em 07 e 08/10 o Marcelo
-  montou o perfil do Google sem custo, como case. Oferta maior: piloto de 60 dias sem honorário, com contrapartida. Nada
-  se constrói antes do aceite. Tudo em `clientes/sates-saude/` (`playbook.md`). (Registrado pelo /atualizar em 14/10/2026.)
-  ⚠️ 15/10: depois do perfil do Google entregue, sem retorno nem resposta.
+- **Débora Reis** (arquiteta de interiores, Barra · CAU): fechou de boca em 04/11. Site e Google sem custo e 10% dos
+  honorários do primeiro projeto de cada cliente que vier pelo site, por 12 meses. O Instagram (8 posts por R$ 350) parou
+  antes de começar em 24/11. Nada de "Horus" no material dela.
+- **Café Grão da Serra / Nelson** (café torrado, Brejões/BA): site no ar (cafegraodaserra.netlify.app), trabalho concluído
+  em 21/10, primeiro case, com avaliação no Google da Horus. A família não planta: compra o grão e beneficia.
+- **Mayara Barros** (psicologia, arte e filosofia · CFP): não pagante; o Instagram @universpsiquee na direção "Galeria".
+- **Permita-se Fitness / Jaqueline** (estúdio multimodalidade, Boca do Rio): presença digital zero; o Google Meu Negócio
+  vem primeiro. Parada desde agosto.
+- **Leads em andamento:** Jubarte Projetos (Wagner Antunes, CAU), Aion Psicologia (CFP, revisão em 01/12), MB Barbearia
+  (reabrir em 14/12), Paralela Film, Remox Brasil (CFM) e Clínica Michele Oliveira (CRBM).
+- **Saíram** (pasta arquivada, com o comando para voltar, em `clientes/README.md`): Dr. Giovanni (ex-cliente desde
+  27/08), Amparo Flores, Washington ("Delano"), Mullsanni Performance, Leal Oral Clinic, Sates Saúde, Casa Verona e
+  Spaço Saúde.
 
 ## Peças e produtos da própria Hórus
 

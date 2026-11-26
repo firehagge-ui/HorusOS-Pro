@@ -1,4 +1,14 @@
-# Revisão das regras da casa (23/11/2026; ESPERANDO A DECISÃO DO MARCELO)
+# Revisão das regras da casa (23/11/2026; ESPERANDO A DECISÃO DO MARCELO nos itens 2, 4 e 5)
+
+> **25/11/2026, depois da reorganização.** Parte já está aplicada no núcleo novo:
+> - **Item 1 (trava × repertório):** a constituição do `CLAUDE.md` é a trava; as skills são o método padrão, que se pode
+>   pular dizendo o porquê em uma linha.
+> - **Item 3 (oferta):** "antes do cardápio, o negócio" virou a `/diagnosticar`, que a `/reuniao` usa.
+> - **Item 5, no núcleo:** o `CLAUDE.md` caiu de 578 para 209 linhas, e as regras de site e de post carregam só na pasta delas.
+> - **Item 6 (site):** a doutrina ficou; a `/criar-site` só virou fluxo.
+>
+> Continuam com o Marcelo o item 2 (o que o revisor veta na mensagem), o item 4 (o "100% V4" e o esboço de 5 linhas no
+> post) e o item 5 nas áreas de mensagem e de post. Resposta: "como recomendado", o número que muda, ou "não".
 
 > Marcelo, 23/11/2026: "a gente tem bastante regras. Eu acho que a gente poderia rever algumas delas, que a gente acaba
 > realmente ficando engessado. Veja quais são as consequências disso [...] Não em soluções malucas, mas [...] soluções
