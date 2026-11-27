@@ -1,6 +1,7 @@
 ---
 name: diagnosticar
-description: Diagnóstico de negócio antes de recomendar solução. Use quando o pedido é uma decisão sobre o que fazer, e não a execução de uma peça já definida: o que oferecer a um cliente ou lead, estratégia de canal ou de crescimento, preparo de reunião, um pedido de cliente que talvez não seja a melhor resposta, uma oportunidade ou um risco. Devolve a recomendação que o Claude assinaria, com o problema real entendido, caminhos comparados e o que falta saber.
+description: >-
+  Diagnóstico de negócio antes de recomendar solução. Use quando o pedido é uma decisão sobre o que fazer, e não a execução de uma peça já definida: o que oferecer a um cliente ou lead, estratégia de canal ou de crescimento, um pedido de cliente que talvez não seja a melhor resposta, uma oportunidade ou um risco. Devolve a recomendação que o Claude assinaria, com o problema real entendido, caminhos comparados e o que falta saber. Reunião de venda e proposta vão pela /reuniao, que usa esta no meio.
 ---
 
 # Diagnosticar

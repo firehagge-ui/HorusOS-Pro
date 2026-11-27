@@ -114,6 +114,12 @@ function conferir(raiz) {
   const indice = ler(raiz, '.claude/skills/README.md').split(/\n## Fora do repositório/)[0];
   const noIndice = new Set([...indice.matchAll(/`([a-z0-9-]+)`/g)].map(m => m[1]));
   const skills = dirs('.claude/skills').filter(s => fs.existsSync(path.join(raiz, '.claude/skills', s, 'SKILL.md')));
+  for (const s of skills) {
+    const fm = (ler(raiz, `.claude/skills/${s}/SKILL.md`).match(/^---\r?\n([\s\S]*?)\r?\n---/) || [])[1] || '';
+    const d = (fm.match(/^description:[ \t]*(.*)$/m) || [])[1];
+    if (d === undefined) erro(`.claude/skills/${s}/SKILL.md`, 'sem description no cabeçalho: o Claude não sabe quando chamar a skill.');
+    else if (!/^[>|"']/.test(d) && /: | #/.test(d)) erro(`.claude/skills/${s}/SKILL.md`, 'a description tem ": " ou " #" sem aspas, o que quebra o YAML: o Claude Code mostra só o título da skill. Use "description: >-" e o texto na linha de baixo.');
+  }
   for (const s of skills) if (!noIndice.has(s)) erro(`.claude/skills/${s}/`, 'skill sem linha em .claude/skills/README.md (estado, o que faz e o veredito).');
   const tabelas = indice.split(/\n## O que saiu/)[0].split(/\n## Os fluxos/)[0] + (indice.split(/\n## Os fluxos[^\n]*\n/)[1]?.split(/\n## Operação/).slice(1).join('\n## Operação') || '');
   const linhasDeSkill = tabelas.split(/\r?\n/).filter(l => /^\| `[a-z0-9-]+`/.test(l)).flatMap(l => [...l.split('|')[1].matchAll(/`([a-z0-9-]+)`/g)].map(m => m[1]));
