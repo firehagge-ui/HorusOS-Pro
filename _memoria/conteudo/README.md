@@ -70,8 +70,10 @@ agendado no Hounder → o Farejador publica pela API → as imagens saem do repo
 
 ## 6. Clientes
 
-- **Mayara Barros** (@universpsiquee, CFP): `clientes/mayara-barros/` (`marca.md` com a direção "Galeria", `CLAUDE.md`
-  com o estado, `conteudo/`). O projeto dela no ChatGPT tem as Fontes visuais (`25-imagem-no-chatgpt.md`).
+- Desde 23/11 a casa não monta post de cliente (decisão do Marcelo, `_memoria/prospeccao/aprendizados.md`). A última com
+  Instagram feito aqui, a Mayara Barros (@universpsiquee, CFP, direção "Galeria"), saiu em 26/11: a pasta está em
+  "Arquivadas", em `clientes/README.md`. Os 3 posts de presente da Débora ficam em `clientes/debora-reis/instagram/` até
+  ela recebê-los.
 - Cliente novo com Instagram: `marcas/<id>.json` no motor social + token próprio; a doutrina daqui vale igual.
 
 ## 7. Memória automática (lembretes entre conversas)

@@ -64,7 +64,7 @@ if (process.argv.includes('--conferir')) {
 
 // 1. AGENTS.md
 const nucleo = fs.readFileSync(path.join(RAIZ, 'CLAUDE.md'), 'utf8');
-fs.writeFileSync(path.join(RAIZ, 'AGENTS.md'), PREAMBULO + nucleo);
+fs.writeFileSync(path.join(RAIZ, 'AGENTS.md'), (PREAMBULO + nucleo).replace(/\r\n/g, '\n'));   // um fim de linha só
 
 // 2. .agents/skills: tira o que não existe mais na fonte e recopia o resto
 fs.mkdirSync(DESTINO, { recursive: true });

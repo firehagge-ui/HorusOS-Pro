@@ -53,7 +53,7 @@ quando deveria, o Crítico invalida a sessão.
   foto, evitar
 - Fontes: CREFITO-17 (notícia da 532/2021) e Cartilha de Publicidade do CREFITO-3 (2024)
 
-**Permita-se Fitness**
+**Academia e estúdio fitness** (o caso da Permita-se, pasta arquivada em 26/11)
 - Sem regulação de conselho, mas evitar promessa de resultado físico garantido
 - Cuidado com imagem de aluno sem autorização
 

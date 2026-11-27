@@ -1,4 +1,7 @@
-# Débora Reis Arquitetura: esboço (lead, interiores, Barra/Salvador)
+# Débora Reis Arquitetura (cliente: fechou de boca em 04/11; interiores, Barra/Salvador)
+> 📌 **26/11/2026 (Marcelo):** os 3 posts de presente ainda não foram mandados; a pasta `instagram/` fica até eles saírem.
+> O Wagner, que ela indicou, parou de responder e saiu (perdido no Hounder; a pasta dele foi para "Arquivadas").
+
 > 🗂️ **25/11/2026:** as cópias de `versoes/` saíram da pasta; o Git guarda cada uma (`git checkout a291f22 -- clientes/debora-reis/versoes/<pasta>`). Versão de antes de rodada nova é commit.
 
 > ⛔ **24/11/2026: o Instagram mensal parou antes de começar** (decisão do Marcelo: "trabalho alto para pouco dinheiro",

@@ -149,14 +149,12 @@ define a carteira. O texto anterior, com o histórico de cada cliente desde julh
   antes de começar em 24/11. Nada de "Horus" no material dela.
 - **Café Grão da Serra / Nelson** (café torrado, Brejões/BA): site no ar (cafegraodaserra.netlify.app), trabalho concluído
   em 21/10, primeiro case, com avaliação no Google da Horus. A família não planta: compra o grão e beneficia.
-- **Mayara Barros** (psicologia, arte e filosofia · CFP): não pagante; o Instagram @universpsiquee na direção "Galeria".
-- **Permita-se Fitness / Jaqueline** (estúdio multimodalidade, Boca do Rio): presença digital zero; o Google Meu Negócio
-  vem primeiro. Parada desde agosto.
-- **Leads em andamento:** Jubarte Projetos (Wagner Antunes, CAU), Aion Psicologia (CFP, revisão em 01/12), MB Barbearia
-  (reabrir em 14/12), Paralela Film, Remox Brasil (CFM) e Clínica Michele Oliveira (CRBM).
+- **Leads em andamento:** Aion Psicologia (CFP, revisão em 01/12), MB Barbearia (reabrir em 14/12), Paralela Film e
+  Clínica Michele Oliveira (CRBM).
 - **Saíram** (pasta arquivada, com o comando para voltar, em `clientes/README.md`): Dr. Giovanni (ex-cliente desde
   27/08), Amparo Flores, Washington ("Delano"), Mullsanni Performance, Leal Oral Clinic, Sates Saúde, Casa Verona e
-  Spaço Saúde.
+  Spaço Saúde; em 26/11, Mayara Barros e Permita-se Fitness (paradas), Remox Brasil (nunca chamou) e Jubarte Projetos
+  (o Wagner parou de responder).
 
 ## Peças e produtos da própria Hórus
 

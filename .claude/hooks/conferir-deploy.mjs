@@ -11,7 +11,9 @@ process.stdin.on('end', async () => {
   try {
     const dados = JSON.parse(entrada || '{}');
     const cmd = String(dados.tool_input?.command || '');
-    if (!/(netlify(\.cmd)?\s+deploy|\bvercel\b|publicar-dominio)/i.test(cmd)) return;
+    // Só o comando que publica de fato. O nome do script num git diff, cat ou grep não conta (26/11/2026: um git diff que
+    // citava publicar-dominio.cjs fez o hook baixar endereços soltos da saída).
+    if (!/(netlify(\.cmd)?\s+deploy\b|\bvercel(@[\w.-]+)?\s+(deploy\b|--prod\b)|\bnode\s+\S*publicar-dominio)/i.test(cmd)) return;
     const saida = JSON.stringify(dados.tool_response ?? '');
     const urls = [...new Set((saida.match(/https:\/\/[a-z0-9.-]+\.(netlify\.app|vercel\.app|com\.br|com)(\/[^\s"'\\]*)?/gi) || [])
       .filter((u) => !/app\.netlify\.com|vercel\.com\/|github\.com|docs\./i.test(u)))].slice(0, 3);

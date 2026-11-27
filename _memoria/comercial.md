@@ -256,7 +256,9 @@ reunião. Régua:
     linhas como foi, e a lição entra aqui.
   - **Pedido que a casa nunca entregou não se responde com "não faço".** A resposta honesta e ousada é "pra cliente eu
     ainda não fiz; faço o primeiro, com preço de estreia". Nunca dizer que já fez. O preço de estreia é decisão dele,
-    caso a caso. Origem: Wagner Antunes (23/11) pediu rede social e ouviu "post eu não faço".
+    caso a caso. Origem: o pedido de rede social do Wagner Antunes (23/11). **A exceção é post de rede social para
+    cliente**, que a Horus não faz (decisão do Marcelo no mesmo dia, `_memoria/prospeccao/aprendizados.md`): o não se diz
+    uma vez, de forma clara, e se vende o resto.
 
 ## Mostrar antes de vender: as demos (Marcelo, 13/10/2026)
 

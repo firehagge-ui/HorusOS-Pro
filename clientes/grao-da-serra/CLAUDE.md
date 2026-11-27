@@ -31,7 +31,7 @@
 > precisa de **site institucional**. Entrar só pelo site, sem disputar o fornecedor novo. Empresa que paga tráfego e
 > social: reforça a recomendação de cobrar. Rascunho v2 da resposta ao Nelson na ficha do Hounder.
 > **23/10: o lead é a Remox Brasil** (remoção de tatuagem, Shopping da Bahia), ficha própria no Hounder e estudo em
-> `clientes/_leads/remox-brasil/`. O Marcelo decidiu **não pedir o contato ao Nelson** ("acho invasivo"): o Nelson conversa
+> `clientes/_leads/remox-brasil/` (nunca chamou; perdido e pasta arquivada em 26/11). O Marcelo decidiu **não pedir o contato ao Nelson** ("acho invasivo"): o Nelson conversa
 > com ele segunda 26/10. Mensagem de agradecimento (v4, substitui as anteriores) na ficha do Hounder.
 
 ## 📱 Trigésima-nona rodada (15/10/2026) — celular "100% pronto pra entregar"

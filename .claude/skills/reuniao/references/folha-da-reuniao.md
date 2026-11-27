@@ -38,6 +38,7 @@ a primeira parte cabe numa tela de celular.
 | "Tá caro" | <a conta em reais do passo 3> |
 | "Vou pensar" / "preciso falar com o sócio" | "Que parte exatamente vocês precisam conversar?" |
 | Pede o que a casa nunca fez | "Pra cliente eu ainda não fiz; faço o primeiro, com preço de estreia." (o preço de estreia é decisão do Marcelo) |
+| Pede post de rede social | "Post eu não faço. Cuido do site, do Google e do anúncio." Uma vez, sem meio-termo (decisão do Marcelo, 23/11, `_memoria/prospeccao/aprendizados.md`) |
 | <a objeção provável deste caso> | <a resposta> |
 
 ## Sementes (dizer de passagem, sem vender agora)

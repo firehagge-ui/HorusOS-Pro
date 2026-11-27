@@ -46,12 +46,11 @@ A `marca.md` do cliente vence a direção visual de qualquer ferramenta.
 pasta dele.
 - Grão da Serra: a família não planta; compra o grão e beneficia. Proibido "nossa lavoura", "fazenda", "do pé à
   xícara". Sem alegação de saúde nem jargão de café especial.
-- Aion Psicologia e Mayara Barros: CFP. Sem depoimento em nenhum formato; CRP visível; o site da Aion só abre ao público
-  com o CRP da PJ e a responsável técnica. A Mayara não recebe carrossel por IA.
+- Aion Psicologia: CFP. Sem depoimento em nenhum formato; CRP visível; o site só abre ao público com o CRP da PJ e a
+  responsável técnica.
 - MB Barbearia: usa o Dom Agenda (agenda, página e retenção); não vender site, CRM nem robô.
 - Paralela Film: processo de entrega antes de subir verba; anúncio só com película dentro da lei e sem percentual de
   calor sem ficha.
-- Permita-se Fitness: evitar promessa de resultado físico.
 - Débora Reis (CAU): nada de "Horus" no material dela, e o Marcelo fala como pessoa; foto só dos projetos dela, nunca IA;
   a regra 5.2.2 do CAU pesa sobre os 10%.
 - Pasta arquivada que volta (`clientes/README.md`, "Arquivadas") traz as travas dela no `CLAUDE.md` da pasta.

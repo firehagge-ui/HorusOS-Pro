@@ -11,16 +11,16 @@
 
 - **Caixa.** Custo fixo de cerca de R$ 153 por mês (Claude, ChatGPT Go e domínio, contado pelo Marcelo em 16/10). Os
   dois sócios moram com os pais e o pró-labore necessário é zero: o gargalo é crescer, não sobreviver. Nenhum cliente paga
-  mensalidade hoje (`clientes/_prototipos/wagner-antunes/PROPOSTA.md`, 23/11); a primeira, o Instagram da Débora por
-  R$ 350, parou antes de começar em 24/11.
-- **Carteira, pelo Hounder em 25/11:**
+  mensalidade hoje. O Instagram da Débora, por R$ 350, parou antes de começar em 24/11, e a proposta do Wagner (R$ 400 ou
+  R$ 990 por mês) parou quando ele deixou de responder, em 26/11.
+- **Carteira, pelo Hounder em 25/11, com as saídas de 26/11:**
   - Débora Reis, em negociação: site e Google sem custo e 10% dos honorários do primeiro projeto de cada cliente que vier
     pelo site, por 12 meses. Contrato ainda não assinado.
-  - Jubarte Projetos (Wagner Antunes), indicação da Débora, conversando: a proposta de site, Google e anúncio espera a
-    decisão de preço.
   - Grão da Serra: trabalho concluído em 21/10, primeiro case, com avaliação no Google da Horus.
   - Follow-up com data: Aion (revisão em 01/12) e MB Barbearia (reabrir em 14/12, com o número da campanha da própria
-    Horus). Sem data: Paralela Film e Remox Brasil.
+    Horus). Sem data: Paralela Film.
+  - Saíram em 26/11: Jubarte Projetos (o Wagner parou de responder) e Remox Brasil (nunca chamou), as duas em Perdido, e
+    as pastas paradas da Mayara e da Permita-se.
   - Esteira: 1 abordado, 6 qualificados e 15 novos.
 - **Contrato padrão** aprovado em 16/10 (`templates/contrato-padrao.md`); falta a revisão do advogado.
 
@@ -28,8 +28,9 @@
 
 Tirado da proposta de 23/11 e das tarefas do Marco 1; o Marcelo confirma ou corrige na próxima varredura.
 
-1. **A primeira mensalidade.** A proposta do Wagner é o caminho mais curto: a mensalidade proposta, de R$ 990, soma quase
-   R$ 12 mil por ano (o preço espera a decisão dele).
+1. **A primeira mensalidade.** Continua em aberto: o caminho mais curto era a proposta do Wagner (R$ 990 por mês, quase
+   R$ 12 mil por ano), que parou em 26/11. A estrutura dela, setup mais mensalidade com 3 meses de estreia, está no Git
+   (`git show 3dd43f4:clientes/_prototipos/wagner-antunes/PROPOSTA.md`) e serve de ponto de partida na próxima `/reuniao`.
 2. **O primeiro número de anúncio.** É o que falta para reabrir a MB Barbearia e a Paralela, que pararam porque a casa não
    tinha prova de tráfego. A campanha da própria Horus está no projeto Tráfego, no Hounder.
 3. **A esteira diária de prospecção**, medida por segmento: a taxa de resposta decide o nicho (plano v2).
@@ -72,6 +73,6 @@ quem recebeu serviço real (meta do Marco 1 caiu para 5).
 ## Regra que atravessa tudo
 
 Cliente de setor regulado segue o compliance do conselho dele, e a tabela de `clientes/README.md` diz quem é de qual
-conselho: hoje a Aion e a Mayara (CFP), a Débora e o Wagner (CAU), a Clínica Michele (CRBM) e a Remox (CFM). A régua de
+conselho: hoje a Aion (CFP), a Débora (CAU) e a Clínica Michele (CRBM). A régua de
 cada conselho fica em `_conselho/cargos/compliance.md`; conselho que ainda não tem régua lá se pesquisa antes da
 primeira peça.

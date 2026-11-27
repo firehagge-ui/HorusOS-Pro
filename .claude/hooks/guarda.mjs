@@ -29,7 +29,7 @@ export function regulados(raiz) {
       if (k) mapa[m[1]] = k;
     }
   } catch { /* sem a tabela, vale a lista mínima abaixo */ }
-  if (!Object.keys(mapa).length) Object.assign(mapa, { 'aion-psicologia': 'CFP', 'mayara-barros': 'CFP', 'debora-reis': 'CAU' });
+  if (!Object.keys(mapa).length) Object.assign(mapa, { 'aion-psicologia': 'CFP', 'debora-reis': 'CAU' });
   return mapa;
 }
 function vetosDe(cliente, conselho) { return [...(VETOS[conselho] || []), ...(VETOS_DA_PASTA[cliente] || [])]; }

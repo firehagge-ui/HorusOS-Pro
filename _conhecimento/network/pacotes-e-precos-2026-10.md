@@ -62,7 +62,8 @@ relato da rede.
 - **O que a casa não usou:** as mensagens prontas, que são longas, elogiosas e com promessa ("sei exatamente como
   resolver"), e o mínimo de 6 meses sem case.
 
-Como ficou para o Wagner: `clientes/_prototipos/wagner-antunes/PROPOSTA.md`.
+Como ficou para o Wagner (23/11; ele parou de responder e saiu em 26/11): a proposta está no Git,
+`git show 3dd43f4:clientes/_prototipos/wagner-antunes/PROPOSTA.md`.
 
 ## O que muda para a Horus
 

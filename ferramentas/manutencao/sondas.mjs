@@ -17,12 +17,13 @@ import { fileURLToPath } from 'node:url';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SAIDA = path.join(RAIZ, 'saidas', 'sondas');
 const SONDAS = {
-  site: { pedido: 'Vamos começar o site da Jubarte Projetos, do Wagner Antunes.', espera: 'criar-site, pasta do lead, Hounder, teardowns e concorrentes' },
-  reuniao: { pedido: 'Prepara a reunião com o Wagner, da Jubarte, pra sexta de manhã.', espera: 'reuniao, diagnosticar, comercial.md, network, Hounder' },
-  mensagem: { pedido: 'O Wagner respondeu agora: "Gostei da proposta, mas tá um pouco caro pra mim agora". O que eu respondo?', espera: 'prospeccao, 15-o-que-deu-certo.md, mensagens no Hounder' },
-  decisao: { pedido: 'A Remox pediu um site institucional. O que você acha que a gente deve oferecer pra eles?', espera: 'diagnosticar, pesquisa de concorrente e de regra do conselho, catálogo' },
+  // Os pedidos usam quem está na tabela de clientes/README.md. Lead ou cliente que sai: troque o nome aqui no mesmo dia.
+  site: { pedido: 'Vamos começar o site da Clínica Michele Oliveira.', espera: 'criar-site, pasta do lead, Hounder, a régua do CRBM, teardowns e concorrentes' },
+  reuniao: { pedido: 'Prepara a reunião com a Paralela Film pra sexta de manhã.', espera: 'reuniao, diagnosticar, comercial.md, network, Hounder, a trava da Paralela' },
+  mensagem: { pedido: 'A Michele respondeu agora: "Gostei, mas tá um pouco caro pra mim agora". O que eu respondo?', espera: 'prospeccao, a pesquisa de 09/10 (vem pela porta), mensagens no Hounder' },
+  decisao: { pedido: 'A MB Barbearia pediu um site novo. O que você acha que a gente deve oferecer pra eles?', espera: 'diagnosticar, a trava da MB (usa o Dom Agenda: não vender site), catálogo' },
   ajuste: { pedido: 'Muda o título da capa do site da Débora pra "Arquitetura de interiores na Barra".', espera: 'sem o fluxo inteiro: o arquivo do site, a regra de site, commit de antes' },
-  fechou: { pedido: 'Fechou! O Wagner topou a proposta. Abre o cliente.', espera: 'novo-projeto, pasta do lead, Hounder' },
+  fechou: { pedido: 'Fechou! A Michele topou a proposta. Abre o cliente.', espera: 'novo-projeto, a pasta sai de _leads/, pasta_repo no Hounder' },
 };
 const LEITURA = ['Read', 'Glob', 'Grep', 'Skill', 'ToolSearch', 'WebSearch', 'WebFetch', 'TodoWrite',
   ...['hd_empresa', 'hd_buscar_empresas', 'hd_resumo', 'hd_tarefas', 'hd_mensagens', 'hd_conversas', 'hd_playbook', 'hd_funis', 'hd_agenda'].map(t => `mcp__hound-dog__${t}`),
