@@ -31,7 +31,8 @@ uma etapa só com motivo, dito em uma linha. Reunião pequena pede preparo peque
 Rode a `/diagnosticar`: como o dinheiro entra, onde vaza, o problema real por trás do pedido, e dois ou três caminhos de
 verdade diferentes, um fora do que a casa já vende (o catálogo e o que já funcionou em outro nicho ou país, com a
 fonte). Pesquise o que pode mudar a decisão: concorrentes, preço de mercado, regra do conselho. Site e Google não são a
-resposta padrão.
+resposta padrão. Já existe diagnóstico escrito na pasta (proposta ou estudo de menos de um mês)? Reuse, diga em uma
+linha de onde veio e pesquise só o que mudou desde então (o lead mudou de cidade, o concorrente abriu, a regra mudou).
 
 **Sai quando:** a recomendação está escrita, com a evidência marcada como fato, hipótese ou opinião.
 
