@@ -1,4 +1,8 @@
-# Revisão das regras da casa (23/11/2026; ESPERANDO A DECISÃO DO MARCELO nos itens 2, 4 e 5)
+# Revisão das regras da casa (23/11/2026; fechada em 30/11)
+
+> **Decisão do Marcelo, 30/11/2026:** "Não faça o item 1, deixe como está." Os itens 2, 4 e 5 (mensagem e post) ficam
+> como estão: o revisor segue vetando o que veta hoje, o post segue no molde V4 e o esboço segue completo. Não propor de
+> novo sem fato novo (uma mensagem perdida pelo veto, um post travado pelo molde).
 
 > **25/11/2026, depois da reorganização.** Parte já está aplicada no núcleo novo:
 > - **Item 1 (trava × repertório):** a constituição do `CLAUDE.md` é a trava; as skills são o método padrão, que se pode
@@ -7,8 +11,8 @@
 > - **Item 5, no núcleo:** o `CLAUDE.md` caiu de 578 para 209 linhas, e as regras de site e de post carregam só na pasta delas.
 > - **Item 6 (site):** a doutrina ficou; a `/criar-site` só virou fluxo.
 >
-> Continuam com o Marcelo o item 2 (o que o revisor veta na mensagem), o item 4 (o "100% V4" e o esboço de 5 linhas no
-> post) e o item 5 nas áreas de mensagem e de post. Resposta: "como recomendado", o número que muda, ou "não".
+> O item 2 (o que o revisor veta na mensagem), o item 4 (o "100% V4" e o esboço de 5 linhas no post) e o item 5 nas
+> áreas de mensagem e de post ficaram com o Marcelo, que respondeu "não" em 30/11.
 
 > Marcelo, 23/11/2026: "a gente tem bastante regras. Eu acho que a gente poderia rever algumas delas, que a gente acaba
 > realmente ficando engessado. Veja quais são as consequências disso [...] Não em soluções malucas, mas [...] soluções

@@ -344,7 +344,7 @@ As perguntas que ele **não** respondeu continuam válidas e estão lá.
       e cremes reprovam sobre branco
 - [x] ✅ **Logo em alta recebida** (30/07/2026)
 - [x] ✅ **Símbolo isolado com fundo transparente**, 1024×1024, em
-      `site/assets/logo-simbolo.png`. Serve para favicon, ícone e cabeçalho
+      `site-fontes/logo-simbolo-1024.png`. Serve para favicon, ícone e cabeçalho
 - [x] ✅ **Verde aprovado pelo Nelson** em 30/07 ("coisa pouca"). Cor definida:
       `#8A9A5B`, com regra de dose em `marca.md`
 - [ ] Logo **completa com lettering** em fundo transparente, e o vetor se existir

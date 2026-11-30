@@ -1,44 +1,22 @@
-# marketing/ — saídas do Horus OS
+# marketing/: o conteúdo da própria Horus
 
-Tudo que as skills de marketing produzem cai aqui. Skills do Horus OS já sabem onde salvar — você raramente precisa criar pasta manualmente.
+O que a Horus publica em nome dela. O que é de cliente mora na pasta dele (`clientes/<nome>/`), e o que é gerado só
+para conferir vai para `saidas/`.
 
-## Estrutura padrão
+## O que tem aqui
 
-```
-marketing/
-├── conteudo/                    saídas do /carrossel e /publicar-tema
-│   └── <tipo>-<tema>-<YYYY-MM-DD>/
-│       ├── carrossel.html
-│       ├── render.js
-│       ├── instagram/slide-XX.png
-│       ├── legenda.md
-│       └── legenda-linkedin.md
-│
-├── seo/                         saídas do /seo (8 passos)
-│   ├── 01-pesquisa-demanda.md
-│   ├── 02-analise-concorrencia.md
-│   ├── 03-google-meu-negocio.md
-│   ├── 04-otimizacao-on-page.md
-│   ├── 05-estrategia-conteudo.md
-│   ├── 06-google-ads.md
-│   ├── 07-checklist-monitoramento.md
-│   └── 08-geo-otimizacao-ia.md
-│
-├── campanhas/                   saídas do /anuncio-google e /relatorio-ads
-│   ├── google-ads-<YYYY-MM-DD>/  CSVs prontos pra importar
-│   └── relatorios/               relatórios semanais
-│
-└── avaliacoes-google/           histórico do /responder-avaliacoes (opcional)
-```
+| Pasta | O que guarda | Quem grava |
+|---|---|---|
+| `conteudo/midia/<segunda>/<slug>/` | Cada post do Instagram da Horus: `esboco.md`, `carrossel.html`, slides e legenda | `/carrossel` |
+| `conteudo/midia/pautas/` | A pauta de cada semana, com as 3 ideias | `/pauta` |
+| `conteudo/fixados-horus-2026-09-27/` | Os 3 posts fixados do perfil, com o texto e o script que montou | Feito em 27/09 |
+| `notas/` | Anotações de conteúdo do Marcelo ("CRM Tático", "Tráfego + Prospecção") | O Marcelo |
 
-## Como funciona
+Post publicado perde as imagens (`git rm`) e guarda o esboço, o HTML e a legenda, como manda a `/carrossel`: o Farejador
+publica do arquivo local, então a limpeza vem só depois de o post estar no ar.
 
-- **`/carrossel` ou `/publicar-tema`** → cria pasta em `conteudo/<tipo>-<tema>-<data>/`
-- **`/seo`** → preenche os 8 arquivos numerados em `seo/`
-- **`/anuncio-google`** → cria pasta em `campanhas/google-ads-<data>/` com CSVs
-- **`/relatorio-ads`** → cria arquivo em `campanhas/relatorios/<data>-relatorio.md`
-- **`/responder-avaliacoes`** → opcionalmente salva histórico em `avaliacoes-google/`
+## Pastas que nascem quando precisar
 
-## Versionamento
-
-Tudo aqui versiona no git pelo `/salvar`. Útil pra comparar evolução de SEO entre meses, rever copies antigas, ou recuperar peça depois de mexer no Insta.
+- `seo/`: SEO e Google da própria Horus (`/seo`). O de cliente vai em `clientes/<nome>/seo/`.
+- `campanhas/`: anúncio do Google da Horus (`/anuncio-google`). O de cliente vai em `clientes/<nome>/anuncios/`.
+- `avaliacoes-google/`: respostas às avaliações da Horus, só quando o Marcelo pedir para guardar (`/responder-avaliacoes`).

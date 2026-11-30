@@ -97,7 +97,7 @@
 
 ## Nota da casa (o que muda no Icarus e na Leal)
 
-- Aplicado em `Icarus/PLANO-V2.md` (§4, §5, §6, §8) e no dossiê da Leal (`clientes/leal-oral-clinic/preparacao-r1.md`).
+- Aplicado em `Icarus/PLANO-V2.md` (§4, §5, §6, §8) e no dossiê da Leal, arquivado em 25/11 (`git show a291f22:clientes/leal-oral-clinic/preparacao-r1.md`).
 - **A IA do cliente responde sozinha** (regra de 03/10/2026). O "ligar aos poucos" daqui é a forma de chegar lá,
   não aprovação mensagem por mensagem.
 - O preço revisto da Leal (R$ 1.500 + R$ 690/mês) cai dentro da faixa da comunidade.

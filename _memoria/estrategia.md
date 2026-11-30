@@ -67,8 +67,6 @@ quem recebeu serviço real (meta do Marco 1 caiu para 5).
 - **Marca da Horus (desde 05/08):** a assinatura verbal do manual ("Estratégia que transforma") usa verbo de folheto, que
   a casa proíbe em copy. Restringir à peça institucional ou reescrever é decisão do Marcelo.
 - **Site da Horus:** a fonte de tráfego segue sendo a pendência; o estado atual está em `site/CLAUDE.md`.
-- **A revisão das regras de 23/11:** os itens de mensagem e de post esperam a decisão do Marcelo
-  (`_memoria/revisao-das-regras-2026-11.md`).
 
 ## Regra que atravessa tudo
 

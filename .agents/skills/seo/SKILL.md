@@ -18,7 +18,7 @@ description: >
   Hounder (`hd_empresa`); a própria Horus → `_memoria/empresa.md` e `_memoria/estrategia.md`. Parta do que já existe
   na pasta do cliente antes de recomeçar.
 - **Tom:** a `marca.md` do cliente; para a Horus, `_memoria/preferencias.md`.
-- **Saída:** `clientes/<nome>/seo/`; para a Horus, `<saída>/`.
+- **Saída** (o `<saída>` dos passos): `clientes/<nome>/seo/`; para a Horus, `marketing/seo/`.
 - **Ferramentas:** WebSearch, WebFetch e Firecrawl. Posição na busca só com a busca feita pelo Marcelo no dia.
 
 ---

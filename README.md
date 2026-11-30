@@ -26,7 +26,7 @@ fazem site, Google, anúncio, conteúdo e venda, e o Hounder, o CRM que liga tud
 | `templates/` e `equipe/` | Moldes (contrato, sites, presença Google) e as funções da equipe |
 | `saidas/` e `dados/` | O que as skills geram e o que chega para processar. Fora do Git |
 
-Cada pasta tem um `README.md` (ou `CLAUDE.md`) que diz o que guarda e o que não guarda.
+Cada pasta da raiz tem um `README.md` (ou `CLAUDE.md`) que diz o que guarda, subpasta por subpasta, e o que não guarda.
 
 ## Como manter organizado
 

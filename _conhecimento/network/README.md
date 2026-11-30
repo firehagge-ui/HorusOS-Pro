@@ -22,15 +22,14 @@ vira doutrina que sobrevive entre conversas. Mesma matéria-prima, dois consumid
 
 ## Como um card entra aqui
 
-Hoje, das duas formas:
+Hoje, por um caminho só:
 
 1. **Q&A do NotebookLM** (foi assim que o primeiro card nasceu, 03/09/2026): o Marcelo
    pergunta lá, cola a resposta aqui, eu destilo.
-2. **Pipeline de export `.txt`** ✅ **construído em 07/09/2026 — skill `/ingerir-network`:**
-   você salva o export do WhatsApp em `dados/network/`, um script determinístico limpa e
-   anonimiza (zero token), e um subagente por chunk destila em contexto isolado → só os
-   cards voltam. O bruto **nunca** entra na conversa principal. É o caminho de lote (mensal);
-   o Q&A do item 1 continua valendo para pergunta pontual.
+2. **Pipeline de export `.txt`** (a skill `/ingerir-network`, de 07/09/2026): saiu em 11/11/2026
+   entre as skills sem uso, porque todo card veio pelo item 1. Ela limpava e anonimizava o export
+   do WhatsApp por script e destilava por subagente, sem o bruto entrar na conversa. Volta com
+   `git checkout 1da7784~1 -- .claude/skills/ingerir-network` se um dia o lote fizer falta.
 
 ## Cards
 

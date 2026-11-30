@@ -45,7 +45,7 @@ Isso é acabamento de apresentação, e na web tem duas consequências:
 
 | Arquivo | O que é | Estado |
 |---|---|---|
-| `site/assets/logo-simbolo.png` | **só o emblema**, sem lettering, 1024×1024 | ✅ **transparente** (`Format32bppArgb`, alpha 0 nos cantos) |
+| `site-fontes/logo-simbolo-1024.png` | **só o emblema**, sem lettering, 1024×1024 | ✅ **transparente** (`Format32bppArgb`, alpha 0 nos cantos) |
 | (recebido em conversa) | logo completa com lettering | ⚠️ fundo sólido `#3D2115` |
 
 **Sobre o `logo-simbolo.png`:** 84,3% dos pixels são transparentes, 10,7% opacos e

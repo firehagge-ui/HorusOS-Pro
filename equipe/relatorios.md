@@ -8,7 +8,7 @@
 
 ## Configuração de IA
 
-**Ferramentas:** skills `/relatorio-ads`, `/analisar-dados`, plataformas de
+**Ferramentas:** a skill `/relatorio-ads`, plataformas de
 anúncio, Google Meu Negócio, pasta `dados/` e `saidas/`.
 
 **Tarefas atribuídas:**

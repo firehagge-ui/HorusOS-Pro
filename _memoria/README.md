@@ -12,7 +12,7 @@ A doutrina e o contexto da casa: o que o Claude lê para decidir e produzir como
 | `integridade.md` | O que nunca se inventa, com os casos-limite | Antes de escrever sobre um cliente |
 | `hounder.md` | Agentes, mesa, especialistas e botões da esteira | Trabalho no Hounder |
 | `manual-horus.md` | Inventário e histórico das ferramentas | Consulta |
-| `revisao-das-regras-2026-11.md` | A revisão das regras de 23/11, com o que já foi aplicado e o que espera o Marcelo | Quando ele responder |
+| `revisao-das-regras-2026-11.md` | A revisão das regras de 23/11: o que entrou na reorganização e o "não" do Marcelo (30/11) para mensagem e post | Antes de propor afrouxar regra de mensagem ou de post |
 | `design/` | Doutrina de site, numerada (00 anatomia a 99 checklist) | Toda peça de site |
 | `conteudo/` | Doutrina de post e carrossel | Toda peça de Instagram |
 | `prospeccao/` | Sinais, escrita, aprendizados e cadernos de nicho | Toda mensagem |

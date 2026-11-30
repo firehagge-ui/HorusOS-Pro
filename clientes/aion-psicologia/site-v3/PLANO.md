@@ -8,7 +8,8 @@
 
 ## O que as referências ensinaram (estudo de 15/10, 30 modelos do Webflow + Dribbble + Awwwards)
 
-Prints e grade em `referencias/psicologia-webflow-dribbble-2026-10.md`. O que se repete nas bonitas (Stillpoint,
+Os prints e a grade iam para `referencias/psicologia-webflow-dribbble-2026-10.md`, que não chegou a ser salvo: o que
+ficou do estudo é o resumo abaixo. O que se repete nas bonitas (Stillpoint,
 Mindoor, Selora, Calma, Atmawell, Kijani):
 
 1. **Imagem grande em toda seção.** É o que faltava na v2. Aqui vem de foto real do Instagram da Aion (equipe, Tutti,
