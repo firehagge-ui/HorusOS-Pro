@@ -27,7 +27,12 @@ Você lembra da porta; o fluxo chama o resto na etapa certa.
 - Deveria ser referência de um fluxo (arquivo de consulta), ou código (hook, script)?
 
 Entra com o estado definido e uma linha aqui; fica ligada só a que tem uso ou fluxo que a chame. O `npm run organizacao`
-acusa skill sem linha aqui e linha sem skill.
+acusa skill sem linha aqui, linha sem skill e instrução que manda usar uma skill que não existe mais.
+
+**Skill para sair** passa por uma pergunta antes: ela vira etapa de um fluxo? Falta de uso não prova falta de valor
+("as skills não foram usadas porque eram muitas e eu não lembrava delas", Marcelo, 26/11/2026). Sai só a que repete
+outra skill, a que a casa não vende ou a que quebra uma regra; a que serve entra no fluxo do trabalho dela. Quem sai
+ganha linha em "O que saiu", e cada arquivo que a citava aponta para a substituta.
 
 ## Operação
 

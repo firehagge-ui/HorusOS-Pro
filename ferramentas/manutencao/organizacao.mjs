@@ -6,7 +6,7 @@
 //
 // Quem chama: a /salvar antes de cada commit, a varredura do /atualizar e o hook `lugar` (usa permitidoNaRaiz).
 // Erro é o que desarruma de verdade (lixo no Git, pasta fora do mapa, índice que não bate, link quebrado em instrução).
-// Aviso é o que merece um olhar (README faltando, arquivo pesado, conselho sem varredura).
+// Aviso é o que merece um olhar (README faltando, subpasta que o README não cita, arquivo pesado, conselho sem varredura).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -164,7 +164,40 @@ function conferir(raiz) {
     }
   }
 
-  // 8. Exceções do detector apontando para o nada
+  // 8. Subpasta que o README da pasta-mãe não cita (30/11: a marketing/ descrevia pastas que nunca existiram e calava a notas/)
+  const pastasGit = new Set();
+  for (const f of noGit) { const p = f.split('/'); if (p.length > 2) pastasGit.add(p.slice(0, 2).join('/')); }
+  for (const d of [...pastasGit].sort()) {
+    const mae = d.split('/')[0];
+    if (mae.startsWith('.') || mae === 'clientes' || !mapa.has(mae)) continue;
+    const idx = ler(raiz, `${mae}/README.md`) + ler(raiz, `${mae}/CLAUDE.md`);
+    if (idx && !idx.includes(d.split('/')[1])) aviso(`${d}/`, `o ${mae}/README.md não diz o que essa pasta guarda. Ponha uma linha lá, ou mova a pasta para o lugar certo.`);
+  }
+
+  // 9. Skill citada como `/nome` que não existe mais (30/11: dados/ e equipe/ mandavam usar a /analisar-dados, que saiu em 25/11)
+  const NATIVOS = new Set(['loop', 'config', 'fast', 'help', 'clear', 'compact', 'model', 'code-review', 'ultrareview', 'artifacts',
+    'schedule', 'init', 'memory', 'mcp', 'agents', 'hooks', 'permissions', 'resume', 'review', 'cost', 'status', 'doctor', 'plugin',
+    'skills', 'statusline', 'context', 'export', 'rewind', 'ide', 'theme', 'usage', 'add-dir', 'security-review', 'simplify', 'ship',
+    'steward', 'skill-creator', 'deep-research', 'update-config', 'run', 'workflows', 'tasks', 'remote-control', 'login', 'logout']);
+  const ALVO_SKILL = /^(CLAUDE\.md|README\.md|\.claude\/rules\/.*\.md|\.claude\/skills\/[^/]+\/(SKILL\.md|references\/[^/]+\.md)|_memoria\/[^/]+\.md|_memoria\/(design|conteudo|trafego|prospeccao)\/[^/]+\.md|[^/]+\/README\.md|equipe\/[^/]+\.md|produtos\/[^/]+\/README\.md)$/;
+  // Linha que conta a história ("portado do", "junta o que estava na", "desde 03/11, a /x") não é instrução.
+  const SAIU = /aposentad|saiu|saíram|virou|viraram|substitu|antig|engavet|apagad|removid|fundid|\bjunt(a|ou)\b|estava|\bera\b|\beram\b|adaptad|portad|desde \d/i;
+  // Caminho de página de site (`/sobre`, `/contato`) não é skill.
+  const PAGINAS = new Set(['sobre', 'contato', 'servicos', 'blog', 'obrigado', 'projetos', 'portfolio', 'equipe', 'faq', 'termos',
+    'privacidade', 'agenda', 'admin', 'api', 'embed']);
+  for (const f of noGit.filter(f => ALVO_SKILL.test(f) && !/skills\/kit-/.test(f))) {
+    for (const linha of ler(raiz, f).split(/\r?\n/)) {
+      if (SAIU.test(linha)) continue;
+      for (const m of linha.matchAll(/`\/([a-z][a-z0-9-]{2,})(?:\s[^`]*)?`/g)) {
+        const n = m[1];
+        if (NATIVOS.has(n) || PAGINAS.has(n) || fs.existsSync(path.join(raiz, '.claude/skills', n, 'SKILL.md'))) continue;
+        if (mapa.has(n) || fs.existsSync(path.join(raiz, n))) continue;
+        erro(f, `manda usar a /${n}, que não existe em .claude/skills/. Troque pela skill que faz isso hoje (veja "O que saiu" em .claude/skills/README.md) ou tire a linha.`);
+      }
+    }
+  }
+
+  // 10. Exceções do detector apontando para o nada
   try {
     const cfg = JSON.parse(ler(raiz, '.impeccable/config.json') || '{}');
     const ver = (o) => { if (Array.isArray(o)) o.forEach(ver); else if (o && typeof o === 'object') { if (Array.isArray(o.files)) for (const g of o.files) { const b = g.replace(/\/?\*.*$/, ''); if (b && !fs.existsSync(path.join(raiz, b))) aviso('.impeccable/config.json', `exceção "${o.rule}" aponta para ${g}, que não existe.`); } Object.values(o).forEach(ver); } };

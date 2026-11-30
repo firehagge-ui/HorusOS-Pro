@@ -86,6 +86,11 @@ quem ensina.
 - **Vigiar sem torrar o limite.** Para esperar resposta de lead, deploy ou processo, usar um intervalo longo ou o aviso
   do Monitor, nunca uma checagem a cada poucos segundos ("Calma, não faça a cada 20 segundos, vai torrar os tokens",
   Débora, 09/10/2026). Mesma família do loop do Farejador (03/10).
+- **Mudança que tem volta se aplica em passos, sem prova antes.** De 23 a 25/11/2026 a reorganização virou auditoria,
+  protocolo, rubrica e experimento A×B, e nenhum arquivo mudou em dois dias ("Acho que nos perdemos em auditorias,
+  experimentos A×B, critérios de validação e documentos. Isso está tomando mais tempo do que a própria reorganização").
+  Quando a avaliação cresce mais que a mudança, diga o custo e proponha aplicar em commits que voltam com um comando,
+  conferindo cada passo. Experimento só para o que não volta ou custa dinheiro. Mesma família do "briefing fechado".
 - **Decisão pesada passa pelo Conselho** (`_conselho/`), decisão simples não. Se a
   resposta está num arquivo é consulta, se é execução é pra fazer, se é gosto do
   Marcelo ele decide.

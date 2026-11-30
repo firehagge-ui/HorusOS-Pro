@@ -68,9 +68,10 @@ os templates pra nove IDEs. Duplicaria o que as skills já fazem.
 teatro. Custa token e não melhora nenhuma peça.
 
 **A skill `instagram-publisher`** — publica via Graph API mas passa as imagens
-por um terceiro, o imgBB, pra conseguir URL pública. Nossa `/aprovar-post` já
-publica no Instagram e no Facebook direto pela Graph API, sem hospedeiro externo
-segurando imagem de cliente de saúde. A nossa é melhor.
+por um terceiro, o imgBB, pra conseguir URL pública. A nossa `/aprovar-post` (saiu em 11/11/2026)
+publicava no Instagram e no Facebook direto pela Graph API, sem hospedeiro externo
+segurando imagem de cliente de saúde. A nossa era melhor. Hoje quem publica é o
+Farejador, do arquivo local.
 
 **O "Sherlock"** — investigador que abre navegador com Playwright, pede login
 manual em Instagram e LinkedIn e **guarda cookie de sessão em disco** pra
