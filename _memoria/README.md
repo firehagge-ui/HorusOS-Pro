@@ -12,6 +12,7 @@ A doutrina e o contexto da casa: o que o Claude lê para decidir e produzir como
 | `integridade.md` | O que nunca se inventa, com os casos-limite | Antes de escrever sobre um cliente |
 | `hounder.md` | Agentes, mesa, especialistas e botões da esteira | Trabalho no Hounder |
 | `manual-horus.md` | Inventário e histórico das ferramentas | Consulta |
+| `diferenciais-2026-12.md` | Proposta de 02/12: quatro diferenciais e a escolha do Raio-X do Cliente Perdido. Nada decidido | Antes de mexer em oferta, posicionamento ou site institucional |
 | `revisao-das-regras-2026-11.md` | A revisão das regras de 23/11: o que entrou na reorganização e o "não" do Marcelo (30/11) para mensagem e post | Antes de propor afrouxar regra de mensagem ou de post |
 | `design/` | Doutrina de site, numerada (00 anatomia a 99 checklist) | Toda peça de site |
 | `conteudo/` | Doutrina de post e carrossel | Toda peça de Instagram |
