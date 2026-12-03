@@ -62,7 +62,8 @@
 - **Serve à Horus para:** talvez manutenção dos sites e sistemas de cliente no futuro.
 - **Selo:** citado por mais de um membro · **visto em:** IA Business 1, 2 e 5, 25/11 a 30/11/2026.
 - **Nota:** 🔴 membros usam o Grokbot para **prospectar sozinho**. Isso bate de frente com a regra da casa: a mensagem
-  de prospecção é do Marcelo, escrita e enviada por ele. Não adotar para abordagem.
+  de prospecção é do Marcelo, escrita e enviada por ele. Não adotar para abordagem. Em 03/12 voltou a ser indicado
+  para lead frio; a regra da casa continua valendo.
 
 ### Skill Handoff
 - **O que é:** skill que resume a conversa, limpa o contexto e abre uma nova já com o resumo.
@@ -95,6 +96,10 @@
   põem efeito sonoro pelo Claude; WAN 14B rodando local para animar imagem; o Claude só "assiste" vídeo com skill.
 - **Serve à Horus para:** vídeo de conteúdo da Horus e de cliente (cross-ref `_memoria/conteudo/`).
 - **Selo:** citado por mais de um membro · **visto em:** IA Business 1 e 2, 25 a 28/11/2026.
+- **Atualização (03/12):** para animar no estilo de um site, mandar ao Claude o link e a referência do efeito e
+  ajustar depois a mão; Playwright dá ao Claude a "visão" da página. Membros usam a skill de Remotion com voz clonada
+  (ElevenLabs ou similar) e imagens que o próprio Claude gera no Gemini. Selo: citado por mais de um membro · visto
+  em: IA Business 1 e 5, 02 e 03/12/2026.
 
 ### Geração de imagem e vídeo: custo
 - **O que é:** Higgsfield é bom em marketing (MCP e CLI funcionam, Seedance para vídeo imobiliário) mas caro;
@@ -111,6 +116,25 @@
   respostas frequentes do negócio, API de WhatsApp numa VPS e pedido caindo no painel.
 - **Serve à Horus para:** o serviço de CRM + WhatsApp (cross-ref `../network/servico-crm-whatsapp.md`).
 - **Selo:** citado por mais de um membro · **visto em:** IA Business 2, 25 e 27/11/2026.
+- **Atualização (03/12):** para atendimento de pequeno negócio (caso de barbearia), a rede diz que a API oficial não
+  exige verificação, só quem vira provedor (tech provider); caminho citado é BM verificada ligada a um CRM. Usar o
+  número junto do app (coexistência) pede CRM ou provedor. API não oficial só para volume baixo (cerca de 20 leads por
+  dia). Provedores citados: Zernio (WhatsApp e Instagram, duas contas grátis), Stevo (pago) e Waha como conector.
+  Selo: recomendado por mais de um membro · visto em: IA Business 1 e 2, 02 e 03/12/2026. Conferir as regras da Meta
+  antes de vender.
+
+### Banco e hospedagem de CRM próprio
+- **O que é:** quem montou CRM inteiro no Supabase achou caro manter em escala e recomenda Postgres na própria VPS;
+  outros usam Neon. Para página e front, Vercel e Netlify grátis.
+- **Serve à Horus para:** decidir onde fica o banco do serviço de CRM antes de fechar preço de mensalidade.
+- **Selo:** citado por mais de um membro · **visto em:** IA Business 5, 02 e 03/12/2026.
+- **Nota:** cross-ref `../network/hospedagem-sistemas.md`.
+
+### Nota fiscal dentro de sistema
+- **O que é:** sistema que emite NFS-e integra um gateway fiscal (Focus NFe citado): contrata o serviço e liga por API.
+- **Serve à Horus para:** sistema de gestão que substitui vários softwares do cliente, onde a nota costuma ser o que
+  ele não larga.
+- **Selo:** citado uma vez · **visto em:** IA Business 5, 03/12/2026.
 
 ### Postagem automática do Instagram
 - **O que é:** automação que pega os arquivos de uma pasta do Drive, escreve a legenda e agenda a semana.

@@ -17,6 +17,14 @@
 - **Link:** https://github.com/cloudflare/security-audit-skill
 - **Selo:** citado uma vez · **visto em:** IA Business 1, 29/11/2026.
 
+### semgrep (skill oficial do Semgrep)
+- **O que é:** skill que roda o Semgrep (análise estática) no projeto e pede ao agente para explicar e corrigir os
+  achados sem mudar o comportamento, depois roda o scan de novo para validar. Exige Python 3.
+- **Serve à Horus para:** passada de segurança antes de entregar sistema ou CRM, junto da security-audit.
+- **Link:** https://github.com/semgrep/skills
+- **Selo:** citado uma vez · **visto em:** IA Business 2, 02/12/2026. Também citado: skills de pentest para ataque
+  simulado, sem nome.
+
 ### Skills da Trail of Bits
 - **O que é:** conjunto de skills de segurança da Trail of Bits, citado como o que um membro já usa.
 - **Selo:** citado uma vez, sem link · **visto em:** IA Business 1, 25/11/2026.

@@ -1,6 +1,6 @@
 # `_conhecimento/ia/` — achados de IA dos grupos
 
-O que vale a pena dos grupos de IA do Marcelo no WhatsApp (IA Business 1 a 5, da comunidade MazyOS): ferramentas,
+O que vale a pena dos grupos de IA do Marcelo no WhatsApp (IA Business 1 a 5, da comunidade MazyOS, e o Bate Papo Geral 2, de outra comunidade): ferramentas,
 skills e repositórios para o Claude Code, jeitos de trabalhar com agentes, segurança do que a Horus constrói e ideias de
 negócio e nicho. Cada sincronização lê os grupos, joga fora conversa, propaganda e repetição, e guarda o resto aqui, no
 card do assunto.
@@ -35,7 +35,8 @@ card do assunto.
    lá (novo selo, nova data, nota) em vez de criar outra.
 4. Achado novo entra no card do assunto, no formato abaixo. Assunto novo que não cabe em nenhum card só vira card
    quando juntar três achados; antes disso fica no card mais próximo.
-5. Fechar com uma linha no `registro.md`.
+5. Fechar com uma linha no `registro.md` por grupo lido.
+6. Achado que voltou com informação nova ganha uma linha **Atualização (data)** no próprio bloco, com selo e data.
 
 ### Formato de um achado
 

@@ -36,6 +36,16 @@
   negócio), onde sem ela o agente fica se batendo e gastando token.
 - Novidade se testa no próprio fluxo antes de adotar; o resto é ruído.
 - **Selo:** citado por mais de um membro · **visto em:** IA Business 1, 25/11/2026.
+- **Atualização (03/12):** com janela de 1 milhão de tokens o Claude começa a alucinar e misturar cliente. Membros
+  param em 300 a 400 mil, fecham o handoff e dão `/clear` em vez de deixar autocompactar, que gasta muito token.
+  Selo: citado por mais de um membro · visto em: IA Business 1, 02/12/2026.
+
+## Contexto do cliente
+
+- Gravar a primeira call, transcrever e entregar ao Claude junto com o Instagram e o Google Meu Negócio do cliente: ele
+  responde as perguntas do briefing e monta o contexto. Cada cliente numa pasta própria.
+- A casa já tem `/reuniao`; a ideia útil é juntar transcrição, Instagram e GMB numa entrada só.
+- **Selo:** citado uma vez · **visto em:** IA Business 5, 02/12/2026.
 
 ## Base de conhecimento
 
